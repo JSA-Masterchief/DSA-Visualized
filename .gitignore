@@ -1,0 +1,9 @@
+# Compiled binaries from `g++ -o solution solution.cpp`
+**/solution
+**/*.o
+**/*.out
+**/*.exe
+
+# OS / editor junk
+.DS_Store
+*.swp

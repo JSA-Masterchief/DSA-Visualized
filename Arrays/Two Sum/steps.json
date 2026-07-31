@@ -1,0 +1,10 @@
+{
+  "array": [2, 7, 11, 15],
+  "target": 9,
+  "steps": [
+    { "action": "visit", "index": 0 },
+    { "action": "insertMap", "index": 0 },
+    { "action": "visit", "index": 1 },
+    { "action": "foundPair", "indices": [0, 1] }
+  ]
+}
