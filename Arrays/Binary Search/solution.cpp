@@ -1,15 +1,12 @@
 // Binary Search
 // https://leetcode.com/problems/binary-search/
 //
-// This is written two ways on purpose:
-//   1) solve() is the plain, interview-ready solution.
-//   2) solveAndTrace() is the same logic, instrumented to print JSON
-//      steps that animation-engine.js can replay. Keep both — the
-//      plain version is what you'd actually write on a whiteboard,
-//      the traced version is what feeds the visualization.
+// solve() = the actual solution, what I'd write on a whiteboard.
+// solveAndTrace() = same logic, but it also prints each step as JSON
+// so the animation on index.html can replay it.
 //
-// Build:  g++ -O2 -o solution solution.cpp
-// Run:    ./solution   (prints steps.json to stdout)
+// build: g++ -O2 -o solution solution.cpp
+// run:   ./solution     (dumps step JSON to stdout, redirect into steps.json)
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -70,11 +67,11 @@ int main() {
 }
 
 /*
-Time Complexity:  O(log n) — each step halves the search space.
-Space Complexity: O(1) — only a few pointers are kept.
+time: O(log n), search space halves every step
+space: O(1), just a few pointers
 
-What I learned:
-The key invariant is that the answer, if it exists, always stays inside
-[left, right]. Writing mid as left + (right-left)/2 instead of
-(left+right)/2 avoids integer overflow on large arrays.
+notes to self:
+mid = left + (right-left)/2, not (left+right)/2 — the second one can
+overflow on a big enough array. answer always stays inside [left, right]
+as long as you never discard a half that could still contain it.
 */

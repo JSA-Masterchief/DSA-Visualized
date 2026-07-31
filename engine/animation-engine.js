@@ -1,24 +1,30 @@
 /**
- * DSA Visualized — Animation Engine
- * -----------------------------------
- * This file is the ONLY place that knows about anime.js.
- * Every problem just produces a plain array of step objects like:
- *   { "action": "compare", "indices": [2, 5] }
- *   { "action": "swap", "indices": [2, 5] }
- *   { "action": "setBounds", "left": 0, "mid": 4, "right": 8 }
- *   { "action": "discard", "range": [0, 3] }
- *   { "action": "found", "index": 4 }
+ * animation-engine.js
  *
- * The engine renders an array of boxes and replays the steps, so any
- * array-based algorithm (binary search, sorting, sliding window, two
- * pointers) can reuse the same handlers instead of writing new
- * animation code from scratch.
+ * The idea here: I don't want to hand-write animation code for every single
+ * problem. So the C++ solution just prints out a list of "steps" (plain
+ * JSON, stuff like { action: "compare", indices: [2,5] }) and this file is
+ * the only place that actually knows how to turn those steps into motion
+ * with anime.js.
  *
- * Usage (see problems/binary-search/index.html for a full example):
+ * Steps I'm using so far:
+ *   { action: "compare", indices: [2, 5] }
+ *   { action: "swap", indices: [2, 5] }
+ *   { action: "setBounds", left: 0, mid: 4, right: 8 }
+ *   { action: "discard", range: [0, 3] }
+ *   { action: "found", index: 4 }
+ *   { action: "visit", index: 1 }
+ *   { action: "insertMap", index: 1 }
+ *   { action: "foundPair", indices: [0, 1] }
  *
- *   const engine = new DSAEngine(document.getElementById('stage'), array);
+ * If a new problem needs an action that isn't here (e.g. graphs will need
+ * something like "visitNode"), just add a _handle_<action> method below.
+ * Everything else in the file stays the same.
+ *
+ * Usage:
+ *   const engine = new DSAEngine(stageEl, array, { narrationEl });
  *   engine.load(steps);
- *   engine.play();     // engine.pause(), engine.stepForward(), engine.stepBack(), engine.reset()
+ *   engine.play();  // also: pause(), stepForward(), stepBack(), reset()
  */
 
 class DSAEngine {
@@ -26,10 +32,13 @@ class DSAEngine {
     this.container = container;
     this.array = array;
     this.steps = [];
-    this.cursor = -1; // index of the last step applied
-    this.speed = opts.speed || 600; // ms per step
+    this.cursor = -1;
+    this.speed = opts.speed || 700;
     this.playing = false;
     this.onStepChange = opts.onStepChange || (() => {});
+    this.narrationEl = opts.narrationEl || null;
+    this.pointerRow = null; // built lazily, only if a problem uses setBounds
+    this.pointers = {};
     this._buildBoxes();
   }
 
@@ -43,18 +52,22 @@ class DSAEngine {
       this.container.appendChild(box);
       return box;
     });
+    this.pointerRow = null;
+    this.pointers = {};
   }
 
   load(steps) {
     this.steps = steps;
     this.cursor = -1;
     this._buildBoxes();
+    if (this.narrationEl) this.narrationEl.textContent = '';
   }
 
   reset() {
     this.pause();
     this.cursor = -1;
     this._buildBoxes();
+    if (this.narrationEl) this.narrationEl.textContent = '';
     this.onStepChange(this.cursor, this.steps.length);
   }
 
@@ -80,15 +93,15 @@ class DSAEngine {
 
   async stepBack() {
     if (this.cursor < 0) return;
-    // Simplest correct approach: replay from the start up to cursor-1.
-    // DSA step counts are small (dozens, not thousands) so this is cheap
-    // and avoids writing an "undo" for every action type.
+    // Cheating a bit here: instead of writing a real "undo" for every
+    // action, I just replay everything from scratch up to cursor-1. Step
+    // counts on these problems are like a dozen, so it's instant anyway.
     const target = this.cursor - 1;
     this._buildBoxes();
     this.cursor = -1;
     for (let i = 0; i <= target; i++) {
       this.cursor = i;
-      await this._apply(this.steps[i], true); // instant, no animation
+      await this._apply(this.steps[i], true);
     }
     this.onStepChange(this.cursor, this.steps.length);
   }
@@ -99,12 +112,13 @@ class DSAEngine {
 
   _clearMarks() {
     this.boxes.forEach((b) => {
-      b.classList.remove('is-left', 'is-mid', 'is-right', 'is-compare', 'is-found');
+      b.classList.remove('is-compare', 'is-found', 'is-current');
     });
   }
 
   async _apply(step, instant = false) {
-    const dur = instant ? 0 : 400;
+    const dur = instant ? 0 : 420;
+    if (this.narrationEl) this.narrationEl.textContent = step.note || '';
     const handler = this[`_handle_${step.action}`];
     if (!handler) {
       console.warn(`No handler for action "${step.action}"`, step);
@@ -113,18 +127,50 @@ class DSAEngine {
     await handler.call(this, step, dur);
   }
 
-  // ---- Action handlers: add one method per action your algorithm emits ----
+  // Builds the little L / M / R arrow row under the array the first time
+  // a problem uses setBounds, and moves the arrows around with anime.js
+  // instead of just recoloring box borders — reads a lot more like an
+  // actual pointer walking across the array.
+  _ensurePointerRow() {
+    if (this.pointerRow) return;
+    this.pointerRow = document.createElement('div');
+    this.pointerRow.className = 'pointer-row';
+    this.container.after(this.pointerRow);
+    ['left', 'mid', 'right'].forEach((name) => {
+      const el = document.createElement('div');
+      el.className = `pointer-arrow pointer-${name}`;
+      el.textContent = name === 'left' ? 'L' : name === 'mid' ? 'M' : 'R';
+      el.style.opacity = '0';
+      this.pointerRow.appendChild(el);
+      this.pointers[name] = el;
+    });
+  }
+
+  _movePointer(name, index) {
+    const el = this.pointers[name];
+    const box = this.boxes[index];
+    if (!el || !box) return;
+    const x = box.offsetLeft + box.offsetWidth / 2 - 8;
+    el.style.opacity = '1';
+    if (window.anime) {
+      anime({ targets: el, left: x, duration: 420, easing: 'easeInOutQuad' });
+    } else {
+      el.style.left = `${x}px`;
+    }
+  }
+
+  // ---- Action handlers ----
 
   async _handle_setBounds(step, dur) {
-    this._clearMarks();
+    this._ensurePointerRow();
     const { left, mid, right } = step;
-    if (left != null) this.boxes[left]?.classList.add('is-left');
-    if (mid != null) this.boxes[mid]?.classList.add('is-mid');
-    if (right != null) this.boxes[right]?.classList.add('is-right');
-    if (window.anime && dur) {
-      anime({
-        targets: [this.boxes[left], this.boxes[mid], this.boxes[right]].filter(Boolean),
-        scale: [1, 1.15, 1],
+    if (left != null) this._movePointer('left', left);
+    if (mid != null) this._movePointer('mid', mid);
+    if (right != null) this._movePointer('right', right);
+    if (window.anime && dur && mid != null) {
+      await anime({
+        targets: this.boxes[mid],
+        scale: [1, 1.12, 1],
         duration: dur,
         easing: 'easeInOutQuad',
       }).finished;
@@ -167,21 +213,12 @@ class DSAEngine {
     if (!a || !b) return;
     if (window.anime && dur) {
       const dx = b.offsetLeft - a.offsetLeft;
-      await anime({
-        targets: a,
-        translateX: dx,
-        duration: dur,
-        easing: 'easeInOutQuad',
-      }).finished;
-      await anime({
-        targets: b,
-        translateX: -dx,
-        duration: dur,
-        easing: 'easeInOutQuad',
-      }).finished;
+      await Promise.all([
+        anime({ targets: a, translateX: dx, duration: dur, easing: 'easeInOutQuad' }).finished,
+        anime({ targets: b, translateX: -dx, duration: dur, easing: 'easeInOutQuad' }).finished,
+      ]);
       anime.set([a, b], { translateX: 0 });
     }
-    // swap underlying values + DOM order so future steps stay correct
     [this.array[i], this.array[j]] = [this.array[j], this.array[i]];
     a.querySelector('.dsa-val').textContent = this.array[i];
     b.querySelector('.dsa-val').textContent = this.array[j];
@@ -201,8 +238,8 @@ class DSAEngine {
     }
   }
 
-  // "Currently looking at this element" — used by hash-map / linear scan
-  // style problems (Two Sum, sliding window, etc).
+  // "I'm looking at this element right now" — used by hash-map / linear
+  // scan style problems (Two Sum, sliding window, etc).
   async _handle_visit(step, dur) {
     this._clearMarks();
     const box = this.boxes[step.index];
@@ -217,8 +254,8 @@ class DSAEngine {
     }
   }
 
-  // Marks an element as "stored" (e.g. added to a hash map / set).
-  // Stays marked across future steps until reset.
+  // Marks an element as stored somewhere (hash map / set). Stays marked
+  // until reset, unlike the other handlers which clear old marks first.
   async _handle_insertMap(step, dur) {
     const box = this.boxes[step.index];
     box?.classList.add('is-mapped');
@@ -232,7 +269,7 @@ class DSAEngine {
     }
   }
 
-  // Two (or more) indices together form the answer.
+  // Two (or more) indices together make up the answer.
   async _handle_foundPair(step, dur) {
     this._clearMarks();
     const targets = step.indices.map((i) => this.boxes[i]).filter(Boolean);

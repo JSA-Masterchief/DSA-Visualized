@@ -1,0 +1,31 @@
+{
+  "topics": [
+    { "id": "Arrays", "problems": [
+      { "id": "Two Sum", "difficulty": "Easy", "thumb": "hashmap" },
+      { "id": "Binary Search", "difficulty": "Easy", "thumb": "binarysearch" }
+    ]},
+    { "id": "Strings", "problems": [] },
+    { "id": "Linked Lists", "problems": [] },
+    { "id": "Stacks", "problems": [] },
+    { "id": "Queues", "problems": [] },
+    { "id": "Hash Maps", "problems": [] },
+    { "id": "Sliding Window", "problems": [] },
+    { "id": "Two Pointers", "problems": [] },
+    { "id": "Prefix Sum", "problems": [] },
+    { "id": "Sorting", "problems": [] },
+    { "id": "Recursion", "problems": [] },
+    { "id": "Backtracking", "problems": [] },
+    { "id": "Trees", "problems": [] },
+    { "id": "BST", "problems": [] },
+    { "id": "Heaps", "problems": [] },
+    { "id": "Graphs", "problems": [] },
+    { "id": "Tries", "problems": [] },
+    { "id": "Dynamic Programming", "problems": [] },
+    { "id": "Greedy", "problems": [] },
+    { "id": "Bit Manipulation", "problems": [] },
+    { "id": "Segment Trees", "problems": [] },
+    { "id": "Fenwick Tree", "problems": [] },
+    { "id": "Union Find", "problems": [] },
+    { "id": "Geometry", "problems": [] }
+  ]
+}

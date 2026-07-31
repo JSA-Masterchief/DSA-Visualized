@@ -1,83 +1,92 @@
 # DSA Visualized
 
-One problem a day: a C++ solution, a written explanation, and an animation of
-the actual logic — driven by a single reusable engine instead of a hand-built
-animation per problem.
+Doing DSA daily and actually keeping track of it this time. One problem a
+day, C++ solution, and instead of just a solved LeetCode problem I'm also
+generating a little animation of the logic so I (and hopefully other people)
+can actually see what the algorithm is doing instead of just reading code.
 
-## Structure
+Live site (once GitHub Pages is on): `https://<username>.github.io/DSA-Visualized/`
+
+## How it's organized
+
+By topic, not by difficulty or platform, since that's how I actually revise
+before interviews.
 
 ```
 DSA-Visualized/
+├── index.html              ← home page, pick a topic
+├── assets/
+│   ├── manifest.json       ← list of topics + problems, edit this when adding a problem
+│   ├── site.css / site.js  ← home page + topic listing pages
+│
 ├── engine/
-│   ├── animation-engine.js     ← the only file that knows about anime.js
-│   └── engine.css              ← shared styling for every problem page
+│   ├── animation-engine.js ← only file that touches anime.js
+│   └── engine.css          ← styling for problem pages
 │
 ├── Arrays/
+│   ├── index.html          ← lists problems in this topic
 │   ├── Two Sum/
-│   │   ├── solution.cpp        ← plain solve() + instrumented solveAndTrace()
-│   │   ├── steps.json          ← the trace solveAndTrace() prints
-│   │   ├── index.html          ← plays the trace back with controls
-│   │   └── README.md           ← problem, intuition, dry run, complexity, takeaways
+│   │   ├── solution.cpp
+│   │   ├── steps.json
+│   │   ├── index.html
+│   │   └── README.md
 │   └── Binary Search/
-│       └── (same four files)
+│       └── (same files)
 │
-├── Strings/ Linked Lists/ Stacks/ Queues/ Hash Maps/ Sliding Window/
-├── Two Pointers/ Prefix Sum/ Sorting/ Recursion/ Backtracking/
-├── Trees/ BST/ Heaps/ Graphs/ Tries/ Dynamic Programming/ Greedy/
-├── Bit Manipulation/ Segment Trees/ Fenwick Tree/ Union Find/ Geometry/
-│   (empty topic folders, ready for you to fill in as you go)
-│
-└── .gitignore
+└── Strings/ Linked Lists/ Stacks/ Queues/ Hash Maps/ Sliding Window/ ...
+    (rest of the topics, empty for now)
 ```
 
-Organized by **concept**, not by platform or difficulty — that's what makes
-the repo worth revisiting later instead of just being a pile of solved
-problems.
+## Why the JSON steps thing
 
-## The two-layer split
+I didn't want to write custom animation code every single day. So the C++
+solution has two versions of the same function: `solve()` which is the
+normal one, and `solveAndTrace()` which does the exact same thing but also
+prints out what it did, step by step, as JSON. Stuff like:
 
-1. **Algorithm engine (brain)** — your C++ solution, instrumented to also
-   print a JSON trace of what it did: `visit`, `compare`, `swap`, `discard`,
-   `insertMap`, `found`, `foundPair`... See `solveAndTrace()` in any
-   `solution.cpp`.
-2. **Visualization (artist)** — `engine/animation-engine.js` reads that trace
-   and drives anime.js. It has no idea what Two Sum or Binary Search *are* —
-   it just knows how to animate a `compare` or a `swap`. That's what lets
-   every future sorting problem reuse the same `swap` handler, every future
-   hash-map problem reuse `visit`/`insertMap`, etc.
+```json
+{ "action": "compare", "indices": [2, 5] }
+{ "action": "swap", "indices": [2, 5] }
+```
 
-## Adding a new problem
+`animation-engine.js` reads that list and animates it with anime.js. It
+doesn't know what binary search or two sum even are, it just knows how to
+animate a "compare" or a "swap". So sorting problems, sliding window,
+two pointers — they can all reuse the same handlers instead of me writing
+a new animation from zero every day.
 
-1. Pick the topic folder (or create one), then `Topic/Problem Name/`.
-2. Write `solution.cpp` with a plain `solve()` and a traced
-   `solveAndTrace()` that emits step JSON (copy `Arrays/Two Sum/solution.cpp`
-   as a template — it's the simplest one).
-3. Run it (`g++ -O2 -o solution solution.cpp && ./solution > steps.json`),
-   and mirror the same array/steps inline in `index.html` (copy
-   `Arrays/Two Sum/index.html` and swap the `DATA` object — this keeps the
-   page working from a plain double-click with no fetch/CORS setup).
-4. If the algorithm needs an action the engine doesn't handle yet (e.g. a
-   graph's `visit-edge`), add one `_handle_<action>` method to
-   `animation-engine.js`. The engine keeps growing; you never start an
-   animation from scratch.
-5. Fill in `README.md`: problem link, intuition, dry run, time/space
-   complexity, and — most valuable — **what you learned**.
+## Adding a problem
+
+1. pick the topic folder (make one if it doesn't exist yet)
+2. copy `Arrays/Two Sum/` as a starting point, rename it
+3. write the real solution + the traced version in `solution.cpp`
+4. compile it and run it, save the printed JSON as `steps.json`
+   `g++ -O2 -o solution solution.cpp && ./solution > steps.json`
+5. paste the same steps into the `DATA` object at the top of `index.html`
+   (kept it inline instead of fetching steps.json so the page still works
+   opened straight from the file system, not just from GitHub Pages)
+6. fill in `README.md`
+7. **add the problem to `assets/manifest.json`** — it won't show up on the
+   site otherwise
+8. if a step type doesn't exist yet in `animation-engine.js`, add one
+   `_handle_<action>` method for it
 
 ## Roadmap
 
 Arrays → Strings → Linked Lists → Stacks/Queues → Hash Maps → Binary Search →
 Sliding Window → Two Pointers → Prefix Sum → Sorting → Recursion →
-Backtracking → Trees → BST → Heaps → Graphs → Tries → Dynamic Programming →
-Greedy → Bit Manipulation → Segment Trees → Fenwick Tree → Union Find →
-Geometry
+Backtracking → Trees → BST → Heaps → Graphs → Tries → DP → Greedy →
+Bit Manipulation → Segment Trees → Fenwick Tree → Union Find → Geometry
 
-## Publishing to GitHub Pages
+## Running it locally
 
-Settings → Pages → deploy from the `main` branch, root folder. Every
-`Topic/Problem/index.html` becomes a shareable, interactive URL like:
+Because the pages `fetch()` `manifest.json`, opening `index.html` straight
+from the file system won't load the topic grid (browsers block local
+fetches). Run a tiny server from the repo root instead:
 
 ```
-https://<username>.github.io/DSA-Visualized/Arrays/Two%20Sum/
+python3 -m http.server 8000
 ```
 
-No build step — it's plain HTML/CSS/JS.
+then open `http://localhost:8000`. Individual problem pages (like Two Sum)
+don't fetch anything, so those work fine even double-clicked directly.

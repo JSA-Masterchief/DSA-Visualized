@@ -1,12 +1,13 @@
 // Two Sum
 // https://leetcode.com/problems/two-sum/
 //
-// solve() is the plain O(n) hash-map solution you'd write in an interview.
-// solveAndTrace() is the same logic, instrumented to print JSON steps that
-// animation-engine.js can replay.
+// solve() = normal O(n) hash map solution.
+// solveAndTrace() = same thing but it prints out each step as JSON so
+// the animation can replay it. keeping them separate so the "real"
+// solution stays clean and readable on its own.
 //
-// Build:  g++ -O2 -o solution solution.cpp
-// Run:    ./solution   (prints steps.json to stdout)
+// build: g++ -O2 -o solution solution.cpp
+// run:   ./solution     (dumps the step JSON to stdout, redirect into steps.json)
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -64,13 +65,10 @@ int main() {
 }
 
 /*
-Time Complexity:  O(n) — one pass, each hash-map lookup/insert is O(1) average.
-Space Complexity: O(n) — the hash map can hold up to n-1 entries.
+time: O(n), one pass, hash map lookup/insert is O(1) average
+space: O(n), map can hold up to n-1 entries
 
-What I learned:
-The brute force is O(n^2): for every element, scan the rest of the array for
-its complement. The hash map trick flips the question from "what's out there"
-to "have I already seen what I need" — you check for the complement BEFORE
-inserting the current element, which is also what naturally avoids using the
-same index twice.
+notes to self:
+check the map BEFORE inserting the current element. if you insert first,
+nums[i] can match against itself when target happens to be 2*nums[i].
 */

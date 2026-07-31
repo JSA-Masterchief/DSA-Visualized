@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="page-title">
+    <div class="eyebrow">DSA Visualized</div>
+    <h1>Pick a topic</h1>
+    <p class="sub">Daily DSA practice, one folder per concept. Click into a topic to see the problems solved so far.</p>
+  </div>
+  <div class="grid" id="topics-grid"></div>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+  window.SITE_ROOT = '.';
+  loadManifest().then((manifest) => {
+    renderTopicsGrid(document.getElementById('topics-grid'), manifest);
+  });
+</script>
+</body>
+</html>

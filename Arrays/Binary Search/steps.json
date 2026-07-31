@@ -1,15 +1,11 @@
-{
-  "array": [1, 3, 7, 8, 12, 15, 19, 22, 27, 31],
-  "target": 15,
-  "steps": [
-    { "action": "setBounds", "left": 0, "mid": 4, "right": 9 },
-    { "action": "compare", "indices": [4] },
-    { "action": "discard", "range": [0, 4] },
-    { "action": "setBounds", "left": 5, "mid": 7, "right": 9 },
-    { "action": "compare", "indices": [7] },
-    { "action": "discard", "range": [7, 9] },
-    { "action": "setBounds", "left": 5, "mid": 6, "right": 6 },
-    { "action": "compare", "indices": [6] },
-    { "action": "found", "index": 6 }
-  ]
-}
+[
+  { "action": "setBounds", "left": 0, "mid": 4, "right": 9 },
+  { "action": "compare", "indices": [4] },
+  { "action": "discard", "range": [0, 4] },
+  { "action": "setBounds", "left": 5, "mid": 7, "right": 9 },
+  { "action": "compare", "indices": [7] },
+  { "action": "discard", "range": [7, 9] },
+  { "action": "setBounds", "left": 5, "mid": 5, "right": 6 },
+  { "action": "compare", "indices": [5] },
+  { "action": "found", "index": 5 }
+]

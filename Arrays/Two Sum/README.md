@@ -1,77 +1,58 @@
 # Two Sum
 
-**Link:** https://leetcode.com/problems/two-sum/
-**Difficulty:** Easy
-**Tags:** Array, Hash Map
+link: https://leetcode.com/problems/two-sum/
+difficulty: easy
+tags: array, hash map
 
----
+## the problem
 
-## Problem
-
-Given an array of integers `nums` and an integer `target`, return the indices
-of the two numbers that add up to `target`. Assume exactly one solution
-exists, and you can't use the same element twice.
+given an array and a target, return the indices of the two numbers that add
+up to it. only one valid answer, can't reuse the same element twice.
 
 ```
 nums = [2, 7, 11, 15], target = 9
-→ [0, 1]   (2 + 7 = 9)
+answer -> [0, 1]   (2 + 7 = 9)
 ```
 
----
+## how I thought about it
 
-## Intuition
+brute force is check every pair, O(n^2), obviously works but slow.
 
-Brute force checks every pair: for each element, scan the rest of the array
-for its complement. That's O(n²).
+the thing that clicked for me: instead of asking "what number do I need to
+find later", flip it to "have I already seen the number I need". so as I
+walk the array once, before I even store the current number, I check if its
+complement is already in the map. if it is, done. if not, store the current
+number and move on.
 
-The trick: instead of searching forward for the complement, remember what
-you've already seen. As you walk the array once, ask "have I already seen
-`target - nums[i]`?" *before* storing the current element. If yes, you're
-done. If no, store the current value and keep going.
+that "check before insert" order matters — if I inserted first, `nums[i]`
+could accidentally match itself when target is exactly double the value.
 
-This flips the direction of the search — from "look ahead" to "look back at
-what I've recorded" — which is what turns it into a single O(n) pass.
+## dry run
 
----
+nums = [2, 7, 11, 15], target = 9
 
-## Dry Run
+| i | nums[i] | need (9 - nums[i]) | in map? | |
+|---|---|---|---|---|
+| 0 | 2 | 7 | no | store 2 -> 0 |
+| 1 | 7 | 2 | yes, at index 0 | return [0, 1] |
 
-`nums = [2, 7, 11, 15]`, `target = 9`, map starts empty.
+## animation
 
-| i | nums[i] | complement (9 - nums[i]) | in map? | action |
-|---|---------|---------------------------|---------|--------|
-| 0 | 2       | 7                         | no      | store `2 → 0` |
-| 1 | 7       | 2                         | **yes** (index 0) | return `[0, 1]` |
+`index.html` — plays exactly the two steps above. small hash map panel on
+the side shows what's currently stored.
 
----
+## solution
 
-## Animation
+`solution.cpp`. `solve()` is the actual answer, `solveAndTrace()` is the
+same thing but prints out steps for the animation.
 
-Open `index.html` in a browser (or via GitHub Pages). It plays back exactly
-these two steps: visiting index 0 and storing it, then visiting index 1 and
-immediately finding its complement already in the map.
+## complexity
 
----
+time: O(n) — one pass, hash map ops are O(1) average
+space: O(n) — map can hold up to n-1 entries right before it finds the pair
 
-## C++ Solution
+## takeaway
 
-See `solution.cpp` — `solve()` is the plain version, `solveAndTrace()` is the
-same logic instrumented to emit `steps.json`.
-
----
-
-## Time Complexity
-
-O(n) — single pass, O(1) average-case hash map operations.
-
-## Space Complexity
-
-O(n) — the map can hold up to n-1 entries before the pair is found.
-
----
-
-## What I Learned
-
-Checking the map *before* inserting the current element is what prevents
-using the same index twice — if you inserted first, `nums[i]` could match
-against itself when `target == 2 * nums[i]`.
+this is basically the pattern for a bunch of "find a pair/pattern in one
+pass" problems — trade a second loop for O(n) extra memory by remembering
+what you've seen.
