@@ -1,0 +1,13 @@
+{
+  "chars": ["{", "[", "(", ")", "]", "}"],
+  "valid": true,
+  "steps": [
+    {"index":0,"bad":-1,"op":"push","stack":[{"ch":"{","at":0}],"greens":[],"note":"'{' is an opener — push it"},
+    {"index":1,"bad":-1,"op":"push","stack":[{"ch":"{","at":0},{"ch":"[","at":1}],"greens":[],"note":"'[' is an opener — push it"},
+    {"index":2,"bad":-1,"op":"push","stack":[{"ch":"{","at":0},{"ch":"[","at":1},{"ch":"(","at":2}],"greens":[],"note":"'(' is an opener — push it"},
+    {"index":3,"bad":-1,"op":"pop","stack":[{"ch":"{","at":0},{"ch":"[","at":1}],"greens":[2,3],"note":"')' closes '(' — pop the match"},
+    {"index":4,"bad":-1,"op":"pop","stack":[{"ch":"{","at":0}],"greens":[2,3,1,4],"note":"']' closes '[' — pop the match"},
+    {"index":5,"bad":-1,"op":"pop","stack":[],"greens":[2,3,1,4,0,5],"note":"'}' closes '{' — pop the match"},
+    {"index":-1,"bad":-1,"op":"done","stack":[],"greens":[2,3,1,4,0,5],"note":"stack is empty — every bracket matched, valid"}
+  ]
+}

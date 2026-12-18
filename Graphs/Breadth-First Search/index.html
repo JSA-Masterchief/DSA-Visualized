@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Breadth-First Search — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Graphs</a> / Breadth-First Search
+</div>
+
+<header>
+  <div class="eyebrow">Graphs &nbsp;·&nbsp; Medium</div>
+  <h1>Breadth-First Search</h1>
+  <p class="sub">A FIFO queue drives the traversal: dequeue a node, visit it, and
+    enqueue its unseen neighbours. Nodes come out in order of distance from the
+    source — so BFS finds shortest paths in an unweighted graph.</p>
+</header>
+
+<div id="stage" class="free">
+  <div class="graph-stage">
+    <svg id="graph" class="graph-svg" width="460" height="220" viewBox="0 0 460 220"></svg>
+    <div class="queue-panel">
+      <h3>queue (front → back)</h3>
+      <div class="queue-row" id="queue"></div>
+      <div class="visited-row">
+        <h3 class="side-h">visited</h3>
+        <div id="visited"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="narration"></div>
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--pointer-m)"></span> in queue</span>
+  <span><span class="dot" style="background:var(--current)"></span> visiting</span>
+  <span><span class="dot" style="background:var(--found)"></span> visited</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset">⟲ reset</button>
+  <button id="btn-back">◀ step</button>
+  <button id="btn-play">▶ play</button>
+  <button id="btn-fwd">step ▶</button>
+</div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  O(V + E) time, O(V) space.<br/>
+  Steps come from <code>solution.cpp</code> → <code>steps.json</code>.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script>
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const svg = document.getElementById('graph');
+    const queueEl = document.getElementById('queue');
+    const visitedEl = document.getElementById('visited');
+    const progress = document.getElementById('progress');
+
+    // draw static edges once
+    const edgeEls = [];
+    DATA.edges.forEach(([a, b]) => {
+      const line = document.createElementNS(SVGNS, 'line');
+      line.setAttribute('class', 'gedge');
+      line.setAttribute('x1', DATA.x[a]); line.setAttribute('y1', DATA.y[a]);
+      line.setAttribute('x2', DATA.x[b]); line.setAttribute('y2', DATA.y[b]);
+      svg.appendChild(line);
+    });
+    // node groups
+    const nodeEls = [];
+    for (let i = 0; i < DATA.n; i++) {
+      const g = document.createElementNS(SVGNS, 'g');
+      g.setAttribute('class', 'gnode');
+      const c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('cx', DATA.x[i]); c.setAttribute('cy', DATA.y[i]); c.setAttribute('r', 18);
+      const t = document.createElementNS(SVGNS, 'text');
+      t.setAttribute('x', DATA.x[i]); t.setAttribute('y', DATA.y[i] + 5);
+      t.setAttribute('text-anchor', 'middle'); t.textContent = i;
+      g.appendChild(c); g.appendChild(t); svg.appendChild(g);
+      nodeEls.push(g);
+    }
+
+    function render(step) {
+      const q = step ? step.queue : [];
+      const vis = new Set(step ? step.visited : []);
+      const inQ = new Set(q);
+      const cur = step ? step.current : -1;
+      nodeEls.forEach((g, i) => {
+        g.classList.remove('is-queued', 'is-current', 'is-visited');
+        if (i === cur) g.classList.add('is-current');
+        else if (vis.has(i)) g.classList.add('is-visited');
+        else if (inQ.has(i)) g.classList.add('is-queued');
+      });
+      queueEl.innerHTML = q.map((x) => `<div class="q-item">${x}</div>`).join('') || '<span style="color:var(--dim);font-size:12px">empty</span>';
+      visitedEl.innerHTML = (step ? step.visited : []).map((x) => `<span class="v-item">${x}</span>`).join('') || '<span style="color:var(--dim);font-size:12px">—</span>';
+    }
+
+    const engine = new DSAEngine(null, [], {
+      speed: 950,
+      render: (s) => render(s),
+      clear: () => render(null),
+      narrationEl: document.getElementById('narration'),
+      onStepChange: (c, t) => { progress.textContent = `step ${c + 1} / ${t}`; },
+    });
+    engine.load(DATA.steps);
+    progress.textContent = `step 0 / ${DATA.steps.length}`;
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress,
+    });
+  });
+</script>
+
+</body>
+</html>

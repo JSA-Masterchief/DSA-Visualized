@@ -138,3 +138,7 @@ h1 { font-size: 30px; margin: 0 0 10px; font-weight: 600; }
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
+
+.card.is-empty { opacity: 0.5; }
+.card.is-empty:hover { opacity: 0.8; border-color: var(--line); transform: none; }
+.card.is-empty .count-badge { color: var(--dim); }

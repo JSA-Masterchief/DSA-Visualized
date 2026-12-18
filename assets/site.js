@@ -27,12 +27,20 @@ function renderTopicsGrid(container, manifest) {
   container.innerHTML = manifest.topics.map((t) => {
     const count = t.problems.length;
     const href = `${window.SITE_ROOT}/${encodeURIComponent(t.id)}/index.html`;
-    return `<a class="card" href="${href}">
+    const badge = count === 0 ? 'soon' : `${count} problem${count === 1 ? '' : 's'}`;
+    return `<a class="card${count === 0 ? ' is-empty' : ''}" href="${href}">
       <div class="card-thumb">${thumbHTML(t.problems[0]?.thumb)}</div>
       <div class="card-name">${t.id}</div>
-      <div class="count-badge">${count} problem${count === 1 ? '' : 's'}</div>
+      <div class="count-badge">${badge}</div>
     </a>`;
   }).join('');
+}
+
+// Small summary line for the home page: "N problems across M topics".
+function summarise(manifest) {
+  const topics = manifest.topics.filter((t) => t.problems.length > 0).length;
+  const problems = manifest.topics.reduce((s, t) => s + t.problems.length, 0);
+  return `${problems} problem${problems === 1 ? '' : 's'} across ${topics} topic${topics === 1 ? '' : 's'} so far — more added as I go.`;
 }
 
 function renderProblemsGrid(container, topicId, manifest) {

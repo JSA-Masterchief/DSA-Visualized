@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Valid Palindrome — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Two Pointers</a> / Valid Palindrome
+</div>
+
+<header>
+  <div class="eyebrow">Two Pointers &nbsp;·&nbsp; Easy</div>
+  <h1>Valid Palindrome</h1>
+  <p class="sub">One pointer at each end. Matching characters step inward; a single
+    mismatch ends it. When the pointers meet, every pair matched — no reversed
+    copy, no extra memory.</p>
+</header>
+
+<div id="stage"></div>
+<div id="narration"></div>
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--pointer-l)"></span> left</span>
+  <span><span class="dot" style="background:var(--pointer-r)"></span> right</span>
+  <span><span class="dot" style="background:var(--pointer-m)"></span> comparing</span>
+  <span><span class="dot" style="background:var(--found)"></span> palindrome</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset">⟲ reset</button>
+  <button id="btn-back">◀ step</button>
+  <button id="btn-play">▶ play</button>
+  <button id="btn-fwd">step ▶</button>
+</div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  O(n) time, O(1) space.<br/>
+  Steps come from <code>solution.cpp</code> → <code>steps.json</code>.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const progress = document.getElementById('progress');
+    const engine = new DSAEngine(stage, [...DATA.array], {
+      speed: 800,
+      narrationEl: document.getElementById('narration'),
+      onStepChange: (c, t) => { progress.textContent = `step ${c + 1} / ${t}`; },
+    });
+    engine.load(DATA.steps);
+    progress.textContent = `step 0 / ${DATA.steps.length}`;
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress,
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -21,6 +21,8 @@
   window.SITE_ROOT = '.';
   loadManifest().then((manifest) => {
     renderTopicsGrid(document.getElementById('topics-grid'), manifest);
+    const sub = document.querySelector('.page-title .sub');
+    if (sub) sub.textContent = summarise(manifest);
   });
 </script>
 </body>

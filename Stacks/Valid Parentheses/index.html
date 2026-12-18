@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Valid Parentheses — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Stacks</a> / Valid Parentheses
+</div>
+
+<header>
+  <div class="eyebrow">Stacks &nbsp;·&nbsp; Easy</div>
+  <h1>Valid Parentheses</h1>
+  <p class="sub">Push every opening bracket. For every closing bracket, the top of
+    the stack must be its match — pop it. Empty stack at the end means everything
+    paired up.</p>
+</header>
+
+<div id="stage" class="free">
+  <div class="char-row" id="chars"></div>
+  <div style="display:flex; justify-content:center; margin-top:28px">
+    <div class="stack-wrap" id="stack"></div>
+  </div>
+</div>
+<div id="narration"></div>
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--current)"></span> current char</span>
+  <span><span class="dot" style="background:var(--pointer-l)"></span> on the stack</span>
+  <span><span class="dot" style="background:var(--found)"></span> matched</span>
+  <span><span class="dot" style="background:var(--pointer-r)"></span> mismatch</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset">⟲ reset</button>
+  <button id="btn-back">◀ step</button>
+  <button id="btn-play">▶ play</button>
+  <button id="btn-fwd">step ▶</button>
+</div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  O(n) time, O(n) space (the stack).<br/>
+  Steps come from <code>solution.cpp</code> → <code>steps.json</code>.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const charsEl = document.getElementById('chars');
+    const stackEl = document.getElementById('stack');
+    const progress = document.getElementById('progress');
+
+    function drawChars(step) {
+      const greens = new Set(step ? step.greens : []);
+      charsEl.innerHTML = DATA.chars.map((c, i) => {
+        let cls = 'char';
+        if (step && i === step.bad) cls += ' is-bad';
+        else if (greens.has(i)) cls += ' is-ok';
+        else if (step && i === step.index) cls += ' is-current';
+        return `<div class="${cls}">${c}</div>`;
+      }).join('');
+    }
+
+    function drawStack(step) {
+      const items = step ? step.stack : [];
+      const base = '<div class="stack-base">stack</div>';
+      const cells = items.map((it) => `<div class="stack-item">${it.ch}</div>`).join('');
+      stackEl.innerHTML = base + cells;
+    }
+
+    function render(step, cursor, instant) {
+      drawChars(step);
+      drawStack(step);
+      if (!instant && window.anime) {
+        const last = stackEl.querySelector('.stack-item:last-child');
+        if (last && step.op === 'push') anime({ targets: last, scale: [0.6, 1], duration: 300, easing: 'easeOutBack' });
+      }
+    }
+    function clear() { drawChars(null); drawStack(null); }
+
+    const engine = new DSAEngine(null, [], {
+      speed: 850,
+      render,
+      clear,
+      narrationEl: document.getElementById('narration'),
+      onStepChange: (c, t) => { progress.textContent = `step ${c + 1} / ${t}`; },
+    });
+    engine.load(DATA.steps);
+    progress.textContent = `step 0 / ${DATA.steps.length}`;
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress,
+    });
+  });
+</script>
+
+</body>
+</html>

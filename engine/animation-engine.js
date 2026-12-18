@@ -7,19 +7,33 @@
  * the only place that actually knows how to turn those steps into motion
  * with anime.js.
  *
- * Steps I'm using so far:
- *   { action: "compare", indices: [2, 5] }
- *   { action: "swap", indices: [2, 5] }
- *   { action: "setBounds", left: 0, mid: 4, right: 8 }
- *   { action: "discard", range: [0, 3] }
- *   { action: "found", index: 4 }
- *   { action: "visit", index: 1 }
- *   { action: "insertMap", index: 1 }
- *   { action: "foundPair", indices: [0, 1] }
+ * TWO MODES
+ * ---------
+ * 1. Array mode (default). You hand the engine an array and it draws a row
+ *    of boxes. Steps then animate those boxes. Actions understood:
+ *      { action: "compare", indices: [2, 5] }
+ *      { action: "swap", indices: [2, 5] }
+ *      { action: "setBounds", left: 0, mid: 4, right: 8 }
+ *      { action: "discard", range: [0, 3] }
+ *      { action: "window", left: 1, right: 3 }     // sliding window band
+ *      { action: "found", index: 4 }
+ *      { action: "visit", index: 1 }
+ *      { action: "insertMap", index: 1 }
+ *      { action: "foundPair", indices: [0, 1] }
+ *    Pass { variant: "bars" } to size each box's height by its value — used
+ *    by the sorting visualisers.
  *
- * If a new problem needs an action that isn't here (e.g. graphs will need
- * something like "visitNode"), just add a _handle_<action> method below.
- * Everything else in the file stays the same.
+ * 2. Custom mode. For structures that aren't a flat array (stacks, linked
+ *    lists, graphs, DP tables) the box renderer doesn't fit, so you give the
+ *    engine a render function instead and it becomes a pure step sequencer:
+ *      new DSAEngine(stage, [], {
+ *        render: (step, cursor, instant) => { ...draw this step... },
+ *        clear:  () => { ...reset your DOM to the start state... },
+ *        narrationEl, onStepChange,
+ *      });
+ *    The engine still owns play / pause / step / back / reset; your render
+ *    function just has to be a pure function of the step (back and reset
+ *    replay from the start with instant=true, so never rely on deltas).
  *
  * Usage:
  *   const engine = new DSAEngine(stageEl, array, { narrationEl });
@@ -30,24 +44,45 @@
 class DSAEngine {
   constructor(container, array, opts = {}) {
     this.container = container;
-    this.array = array;
+    this.array = array || [];
     this.steps = [];
     this.cursor = -1;
     this.speed = opts.speed || 700;
     this.playing = false;
     this.onStepChange = opts.onStepChange || (() => {});
     this.narrationEl = opts.narrationEl || null;
+    this.variant = opts.variant || 'boxes';
+    this.customRender = opts.render || null;   // custom mode if provided
+    this.customClear = opts.clear || null;
     this.pointerRow = null; // built lazily, only if a problem uses setBounds
     this.pointers = {};
+    this._build();
+  }
+
+  get custom() { return !!this.customRender; }
+
+  _build() {
+    if (this.custom) {
+      if (this.customClear) this.customClear();
+      return;
+    }
     this._buildBoxes();
+  }
+
+  _barHeight(val) {
+    const vals = this.array.map((v) => (typeof v === 'number' ? v : 0));
+    const max = Math.max(1, ...vals.map(Math.abs));
+    return 34 + Math.round((Math.abs(val) / max) * 92); // 34..126px
   }
 
   _buildBoxes() {
     this.container.innerHTML = '';
+    const bars = this.variant === 'bars';
     this.boxes = this.array.map((val, i) => {
       const box = document.createElement('div');
-      box.className = 'dsa-box';
+      box.className = bars ? 'dsa-box dsa-bar' : 'dsa-box';
       box.dataset.index = i;
+      if (bars) box.style.height = `${this._barHeight(val)}px`;
       box.innerHTML = `<span class="dsa-val">${val}</span><span class="dsa-idx">${i}</span>`;
       this.container.appendChild(box);
       return box;
@@ -59,14 +94,14 @@ class DSAEngine {
   load(steps) {
     this.steps = steps;
     this.cursor = -1;
-    this._buildBoxes();
+    this._build();
     if (this.narrationEl) this.narrationEl.textContent = '';
   }
 
   reset() {
     this.pause();
     this.cursor = -1;
-    this._buildBoxes();
+    this._build();
     if (this.narrationEl) this.narrationEl.textContent = '';
     this.onStepChange(this.cursor, this.steps.length);
   }
@@ -97,7 +132,7 @@ class DSAEngine {
     // action, I just replay everything from scratch up to cursor-1. Step
     // counts on these problems are like a dozen, so it's instant anyway.
     const target = this.cursor - 1;
-    this._buildBoxes();
+    this._build();
     this.cursor = -1;
     for (let i = 0; i <= target; i++) {
       this.cursor = i;
@@ -119,6 +154,10 @@ class DSAEngine {
   async _apply(step, instant = false) {
     const dur = instant ? 0 : 420;
     if (this.narrationEl) this.narrationEl.textContent = step.note || '';
+    if (this.custom) {
+      await this.customRender(step, this.cursor, instant);
+      return;
+    }
     const handler = this[`_handle_${step.action}`];
     if (!handler) {
       console.warn(`No handler for action "${step.action}"`, step);
@@ -192,6 +231,24 @@ class DSAEngine {
     }
   }
 
+  // Highlights a contiguous band [left, right] as the current window and
+  // clears any previous band. Used by sliding-window problems.
+  async _handle_window(step, dur) {
+    const { left, right } = step;
+    this.boxes.forEach((b, i) => {
+      b.classList.toggle('is-window', i >= left && i <= right);
+      b.classList.toggle('is-window-edge', i === left || i === right);
+    });
+    if (window.anime && dur) {
+      await anime({
+        targets: this.boxes.slice(left, right + 1),
+        translateY: [-6, 0],
+        duration: dur,
+        easing: 'easeOutQuad',
+      }).finished;
+    }
+  }
+
   async _handle_compare(step, dur) {
     this._clearMarks();
     const targets = step.indices.map((i) => this.boxes[i]).filter(Boolean);
@@ -222,6 +279,10 @@ class DSAEngine {
     [this.array[i], this.array[j]] = [this.array[j], this.array[i]];
     a.querySelector('.dsa-val').textContent = this.array[i];
     b.querySelector('.dsa-val').textContent = this.array[j];
+    if (this.variant === 'bars') {
+      a.style.height = `${this._barHeight(this.array[i])}px`;
+      b.style.height = `${this._barHeight(this.array[j])}px`;
+    }
   }
 
   async _handle_found(step, dur) {
@@ -234,6 +295,20 @@ class DSAEngine {
         scale: [1, 1.3, 1],
         duration: dur * 1.5,
         easing: 'easeOutElastic(1, .6)',
+      }).finished;
+    }
+  }
+
+  // Marks a run of boxes as locked/sorted and leaves them marked.
+  async _handle_lock(step, dur) {
+    const idxs = step.indices || (step.index != null ? [step.index] : []);
+    idxs.forEach((i) => this.boxes[i]?.classList.add('is-sorted'));
+    if (window.anime && dur) {
+      await anime({
+        targets: idxs.map((i) => this.boxes[i]).filter(Boolean),
+        scale: [1, 1.12, 1],
+        duration: dur,
+        easing: 'easeOutQuad',
       }).finished;
     }
   }
@@ -283,4 +358,28 @@ class DSAEngine {
       }).finished;
     }
   }
+}
+
+/**
+ * wireControls — standard play / pause / step / back / reset wiring so each
+ * problem page doesn't repeat it. Pass the engine and the button elements.
+ * Optional onReset runs after the engine resets (e.g. clear a side panel).
+ */
+function wireControls(engine, els, onReset) {
+  const { play, fwd, back, reset, progress } = els;
+  const setProgress = () => {
+    if (progress) progress.textContent = `step ${engine.cursor + 1} / ${engine.steps.length}`;
+  };
+  setProgress();
+  if (play) play.addEventListener('click', () => {
+    if (engine.playing) { engine.pause(); play.textContent = '▶ play'; }
+    else { play.textContent = '⏸ pause'; engine.play().then(() => { play.textContent = '▶ play'; }); }
+  });
+  if (fwd) fwd.addEventListener('click', () => engine.stepForward());
+  if (back) back.addEventListener('click', () => engine.stepBack());
+  if (reset) reset.addEventListener('click', () => {
+    engine.reset();
+    if (play) play.textContent = '▶ play';
+    if (onReset) onReset();
+  });
 }

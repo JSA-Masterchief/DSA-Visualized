@@ -1,0 +1,11 @@
+{
+  "vals": [1, 2, 3, 4],
+  "newHead": 3,
+  "steps": [
+    {"prev":-1,"curr":0,"next":1,"left":[],"note":"save next (2), point 1 back to null"},
+    {"prev":0,"curr":1,"next":2,"left":[0],"note":"save next (3), point 2 back to 1"},
+    {"prev":1,"curr":2,"next":3,"left":[0,1],"note":"save next (4), point 3 back to 2"},
+    {"prev":2,"curr":3,"next":-1,"left":[0,1,2],"note":"save next (null), point 4 back to 3"},
+    {"prev":3,"curr":-1,"next":-1,"left":[0,1,2],"note":"curr is null — list reversed, new head is 4"}
+  ]
+}

@@ -5,22 +5,36 @@
       { "id": "Binary Search", "difficulty": "Easy", "thumb": "binarysearch" }
     ]},
     { "id": "Strings", "problems": [] },
-    { "id": "Linked Lists", "problems": [] },
-    { "id": "Stacks", "problems": [] },
+    { "id": "Linked Lists", "problems": [
+      { "id": "Reverse Linked List", "difficulty": "Easy", "thumb": "default" }
+    ]},
+    { "id": "Stacks", "problems": [
+      { "id": "Valid Parentheses", "difficulty": "Easy", "thumb": "default" }
+    ]},
     { "id": "Queues", "problems": [] },
     { "id": "Hash Maps", "problems": [] },
-    { "id": "Sliding Window", "problems": [] },
-    { "id": "Two Pointers", "problems": [] },
+    { "id": "Sliding Window", "problems": [
+      { "id": "Maximum Sum Subarray", "difficulty": "Easy", "thumb": "default" }
+    ]},
+    { "id": "Two Pointers", "problems": [
+      { "id": "Valid Palindrome", "difficulty": "Easy", "thumb": "binarysearch" }
+    ]},
     { "id": "Prefix Sum", "problems": [] },
-    { "id": "Sorting", "problems": [] },
+    { "id": "Sorting", "problems": [
+      { "id": "Bubble Sort", "difficulty": "Easy", "thumb": "default" }
+    ]},
     { "id": "Recursion", "problems": [] },
     { "id": "Backtracking", "problems": [] },
     { "id": "Trees", "problems": [] },
     { "id": "BST", "problems": [] },
     { "id": "Heaps", "problems": [] },
-    { "id": "Graphs", "problems": [] },
+    { "id": "Graphs", "problems": [
+      { "id": "Breadth-First Search", "difficulty": "Medium", "thumb": "default" }
+    ]},
     { "id": "Tries", "problems": [] },
-    { "id": "Dynamic Programming", "problems": [] },
+    { "id": "Dynamic Programming", "problems": [
+      { "id": "Climbing Stairs", "difficulty": "Easy", "thumb": "default" }
+    ]},
     { "id": "Greedy", "problems": [] },
     { "id": "Bit Manipulation", "problems": [] },
     { "id": "Segment Trees", "problems": [] },
