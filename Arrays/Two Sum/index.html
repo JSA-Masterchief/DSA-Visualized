@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <title>Two Sum — DSA Visualized</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="One pass, one hash map. For each value, ask whether the number that would complete the pair has already been seen — that turns the O(n²) double loop into O(n)." />
 <link rel="stylesheet" href="../../engine/engine.css" />
 </head>
 <body>
@@ -13,94 +14,76 @@
 </div>
 
 <header>
-  <div class="eyebrow">Arrays &nbsp;/&nbsp; Hash Maps &nbsp;·&nbsp; Easy</div>
+  <div class="eyebrow">Arrays &nbsp;·&nbsp; Easy</div>
   <h1>Two Sum</h1>
-  <p class="sub">Instead of checking every pair, walk the array once and keep asking
-    "have I already seen the number I need?"</p>
+  <p class="sub">One pass, one hash map. For each value, ask whether the number that would complete the pair has already been seen — that turns the O(n²) double loop into O(n).</p>
 </header>
 
 <div id="stage"></div>
 <div id="narration"></div>
-
-<div class="legend">
-  <span><span class="dot" style="background:var(--current)"></span> visiting</span>
-  <span><span class="dot" style="background:var(--current)"></span> stored (dot)</span>
-  <span><span class="dot" style="background:var(--found)"></span> answer</span>
+<div id="map-panel">
+  <h3>hash map (value &rarr; index)</h3>
+  <div id="map-entries"><div class="empty">nothing stored yet</div></div>
 </div>
 
-<div id="map-panel">
-  <h3>hash map (value → index)</h3>
-  <div id="map-entries"><div class="empty">empty</div></div>
+<div class="legend">
+  <span><span class="dot" style="background:var(--current)"></span> looking at</span>
+  <span><span class="dot" style="background:var(--current)"></span> stored in the map</span>
+  <span><span class="dot" style="background:var(--found)"></span> the pair</span>
 </div>
 
 <div class="controls">
-  <button id="btn-reset">⟲ reset</button>
-  <button id="btn-back">◀ step</button>
-  <button id="btn-play">▶ play</button>
-  <button id="btn-fwd">step ▶</button>
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
 </div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
 <div id="progress">step 0 / 0</div>
 
 <footer>
   target: 9 &nbsp;·&nbsp; array: [2, 7, 11, 15]<br/>
-  steps come from <code>solveAndTrace()</code> in <code>solution.cpp</code>, mirrored below (also saved in <code>steps.json</code>).
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 <script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
 <script>
-  const DATA = {
-    array: [2, 7, 11, 15],
-    target: 9,
-    steps: [
-      { action: "visit", index: 0, note: "i = 0, nums[0] = 2. complement = 9 - 2 = 7. not in the map yet." },
-      { action: "insertMap", index: 0, note: "store 2 → index 0" },
-      { action: "visit", index: 1, note: "i = 1, nums[1] = 7. complement = 9 - 7 = 2." },
-      { action: "foundPair", indices: [0, 1], note: "2 is already in the map at index 0. return [0, 1]." }
-    ]
-  };
-
-  const stage = document.getElementById('stage');
-  const progress = document.getElementById('progress');
-  const narration = document.getElementById('narration');
-  const mapEntries = document.getElementById('map-entries');
-  const btnPlay = document.getElementById('btn-play');
-  const btnFwd = document.getElementById('btn-fwd');
-  const btnBack = document.getElementById('btn-back');
-  const btnReset = document.getElementById('btn-reset');
-
-  function renderMapUpTo(cursor) {
-    const entries = [];
-    for (let i = 0; i <= cursor; i++) {
-      const step = DATA.steps[i];
-      if (step.action === 'insertMap') entries.push([DATA.array[step.index], step.index]);
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const engine = new DSAEngine(stage, DATA.init.array, {
+      speed: 850,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    // Mirror the hash map the C++ is building, rebuilt from scratch each
+    // step so stepping back stays exact.
+    const mapPanel = document.getElementById('map-entries');
+    function paintMap(cursor) {
+      const rows = [];
+      for (let i = 0; i <= cursor; i++) {
+        const st = DATA.steps[i];
+        if (st.action === 'insertMap') rows.push([DATA.init.array[st.index], st.index]);
+      }
+      mapPanel.innerHTML = rows.length
+        ? rows.map(([v, i]) => `<div class="entry"><span>${v}</span><span>index ${i}</span></div>`).join('')
+        : '<div class="empty">nothing stored yet</div>';
     }
-    mapEntries.innerHTML = entries.length
-      ? entries.map(([v, i]) => `<div class="entry"><span>${v}</span><span>index ${i}</span></div>`).join('')
-      : '<div class="empty">empty</div>';
-  }
-
-  const engine = new DSAEngine(stage, [...DATA.array], {
-    speed: 900,
-    narrationEl: narration,
-    onStepChange: (cursor, total) => {
-      progress.textContent = `step ${cursor + 1} / ${total}`;
-      renderMapUpTo(cursor);
-    }
-  });
-  engine.load(DATA.steps);
-  progress.textContent = `step 0 / ${DATA.steps.length}`;
-
-  btnPlay.addEventListener('click', () => {
-    if (engine.playing) { engine.pause(); btnPlay.textContent = '▶ play'; }
-    else { engine.play(); btnPlay.textContent = '⏸ pause'; }
-  });
-  btnFwd.addEventListener('click', () => engine.stepForward());
-  btnBack.addEventListener('click', () => engine.stepBack());
-  btnReset.addEventListener('click', () => {
-    engine.reset();
-    btnPlay.textContent = '▶ play';
-    renderMapUpTo(-1);
+    const prev = engine.onStepChange;
+    engine.onStepChange = (c, t) => { prev(c, t); paintMap(c); };
+    paintMap(-1);
+    window.__engine = engine; // handle for tests/geometry-check.html
   });
 </script>
 

@@ -1,26 +1,27 @@
 # Reverse Linked List
 
-Reverse a singly linked list in one pass, in place. The iterative solution
-keeps three pointers and flips one link at a time:
+**Linked Lists · Easy**
 
-```cpp
-ListNode* prev = nullptr;
-while (curr) {
-    ListNode* next = curr->next; // 1. save the rest of the list
-    curr->next = prev;           // 2. flip this link backwards
-    prev = curr;                 // 3. slide the window forward
-    curr = next;
-}
-return prev; // new head
+Three pointers — `prev`, `curr`, `next` — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows between them turn around, and the ∅ follows the real tail.
+
+## How the animation is produced
+
+`solution.cpp` solves the problem and prints one **full-state frame per step**
+as JSON. The page replays those frames; it never recomputes the algorithm in
+JavaScript. If the C++ changes, the animation changes with it.
+
+```bash
+g++ -std=c++17 -O2 solution.cpp -o solve && ./solve > steps.json
 ```
 
-The order matters: you must save `next` **before** overwriting `curr->next`,
-or you lose the rest of the list. When `curr` falls off the end, `prev` is the
-new head.
+## Complexity
 
-- **Time:** O(n) — one pass.
-- **Space:** O(1) — three pointers, no copy.
+**O(n)** time — one pass. **O(1)** extra space — three pointers, no copies.
 
-In the visualiser the nodes stay in place and the arrows turn around, which is
-the mental model worth keeping. `solution.cpp` prints the pointer trace to
-`steps.json`.
+## Files
+
+| file | what it is |
+|---|---|
+| `solution.cpp` | the algorithm, and the trace printer |
+| `steps.json` | the frames the page replays |
+| `index.html` | the page (renderer: `list`) |

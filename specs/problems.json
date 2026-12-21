@@ -1,0 +1,444 @@
+[
+  {
+    "topic": "Arrays",
+    "title": "Binary Search",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 900,
+    "blurb": "Watch <code>left</code>, <code>mid</code> and <code>right</code> walk toward the answer as half the remaining range is thrown away at every step.",
+    "legend": [
+      [
+        "left",
+        "pointer-l"
+      ],
+      [
+        "mid",
+        "pointer-m"
+      ],
+      [
+        "right",
+        "pointer-r"
+      ],
+      [
+        "found",
+        "found"
+      ]
+    ],
+    "footer": "target: 15 &nbsp;·&nbsp; array: [1, 3, 7, 8, 12, 15, 19, 22, 27, 31]",
+    "complexity": "**O(log n)** time — the range halves each iteration. **O(1)** space."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 850,
+    "blurb": "One pass, one hash map. For each value, ask whether the number that would complete the pair has already been seen — that turns the O(n²) double loop into O(n).",
+    "legend": [
+      [
+        "looking at",
+        "current"
+      ],
+      [
+        "stored in the map",
+        "current"
+      ],
+      [
+        "the pair",
+        "found"
+      ]
+    ],
+    "footer": "target: 9 &nbsp;·&nbsp; array: [2, 7, 11, 15]",
+    "complexity": "**O(n)** time — one pass with O(1) average map operations. **O(n)** space for the map.",
+    "extraHTML": "<div id=\"map-panel\">\n  <h3>hash map (value &rarr; index)</h3>\n  <div id=\"map-entries\"><div class=\"empty\">nothing stored yet</div></div>\n</div>",
+    "extraJS": "    // Mirror the hash map the C++ is building, rebuilt from scratch each\n    // step so stepping back stays exact.\n    const mapPanel = document.getElementById('map-entries');\n    function paintMap(cursor) {\n      const rows = [];\n      for (let i = 0; i <= cursor; i++) {\n        const st = DATA.steps[i];\n        if (st.action === 'insertMap') rows.push([DATA.init.array[st.index], st.index]);\n      }\n      mapPanel.innerHTML = rows.length\n        ? rows.map(([v, i]) => `<div class=\"entry\"><span>${v}</span><span>index ${i}</span></div>`).join('')\n        : '<div class=\"empty\">nothing stored yet</div>';\n    }\n    const prev = engine.onStepChange;\n    engine.onStepChange = (c, t) => { prev(c, t); paintMap(c); };\n    paintMap(-1);\n"
+  },
+  {
+    "topic": "Linked Lists",
+    "title": "Reverse Linked List",
+    "difficulty": "Easy",
+    "renderer": "list",
+    "speed": 900,
+    "blurb": "Three pointers — <code>prev</code>, <code>curr</code>, <code>next</code> — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows between them turn around, and the ∅ follows the real tail.",
+    "legend": [
+      [
+        "prev",
+        "pointer-r"
+      ],
+      [
+        "curr",
+        "current"
+      ],
+      [
+        "next",
+        "pointer-l"
+      ],
+      [
+        "→ original link &nbsp; ← flipped link",
+        null
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time — one pass. **O(1)** extra space — three pointers, no copies."
+  },
+  {
+    "topic": "Strings",
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 650,
+    "blurb": "Two pointers start at the ends and walk toward each other, swapping as they go. They meet in the middle after exactly n/2 swaps — no second array needed.",
+    "legend": [
+      [
+        "left / right",
+        "pointer-l"
+      ],
+      [
+        "swapping",
+        "pointer-m"
+      ],
+      [
+        "final",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space — reversed in place.",
+    "complexity": "**O(n)** time — each character is touched once. **O(1)** space — swapped in place."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "Contains Duplicate",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 700,
+    "blurb": "Walk the array once, remembering every value in a hash set. The first value already in the set is a duplicate — no sorting, no nested loop.",
+    "legend": [
+      [
+        "looking at",
+        "current"
+      ],
+      [
+        "stored in the set",
+        "current"
+      ],
+      [
+        "duplicate",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(n) space — trading memory for a single pass.",
+    "complexity": "**O(n)** time — one pass, O(1) set lookups. **O(n)** space for the set. Sorting first would be O(n log n) time but O(1) space."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Jump Game",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Sweep left to right tracking only the furthest index reachable so far. If the sweep ever stands past that reach, you are stuck. One number is enough — no search, no DP table.",
+    "legend": [
+      [
+        "standing here",
+        "current"
+      ],
+      [
+        "reachable",
+        "pointer-m"
+      ],
+      [
+        "goal",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time — a single sweep. **O(1)** space — one running maximum."
+  },
+  {
+    "topic": "Bit Manipulation",
+    "title": "Single Number",
+    "difficulty": "Easy",
+    "renderer": "bits",
+    "speed": 900,
+    "blurb": "Every value appears twice except one. Because <code>x ^ x == 0</code> and <code>x ^ 0 == x</code>, XOR-ing the whole array cancels the pairs and leaves the loner — watch the bits annihilate.",
+    "legend": [
+      [
+        "bit set",
+        "pointer-l"
+      ],
+      [
+        "result",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space — no hash set needed.",
+    "complexity": "**O(n)** time, **O(1)** space. XOR is associative and commutative, so order doesn't matter."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Fibonacci Call Tree",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 600,
+    "blurb": "The naive recursion drawn as the call tree it actually builds. A node lights up when entered and turns green with its answer when it returns. The repeated subtrees are the whole argument for memoisation.",
+    "legend": [
+      [
+        "being evaluated",
+        "current"
+      ],
+      [
+        "returned",
+        "found"
+      ]
+    ],
+    "footer": "O(φⁿ) time without memoisation — the duplicated subtrees are visible above.",
+    "complexity": "**O(φⁿ)** time (φ ≈ 1.618) — the tree roughly doubles each level. **O(n)** space for the call stack. Memoising collapses it to O(n) time."
+  },
+  {
+    "topic": "Trees",
+    "title": "Inorder Traversal",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Left subtree, then the node, then the right subtree. Run it on a binary search tree and the values come out in sorted order, which is the quickest way to check a BST is valid.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "already output",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(h) space for the call stack.",
+    "complexity": "**O(n)** time — every node is visited once. **O(h)** space for the recursion stack, where h is the height."
+  },
+  {
+    "topic": "BST",
+    "title": "Search in a BST",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 850,
+    "blurb": "One comparison per node throws away an entire subtree. That is the whole point of a BST: the search walks a single root-to-node path instead of scanning everything.",
+    "legend": [
+      [
+        "comparing",
+        "current"
+      ],
+      [
+        "path taken",
+        "found"
+      ],
+      [
+        "discarded",
+        "dim"
+      ],
+      [
+        "target",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(h) time — O(log n) on a balanced tree, O(n) on a degenerate one.",
+    "complexity": "**O(h)** time where h is the height: **O(log n)** when balanced, **O(n)** worst case if the tree is a chain. **O(1)** space iteratively."
+  },
+  {
+    "topic": "Heaps",
+    "title": "Build Max Heap",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Sift down from the last internal node back to the root. Each sift pushes a too-small value down until both children are smaller. Building bottom-up is O(n), not O(n log n).",
+    "legend": [
+      [
+        "sifting",
+        "current"
+      ],
+      [
+        "children compared",
+        "pointer-m"
+      ],
+      [
+        "subtree settled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) to build — most nodes are near the bottom and barely move.",
+    "complexity": "**O(n)** time. The naive bound is O(n log n), but nodes near the leaves sift down very little; the sum telescopes to O(n). **O(1)** extra space."
+  },
+  {
+    "topic": "Queues",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 650,
+    "blurb": "A monotonic deque holds indices whose values strictly decrease, so the front is always the window's maximum. Each index is pushed and popped at most once, making the sweep O(n) rather than O(n·k).",
+    "legend": [
+      [
+        "current index",
+        "current"
+      ],
+      [
+        "window",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(k) space.",
+    "complexity": "**O(n)** time — amortised, since every index enters and leaves the deque exactly once. **O(k)** space for the deque."
+  },
+  {
+    "topic": "Prefix Sum",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 800,
+    "blurb": "Since <code>sum(i..j) = prefix[j] − prefix[i−1]</code>, counting subarrays that sum to k reduces to asking how many earlier prefixes equal <code>prefix[j] − k</code>. A hash map answers that in O(1).",
+    "legend": [
+      [
+        "current index",
+        "current"
+      ]
+    ],
+    "footer": "O(n) time, O(n) space — one pass with a hash map.",
+    "complexity": "**O(n)** time, **O(n)** space. The brute force over all subarrays is O(n²); prefix sums plus a map remove the inner loop."
+  },
+  {
+    "topic": "Backtracking",
+    "title": "N-Queens",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 420,
+    "blurb": "Place one queen per row. Before committing to a square, check the column and both diagonals against the queens already placed. A dead end backtracks — lift the last queen and try the next column.",
+    "legend": [
+      [
+        "trying",
+        "current"
+      ],
+      [
+        "rejected / backtracked",
+        "pointer-r"
+      ],
+      [
+        "queen placed",
+        "found"
+      ]
+    ],
+    "footer": "Exponential in the worst case, but pruning cuts the real search enormously.",
+    "complexity": "**O(n!)** in the worst case, far less in practice: each placement prunes whole branches. **O(n)** space for the board plus recursion."
+  },
+  {
+    "topic": "Tries",
+    "title": "Insert and Search",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 600,
+    "blurb": "A prefix tree: words that share a prefix share nodes. Lookup costs O(length of the word) and never depends on how many words are stored. A <code>*</code> marks the end of a real word.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "path walked",
+        "found"
+      ],
+      [
+        "word found",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(L) insert and search, where L is the word length.",
+    "complexity": "**O(L)** time per insert or search, independent of the number of stored words. **O(total characters)** space, reduced by shared prefixes."
+  },
+  {
+    "topic": "Segment Trees",
+    "title": "Range Sum Query",
+    "difficulty": "Hard",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Build the tree bottom-up so every node holds the sum of its range. A query then takes only the nodes sitting entirely inside the range — O(log n) nodes instead of summing the whole span.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "built",
+        "found"
+      ],
+      [
+        "taken for the answer",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n) to build, O(log n) per query, O(log n) per update.",
+    "complexity": "**O(n)** build, **O(log n)** range query and point update, **O(n)** space. A prefix-sum array beats it on queries but cannot handle updates."
+  },
+  {
+    "topic": "Fenwick Tree",
+    "title": "Prefix Sums",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "A binary indexed tree. Slot <code>i</code> stores the sum of the <code>i &amp; -i</code> values ending at <code>i</code>, so update and query both walk the set bits of the index — all in one flat array.",
+    "legend": [
+      [
+        "slot touched",
+        "found"
+      ],
+      [
+        "current slot",
+        "current"
+      ]
+    ],
+    "footer": "O(log n) update and query, O(n) space, far less code than a segment tree.",
+    "complexity": "**O(log n)** per update and per prefix query — each step clears one set bit. **O(n)** space, with a much smaller constant than a segment tree."
+  },
+  {
+    "topic": "Union Find",
+    "title": "Connected Components",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 800,
+    "blurb": "Each node starts alone. Every edge either merges two components or is redundant. Union by size keeps the trees shallow, so <code>find</code> is effectively constant time.",
+    "legend": [
+      [
+        "endpoints",
+        "current"
+      ],
+      [
+        "merged edge",
+        "found"
+      ],
+      [
+        "redundant",
+        "line"
+      ]
+    ],
+    "footer": "Near O(1) amortised per operation (inverse Ackermann).",
+    "complexity": "**O(α(n))** amortised per union or find — inverse Ackermann, under 5 for any realistic n. **O(n)** space."
+  },
+  {
+    "topic": "Geometry",
+    "title": "Convex Hull",
+    "difficulty": "Hard",
+    "renderer": "points",
+    "speed": 420,
+    "blurb": "Andrew's monotone chain: sort by x, then sweep left to right for the lower hull and back for the upper. Any point making a non-left turn gets popped, so only the outer boundary survives.",
+    "legend": [
+      [
+        "on the chain",
+        "found"
+      ],
+      [
+        "considering",
+        "current"
+      ],
+      [
+        "popped",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n log n), dominated by the initial sort.",
+    "complexity": "**O(n log n)** time — the sort dominates; the two sweeps are O(n) because each point is pushed and popped at most once. **O(n)** space."
+  }
+]

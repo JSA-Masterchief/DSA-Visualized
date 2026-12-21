@@ -1,0 +1,35 @@
+{
+  "init": { "nodes": [
+    {"id":0,"parent":-1,"side":"L","label":"4"},
+    {"id":1,"parent":0,"side":"L","label":"3"},
+    {"id":2,"parent":1,"side":"L","label":"2"},
+    {"id":3,"parent":2,"side":"L","label":"1"},
+    {"id":4,"parent":2,"side":"R","label":"0"},
+    {"id":5,"parent":1,"side":"R","label":"1"},
+    {"id":6,"parent":0,"side":"R","label":"2"},
+    {"id":7,"parent":6,"side":"L","label":"1"},
+    {"id":8,"parent":6,"side":"R","label":"0"}
+  ] },
+  "answer": 3,
+  "steps": [
+    {"marks":{"is-current":[0],"is-visited":[]},"labels":{},"panels":{"call stack":["fib(4)"]},"note":"call fib(4)"},
+    {"marks":{"is-current":[1],"is-visited":[]},"labels":{},"panels":{"call stack":["fib(4)","fib(3)"]},"note":"call fib(3)"},
+    {"marks":{"is-current":[2],"is-visited":[]},"labels":{},"panels":{"call stack":["fib(4)","fib(3)","fib(2)"]},"note":"call fib(2)"},
+    {"marks":{"is-current":[3],"is-visited":[]},"labels":{},"panels":{"call stack":["fib(4)","fib(3)","fib(2)","fib(1)"]},"note":"call fib(1)"},
+    {"marks":{"is-current":[3],"is-visited":[3]},"labels":{"3":"1=1"},"panels":{"call stack":["fib(4)","fib(3)","fib(2)","fib(1)"]},"note":"fib(1) is a base case — return 1"},
+    {"marks":{"is-current":[4],"is-visited":[3]},"labels":{"3":"1=1"},"panels":{"call stack":["fib(4)","fib(3)","fib(2)","fib(0)"]},"note":"call fib(0)"},
+    {"marks":{"is-current":[4],"is-visited":[3,4]},"labels":{"3":"1=1","4":"0=0"},"panels":{"call stack":["fib(4)","fib(3)","fib(2)","fib(0)"]},"note":"fib(0) is a base case — return 0"},
+    {"marks":{"is-current":[2],"is-visited":[2,3,4]},"labels":{"2":"2=1","3":"1=1","4":"0=0"},"panels":{"call stack":["fib(4)","fib(3)","fib(2)"]},"note":"fib(2) = 1 + 0 = 1"},
+    {"marks":{"is-current":[5],"is-visited":[2,3,4]},"labels":{"2":"2=1","3":"1=1","4":"0=0"},"panels":{"call stack":["fib(4)","fib(3)","fib(1)"]},"note":"call fib(1)"},
+    {"marks":{"is-current":[5],"is-visited":[2,3,4,5]},"labels":{"2":"2=1","3":"1=1","4":"0=0","5":"1=1"},"panels":{"call stack":["fib(4)","fib(3)","fib(1)"]},"note":"fib(1) is a base case — return 1"},
+    {"marks":{"is-current":[1],"is-visited":[1,2,3,4,5]},"labels":{"1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1"},"panels":{"call stack":["fib(4)","fib(3)"]},"note":"fib(3) = 1 + 1 = 2"},
+    {"marks":{"is-current":[6],"is-visited":[1,2,3,4,5]},"labels":{"1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1"},"panels":{"call stack":["fib(4)","fib(2)"]},"note":"call fib(2)"},
+    {"marks":{"is-current":[7],"is-visited":[1,2,3,4,5]},"labels":{"1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1"},"panels":{"call stack":["fib(4)","fib(2)","fib(1)"]},"note":"call fib(1)"},
+    {"marks":{"is-current":[7],"is-visited":[1,2,3,4,5,7]},"labels":{"1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1","7":"1=1"},"panels":{"call stack":["fib(4)","fib(2)","fib(1)"]},"note":"fib(1) is a base case — return 1"},
+    {"marks":{"is-current":[8],"is-visited":[1,2,3,4,5,7]},"labels":{"1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1","7":"1=1"},"panels":{"call stack":["fib(4)","fib(2)","fib(0)"]},"note":"call fib(0)"},
+    {"marks":{"is-current":[8],"is-visited":[1,2,3,4,5,7,8]},"labels":{"1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1","7":"1=1","8":"0=0"},"panels":{"call stack":["fib(4)","fib(2)","fib(0)"]},"note":"fib(0) is a base case — return 0"},
+    {"marks":{"is-current":[6],"is-visited":[1,2,3,4,5,6,7,8]},"labels":{"1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1","6":"2=1","7":"1=1","8":"0=0"},"panels":{"call stack":["fib(4)","fib(2)"]},"note":"fib(2) = 1 + 0 = 1"},
+    {"marks":{"is-current":[0],"is-visited":[0,1,2,3,4,5,6,7,8]},"labels":{"0":"4=3","1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1","6":"2=1","7":"1=1","8":"0=0"},"panels":{"call stack":["fib(4)"]},"note":"fib(4) = 2 + 1 = 3"},
+    {"marks":{"is-current":[],"is-visited":[0,1,2,3,4,5,6,7,8]},"labels":{"0":"4=3","1":"3=2","2":"2=1","3":"1=1","4":"0=0","5":"1=1","6":"2=1","7":"1=1","8":"0=0"},"panels":{"call stack":[]},"note":"every call has returned — fib(4) = 3"}
+  ]
+}

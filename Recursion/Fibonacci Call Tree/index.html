@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Fibonacci Call Tree — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The naive recursion drawn as the call tree it actually builds. A node lights up when entered and turns green with its answer when it returns. The repeated subtrees are the whole argument for memoisation." />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Recursion</a> / Fibonacci Call Tree
+</div>
+
+<header>
+  <div class="eyebrow">Recursion &nbsp;·&nbsp; Easy</div>
+  <h1>Fibonacci Call Tree</h1>
+  <p class="sub">The naive recursion drawn as the call tree it actually builds. A node lights up when entered and turns green with its answer when it returns. The repeated subtrees are the whole argument for memoisation.</p>
+</header>
+
+<div id="stage" class="free"></div>
+<div id="narration"></div>
+
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--current)"></span> being evaluated</span>
+  <span><span class="dot" style="background:var(--found)"></span> returned</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
+</div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  O(φⁿ) time without memoisation — the duplicated subtrees are visible above.<br/>
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const r = Renderers.tree(stage, DATA.init);
+    const engine = new DSAEngine(null, [], {
+      speed: 600,
+      render: r.render,
+      clear: r.clear,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
+  });
+</script>
+
+</body>
+</html>

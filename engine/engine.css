@@ -93,17 +93,21 @@ h1 { font-size: 28px; margin: 0 0 10px; font-weight: 600; }
   position: relative;
   height: 22px;
   width: 100%;
-  max-width: 560px;
   margin-top: 2px;
 }
 .pointer-arrow {
   position: absolute;
   top: 0;
+  left: 0;
   width: 16px;
   text-align: center;
   font-size: 12px;
   font-weight: 700;
-  transition: opacity .2s;
+  /* `left` is transitioned in CSS, never animated in JS — see _movePointer. */
+  transition: left .42s cubic-bezier(.4, 0, .2, 1), opacity .2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer-arrow { transition: none; }
 }
 .pointer-arrow::before { content: "▲"; display: block; font-size: 10px; }
 .pointer-left  { color: var(--pointer-l); }
@@ -278,3 +282,114 @@ footer code { color: var(--text); }
 .dp-cell.is-src { border-color: var(--pointer-l); box-shadow: 0 0 0 1px rgba(79,209,197,0.25) inset; }
 .dp-cell.is-current { border-color: var(--current); box-shadow: 0 0 0 1px var(--current) inset; }
 .dp-cell.is-done { border-color: var(--found); background: rgba(107,230,117,0.07); }
+
+/* Respect the OS "reduce motion" setting: show every state change instantly
+   rather than gliding into it. This is also what makes the visualisations
+   testable — the headless geometry checks run with this forced on, so they
+   measure final positions instead of mid-transition ones. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ================================================================== *
+ * Shared renderer styles (engine/renderers.js)                        *
+ * ================================================================== */
+
+/* side panels used by every custom renderer */
+.ll-panels { display: flex; flex-direction: column; gap: 16px; min-width: 150px; }
+.panel-block h3 { margin: 0 0 8px; }
+.panel-val { font-size: 20px; font-weight: 700; }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; min-height: 30px; }
+.chip {
+  min-width: 30px; height: 30px; padding: 0 9px; border-radius: 6px;
+  background: #0e1526; border: 1px solid var(--pointer-m);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+}
+.chip-empty { color: var(--dim); font-size: 12px; font-style: italic; align-self: center; }
+
+/* linked list */
+.ll-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.ll-arrow.fwd { color: var(--dim); transform: none; }
+.ll-arrow.rev { color: var(--found); transform: none; }
+.ll-arrow.none { color: #2a3350; }
+.ll-node.is-prev { border-color: var(--pointer-r); box-shadow: 0 0 0 1px var(--pointer-r) inset; }
+.ll-node.is-next { border-color: var(--pointer-l); box-shadow: 0 0 0 1px var(--pointer-l) inset; }
+.ll-node.is-slow { border-color: var(--pointer-m); box-shadow: 0 0 0 1px var(--pointer-m) inset; }
+.ll-node.is-fast { border-color: var(--pointer-r); box-shadow: 0 0 0 1px var(--pointer-r) inset; }
+
+/* stack columns */
+.stack-cols { display: flex; gap: 40px; justify-content: center; align-items: flex-start; margin-top: 22px; flex-wrap: wrap; }
+.stack-col { display: flex; flex-direction: column; align-items: center; }
+
+/* tree / graph holder */
+.tree-holder { display: flex; justify-content: center; }
+.tree-svg { background: #0e1526; border: 1px solid var(--line); border-radius: 10px; }
+.tedge { stroke: var(--line); stroke-width: 2; transition: stroke .2s; }
+.tedge.is-path { stroke: var(--found); stroke-width: 3; }
+.tedge.is-active { stroke: var(--current); stroke-width: 3; }
+.tnode circle { fill: #11182b; stroke: var(--line); stroke-width: 2; transition: stroke .2s, fill .2s; }
+.tnode text { fill: var(--text); font-size: 13px; font-weight: 600; }
+.tnode.is-current circle { stroke: var(--current); fill: rgba(167,139,250,0.16); }
+.tnode.is-visited circle { stroke: var(--found); fill: rgba(107,230,117,0.12); }
+.tnode.is-queued  circle { stroke: var(--pointer-m); }
+.tnode.is-target  circle { stroke: var(--pointer-r); fill: rgba(244,91,105,0.14); }
+.tnode.is-dim     circle { opacity: .35; }
+.tnode.is-dim     text   { opacity: .35; }
+
+/* generic table (dp, grids, fenwick, segment trees) */
+.tbl { display: inline-flex; flex-direction: column; gap: 6px; }
+.tbl-row { display: flex; gap: 6px; }
+.tbl-cell {
+  min-width: 48px; height: 50px; border-radius: 8px; background: #0e1526;
+  border: 1px solid var(--line); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 0 6px;
+  transition: border-color .2s, background .2s;
+}
+.tbl-v { font-size: 16px; font-weight: 600; }
+.tbl-i { font-size: 10px; color: var(--dim); margin-top: 2px; }
+.tbl-head {
+  min-width: 48px; height: 26px; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--dim); letter-spacing: .06em;
+}
+.tbl-rowhead { height: 50px; }
+.tbl-corner { min-width: 48px; }
+.tbl-cell.is-current { border-color: var(--current); box-shadow: 0 0 0 1px var(--current) inset; }
+.tbl-cell.is-src     { border-color: var(--pointer-l); box-shadow: 0 0 0 1px var(--pointer-l) inset; }
+.tbl-cell.is-done    { border-color: var(--found); background: rgba(107,230,117,0.07); }
+.tbl-cell.is-answer  { border-color: var(--found); background: rgba(107,230,117,0.18); }
+.tbl-cell.is-block   { background: #1b2136; border-color: #2a3350; color: var(--dim); }
+
+/* bit rows */
+.bits-host { display: flex; flex-direction: column; gap: 10px; }
+.bit-row { display: flex; align-items: center; gap: 5px; }
+.bit-label { width: 74px; text-align: right; font-size: 12px; color: var(--dim); margin-right: 8px; }
+.bit {
+  width: 28px; height: 32px; border-radius: 6px; background: #0e1526;
+  border: 1px solid var(--line); display: flex; align-items: center;
+  justify-content: center; font-size: 15px; color: var(--dim);
+  transition: border-color .2s, color .2s, background .2s;
+}
+.bit.on { color: var(--text); border-color: var(--pointer-l); background: rgba(79,209,197,0.10); }
+.bit.is-current { border-color: var(--current); box-shadow: 0 0 0 1px var(--current) inset; }
+.bit-value { margin-left: 12px; font-size: 13px; color: var(--dim); }
+.bit-row.is-result .bit.on { border-color: var(--found); background: rgba(107,230,117,0.14); }
+
+/* geometry points */
+.gnode.pt circle { fill: #11182b; stroke: var(--line); }
+.gnode.pt text { fill: var(--dim); font-size: 11px; }
+.gnode.pt.is-hull circle { stroke: var(--found); fill: rgba(107,230,117,0.18); }
+.gnode.pt.is-current circle { stroke: var(--current); fill: rgba(167,139,250,0.2); }
+.gnode.pt.is-reject circle { stroke: var(--pointer-r); }
+.hull-line { stroke: var(--found); stroke-width: 2; }
+
+/* scrubber */
+.scrub-wrap { display: flex; align-items: center; gap: 10px; margin-top: 14px; width: min(460px, 90vw); }
+input[type="range"] { flex: 1; accent-color: var(--pointer-m); background: transparent; cursor: pointer; }
+.ll-panels.row { flex-direction: row; gap: 30px; justify-content: center; margin-top: 20px; }
+.ll-panels.row .panel-val { font-size: 16px; }
+.ll-panels.row .side-h { margin-bottom: 4px; }

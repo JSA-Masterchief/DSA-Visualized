@@ -1,0 +1,23 @@
+{
+  "init": { "rows": 2, "cols": 7, "rowLabels": ["nums", "prefix"] },
+  "k": 7,
+  "answer": 3,
+  "steps": [
+    {"cells":[[3,4,7,2,-3,1,4],[null,null,null,null,null,null,null]],"marks":{"is-current":[]},"panels":{"looking for prefix":"-","prefix counts":["0x1"],"subarrays found":0},"note":"k = 7. Start with prefix 0 seen once (the empty prefix)."},
+    {"cells":[[3,4,7,2,-3,1,4],[3,null,null,null,null,null,null]],"marks":{"is-current":[[0,0],[1,0]]},"panels":{"looking for prefix":"-4","prefix counts":["0x1"],"subarrays found":0},"note":"prefix through index 0 is 3"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,null,null,null,null,null,null]],"marks":{"is-current":[[0,0],[1,0]]},"panels":{"looking for prefix":"-4","prefix counts":["0x1"],"subarrays found":0},"note":"no earlier prefix equals -4 — no subarray ends here"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,null,null,null,null,null]],"marks":{"is-current":[[0,1],[1,1]]},"panels":{"looking for prefix":"0","prefix counts":["0x1","3x1"],"subarrays found":0},"note":"prefix through index 1 is 7"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,null,null,null,null,null]],"marks":{"is-current":[[0,1],[1,1]]},"panels":{"looking for prefix":"0","prefix counts":["0x1","3x1"],"subarrays found":1},"note":"prefix 0 was seen 1x — that many subarrays ending here sum to 7 (total 1)"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,null,null,null,null]],"marks":{"is-current":[[0,2],[1,2]]},"panels":{"looking for prefix":"7","prefix counts":["0x1","3x1","7x1"],"subarrays found":1},"note":"prefix through index 2 is 14"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,null,null,null,null]],"marks":{"is-current":[[0,2],[1,2]]},"panels":{"looking for prefix":"7","prefix counts":["0x1","3x1","7x1"],"subarrays found":2},"note":"prefix 7 was seen 1x — that many subarrays ending here sum to 7 (total 2)"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,null,null,null]],"marks":{"is-current":[[0,3],[1,3]]},"panels":{"looking for prefix":"9","prefix counts":["0x1","3x1","7x1","14x1"],"subarrays found":2},"note":"prefix through index 3 is 16"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,null,null,null]],"marks":{"is-current":[[0,3],[1,3]]},"panels":{"looking for prefix":"9","prefix counts":["0x1","3x1","7x1","14x1"],"subarrays found":2},"note":"no earlier prefix equals 9 — no subarray ends here"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,13,null,null]],"marks":{"is-current":[[0,4],[1,4]]},"panels":{"looking for prefix":"6","prefix counts":["0x1","3x1","7x1","14x1","16x1"],"subarrays found":2},"note":"prefix through index 4 is 13"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,13,null,null]],"marks":{"is-current":[[0,4],[1,4]]},"panels":{"looking for prefix":"6","prefix counts":["0x1","3x1","7x1","14x1","16x1"],"subarrays found":2},"note":"no earlier prefix equals 6 — no subarray ends here"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,13,14,null]],"marks":{"is-current":[[0,5],[1,5]]},"panels":{"looking for prefix":"7","prefix counts":["0x1","3x1","7x1","13x1","14x1","16x1"],"subarrays found":2},"note":"prefix through index 5 is 14"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,13,14,null]],"marks":{"is-current":[[0,5],[1,5]]},"panels":{"looking for prefix":"7","prefix counts":["0x1","3x1","7x1","13x1","14x1","16x1"],"subarrays found":3},"note":"prefix 7 was seen 1x — that many subarrays ending here sum to 7 (total 3)"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,13,14,18]],"marks":{"is-current":[[0,6],[1,6]]},"panels":{"looking for prefix":"11","prefix counts":["0x1","3x1","7x1","13x1","14x2","16x1"],"subarrays found":3},"note":"prefix through index 6 is 18"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,13,14,18]],"marks":{"is-current":[[0,6],[1,6]]},"panels":{"looking for prefix":"11","prefix counts":["0x1","3x1","7x1","13x1","14x2","16x1"],"subarrays found":3},"note":"no earlier prefix equals 11 — no subarray ends here"},
+    {"cells":[[3,4,7,2,-3,1,4],[3,7,14,16,13,14,18]],"marks":{"is-current":[]},"panels":{"looking for prefix":"-","prefix counts":["0x1","3x1","7x1","13x1","14x2","16x1","18x1"],"subarrays found":3},"note":"one pass done — 3 subarrays sum to 7"}
+  ]
+}

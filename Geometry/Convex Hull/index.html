@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Convex Hull — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Andrew&#x27;s monotone chain: sort by x, then sweep left to right for the lower hull and back for the upper. Any point making a non-left turn gets popped, so only the outer boundary survives." />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Geometry</a> / Convex Hull
+</div>
+
+<header>
+  <div class="eyebrow">Geometry &nbsp;·&nbsp; Hard</div>
+  <h1>Convex Hull</h1>
+  <p class="sub">Andrew's monotone chain: sort by x, then sweep left to right for the lower hull and back for the upper. Any point making a non-left turn gets popped, so only the outer boundary survives.</p>
+</header>
+
+<div id="stage" class="free"></div>
+<div id="narration"></div>
+
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--found)"></span> on the chain</span>
+  <span><span class="dot" style="background:var(--current)"></span> considering</span>
+  <span><span class="dot" style="background:var(--pointer-r)"></span> popped</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
+</div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  O(n log n), dominated by the initial sort.<br/>
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const r = Renderers.points(stage, DATA.init);
+    const engine = new DSAEngine(null, [], {
+      speed: 420,
+      render: r.render,
+      clear: r.clear,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
+  });
+</script>
+
+</body>
+</html>

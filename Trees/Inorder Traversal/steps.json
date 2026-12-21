@@ -1,0 +1,28 @@
+{
+  "init": { "nodes": [
+    {"id":0,"parent":-1,"side":"L","label":"4"},
+    {"id":1,"parent":0,"side":"L","label":"2"},
+    {"id":2,"parent":0,"side":"R","label":"6"},
+    {"id":3,"parent":1,"side":"L","label":"1"},
+    {"id":4,"parent":1,"side":"R","label":"3"},
+    {"id":5,"parent":2,"side":"L","label":"5"},
+    {"id":6,"parent":2,"side":"R","label":"7"}
+  ] },
+  "steps": [
+    {"marks":{"is-current":[0],"is-visited":[]},"panels":{"output":[]},"note":"enter node 4 — go left first"},
+    {"marks":{"is-current":[1],"is-visited":[]},"panels":{"output":[]},"note":"enter node 2 — go left first"},
+    {"marks":{"is-current":[3],"is-visited":[]},"panels":{"output":[]},"note":"enter node 1 — go left first"},
+    {"marks":{"is-current":[3],"is-visited":[3]},"panels":{"output":[1]},"note":"left subtree done — output 1"},
+    {"marks":{"is-current":[1],"is-visited":[3,1]},"panels":{"output":[1,2]},"note":"left subtree done — output 2"},
+    {"marks":{"is-current":[4],"is-visited":[3,1]},"panels":{"output":[1,2]},"note":"enter node 3 — go left first"},
+    {"marks":{"is-current":[4],"is-visited":[3,1,4]},"panels":{"output":[1,2,3]},"note":"left subtree done — output 3"},
+    {"marks":{"is-current":[0],"is-visited":[3,1,4,0]},"panels":{"output":[1,2,3,4]},"note":"left subtree done — output 4"},
+    {"marks":{"is-current":[2],"is-visited":[3,1,4,0]},"panels":{"output":[1,2,3,4]},"note":"enter node 6 — go left first"},
+    {"marks":{"is-current":[5],"is-visited":[3,1,4,0]},"panels":{"output":[1,2,3,4]},"note":"enter node 5 — go left first"},
+    {"marks":{"is-current":[5],"is-visited":[3,1,4,0,5]},"panels":{"output":[1,2,3,4,5]},"note":"left subtree done — output 5"},
+    {"marks":{"is-current":[2],"is-visited":[3,1,4,0,5,2]},"panels":{"output":[1,2,3,4,5,6]},"note":"left subtree done — output 6"},
+    {"marks":{"is-current":[6],"is-visited":[3,1,4,0,5,2]},"panels":{"output":[1,2,3,4,5,6]},"note":"enter node 7 — go left first"},
+    {"marks":{"is-current":[6],"is-visited":[3,1,4,0,5,2,6]},"panels":{"output":[1,2,3,4,5,6,7]},"note":"left subtree done — output 7"},
+    {"marks":{"is-current":[],"is-visited":[3,1,4,0,5,2,6]},"panels":{"output":[1,2,3,4,5,6,7]},"note":"traversal complete — the tree is a BST, so the output is sorted"}
+  ]
+}

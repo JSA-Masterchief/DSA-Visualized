@@ -1,0 +1,81 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>geometry check</title></head>
+<body><pre id="out">running</pre>
+<script>
+// Loads a problem page in an iframe, clicks through every step using the real
+// on-page buttons, and after each step asserts that the visualisation is sane:
+//   * exactly one pointer-row exists (no ghost rows left by reset/step-back)
+//   * every visible pointer arrow lines up with the centre of some box
+//   * no element has escaped its container horizontally
+const params = new URLSearchParams(location.search);
+const page = params.get('p');
+const lines = [];
+const log = (s) => { lines.push(s); document.getElementById('out').textContent = lines.join('\n'); };
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+function checkFrame(doc, label) {
+  const problems = [];
+  const rows = doc.querySelectorAll('.pointer-row');
+  if (rows.length > 1) problems.push(`${rows.length} pointer-rows exist (ghosts)`);
+  const boxes = [...doc.querySelectorAll('.dsa-box')];
+  const arrows = [...doc.querySelectorAll('.pointer-arrow')].filter(a => getComputedStyle(a).opacity !== '0');
+  if (boxes.length && arrows.length) {
+    const centers = boxes.map(b => { const r = b.getBoundingClientRect(); return r.left + r.width / 2; });
+    for (const a of arrows) {
+      const r = a.getBoundingClientRect();
+      const c = r.left + r.width / 2;
+      const best = Math.min(...centers.map(x => Math.abs(x - c)));
+      if (best > 2.5) problems.push(`arrow "${a.textContent.trim()}" is ${best.toFixed(0)}px off the nearest box centre`);
+    }
+  }
+  const stage = doc.getElementById('stage');
+  if (stage) {
+    const sr = stage.getBoundingClientRect();
+    for (const el of doc.querySelectorAll('#stage *')) {
+      const r = el.getBoundingClientRect();
+      if (r.width && (r.left < sr.left - 2 || r.right > sr.right + 2)) {
+        problems.push(`${el.className || el.tagName} overflows the stage`);
+        break;
+      }
+    }
+  }
+  return problems.map(p => `  [${label}] ${p}`);
+}
+
+(async () => {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'width:1200px;height:900px;border:0';
+  f.src = page;
+  document.body.appendChild(f);
+  await new Promise(r => f.addEventListener('load', r));
+  await sleep(600); // let fetch(steps.json) + first render settle
+  const doc = f.contentDocument;
+  const fwd = doc.getElementById('btn-fwd');
+  const back = doc.getElementById('btn-back');
+  const reset = doc.getElementById('btn-reset');
+  const prog = doc.getElementById('progress');
+  if (!fwd) { log('FATAL: no step button found'); log('DONE'); return; }
+  const total = parseInt((prog && prog.textContent.match(/\/\s*(\d+)/) || [0, 0])[1], 10) || 0;
+  log(`page: ${page}`);
+  log(`steps reported: ${total}`);
+  let found = [];
+  found.push(...checkFrame(doc, 'initial'));
+  for (let i = 0; i < total; i++) {
+    fwd.click();
+    await sleep(140);
+    found.push(...checkFrame(doc, `step ${i + 1}`));
+  }
+  // step back a few times — this is where ghost pointer-rows showed up
+  for (let i = 0; i < 3; i++) { back.click(); await sleep(160); }
+  found.push(...checkFrame(doc, 'after 3x back'));
+  reset.click();
+  await sleep(200);
+  found.push(...checkFrame(doc, 'after reset'));
+  // replay forward again post-reset
+  for (let i = 0; i < Math.min(total, 4); i++) { fwd.click(); await sleep(140); }
+  found.push(...checkFrame(doc, 'replay after reset'));
+  const uniq = [...new Set(found)];
+  if (uniq.length === 0) log('RESULT: PASS — no geometry problems');
+  else { log(`RESULT: FAIL — ${uniq.length} distinct problem(s)`); uniq.forEach(log); }
+  log('DONE');
+})();
+</script></body></html>

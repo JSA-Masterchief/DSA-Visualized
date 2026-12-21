@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0b1020}iframe{border:0;display:block}</style></head>
+<body><script>
+const q = new URLSearchParams(location.search);
+const f = document.createElement('iframe');
+f.width = q.get('w') || 1100; f.height = q.get('h') || 900; f.src = q.get('p');
+document.body.appendChild(f);
+f.addEventListener('load', () => setTimeout(() => {
+  const d = f.contentDocument, n = parseInt(q.get('n') || '0', 10);
+  const fwd = d.getElementById('btn-fwd');
+  let i = 0;
+  (function tick(){ if (i++ < n && fwd) { fwd.click(); setTimeout(tick, 220); } })();
+}, 500));
+</script></body></html>

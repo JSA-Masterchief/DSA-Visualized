@@ -142,3 +142,15 @@ h1 { font-size: 30px; margin: 0 0 10px; font-weight: 600; }
 .card.is-empty { opacity: 0.5; }
 .card.is-empty:hover { opacity: 0.8; border-color: var(--line); transform: none; }
 .card.is-empty .count-badge { color: var(--dim); }
+
+/* ---- topic glyphs (assets/site.js: topicIcon) ---- */
+.card-thumb .ic { display: block; margin: 0 auto; overflow: visible; }
+.card-thumb .ic .ic-dim  { stroke: #46527a; }
+.card-thumb .ic .ic-hot  { stroke: #4fd1c5; }
+.card-thumb .ic .ic-bad  { stroke: #f45b69; }
+.card-thumb .ic .ic-t    { fill: #46527a; stroke: none; font-size: 11px; font-family: inherit; }
+.card-thumb .ic .ic-b    { fill: #46527a; stroke: none; font-size: 17px; font-weight: 700; font-family: inherit; }
+.card-thumb .ic .ic-hot-t{ fill: #4fd1c5; }
+.card:hover .ic .ic-dim  { stroke: #5c6a99; }
+.card:hover .ic .ic-hot  { stroke: #6be675; }
+.card-thumb { transition: background .18s; }

@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <title>Reverse Linked List — DSA Visualized</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Three pointers — prev, curr, next — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows between them turn around, and the ∅ follows the real tail." />
 <link rel="stylesheet" href="../../engine/engine.css" />
 </head>
 <body>
@@ -15,91 +16,59 @@
 <header>
   <div class="eyebrow">Linked Lists &nbsp;·&nbsp; Easy</div>
   <h1>Reverse Linked List</h1>
-  <p class="sub">Three pointers — prev, curr, next — walk the list once, flipping
-    each <code>next</code> link to point backwards. The nodes never move; only the
-    arrows between them turn around.</p>
+  <p class="sub">Three pointers — <code>prev</code>, <code>curr</code>, <code>next</code> — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows between them turn around, and the ∅ follows the real tail.</p>
 </header>
 
-<div id="stage" class="free">
-  <div class="ll-row" id="list"></div>
-  <div class="ll-ptrs">
-    <span class="prev">prev: <b id="p-prev">null</b></span>
-    <span class="curr">curr: <b id="p-curr">1</b></span>
-    <span class="next">next: <b id="p-next">2</b></span>
-  </div>
-</div>
+<div id="stage" class="free"></div>
 <div id="narration"></div>
 
+
 <div class="legend">
+  <span><span class="dot" style="background:var(--pointer-r)"></span> prev</span>
   <span><span class="dot" style="background:var(--current)"></span> curr</span>
-  <span><span class="dot" style="background:var(--found)"></span> reversed</span>
+  <span><span class="dot" style="background:var(--pointer-l)"></span> next</span>
   <span>→ original link &nbsp; ← flipped link</span>
 </div>
 
 <div class="controls">
-  <button id="btn-reset">⟲ reset</button>
-  <button id="btn-back">◀ step</button>
-  <button id="btn-play">▶ play</button>
-  <button id="btn-fwd">step ▶</button>
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
 </div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
 <div id="progress">step 0 / 0</div>
 
 <footer>
   O(n) time, O(1) space.<br/>
-  Steps come from <code>solution.cpp</code> → <code>steps.json</code>.
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 <script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
 <script>
   fetch('steps.json').then((r) => r.json()).then((DATA) => {
-    const listEl = document.getElementById('list');
-    const progress = document.getElementById('progress');
-    const pPrev = document.getElementById('p-prev');
-    const pCurr = document.getElementById('p-curr');
-    const pNext = document.getElementById('p-next');
-    const V = DATA.vals, n = V.length;
-
-    function render(step) {
-      const left = new Set(step ? step.left : []);
-      const curr = step ? step.curr : 0;
-      let html = '';
-      for (let i = 0; i < n; i++) {
-        let cls = 'll-node';
-        if (step && i === curr) cls += ' is-current';
-        else if (step && (left.has(i) || left.has(i - 1))) cls += ' is-done';
-        html += `<div class="${cls}">${V[i]}</div>`;
-        if (i < n - 1) {
-          const isLeft = left.has(i);
-          html += `<div class="ll-arrow${isLeft ? ' rev' : ''}">${isLeft ? '→' : '→'}</div>`;
-        }
-      }
-      html += '<span class="ll-null">∅</span>';
-      listEl.innerHTML = html;
-      if (step) {
-        pPrev.textContent = step.prev >= 0 ? V[step.prev] : 'null';
-        pCurr.textContent = step.curr >= 0 ? V[step.curr] : 'null';
-        pNext.textContent = step.next >= 0 ? V[step.next] : 'null';
-      }
-    }
-    function clear() { render(null); pPrev.textContent = 'null'; pCurr.textContent = V[0]; pNext.textContent = n > 1 ? V[1] : 'null'; }
-
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const r = Renderers.list(stage, DATA.init);
     const engine = new DSAEngine(null, [], {
-      speed: 950,
-      render: (s) => render(s),
-      clear,
-      narrationEl: document.getElementById('narration'),
-      onStepChange: (c, t) => { progress.textContent = `step ${c + 1} / ${t}`; },
+      speed: 900,
+      render: r.render,
+      clear: r.clear,
+      narrationEl: narration,
     });
     engine.load(DATA.steps);
-    progress.textContent = `step 0 / ${DATA.steps.length}`;
     wireControls(engine, {
       play: document.getElementById('btn-play'),
       fwd: document.getElementById('btn-fwd'),
       back: document.getElementById('btn-back'),
       reset: document.getElementById('btn-reset'),
-      progress,
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
     });
+    window.__engine = engine; // handle for tests/geometry-check.html
   });
 </script>
 

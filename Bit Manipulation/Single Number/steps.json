@@ -1,0 +1,14 @@
+{
+  "init": { "width": 6 },
+  "nums": [4, 1, 2, 1, 2],
+  "answer": 4,
+  "steps": [
+    {"rows":[{"label":"running","bits":"000000","value":0},{"label":"= result","bits":"000000","value":0,"cls":"is-result"}],"panels":{"answer so far":0},"note":"start with 0 — XOR's identity"},
+    {"rows":[{"label":"running","bits":"000000","value":0},{"label":"^ nums[0]","bits":"000100","value":4},{"label":"= result","bits":"000100","value":4,"cls":"is-result"}],"panels":{"answer so far":4},"note":"XOR in nums[0] = 4 -> running value 4"},
+    {"rows":[{"label":"running","bits":"000100","value":4},{"label":"^ nums[1]","bits":"000001","value":1},{"label":"= result","bits":"000101","value":5,"cls":"is-result"}],"panels":{"answer so far":5},"note":"XOR in nums[1] = 1 -> running value 5"},
+    {"rows":[{"label":"running","bits":"000101","value":5},{"label":"^ nums[2]","bits":"000010","value":2},{"label":"= result","bits":"000111","value":7,"cls":"is-result"}],"panels":{"answer so far":7},"note":"XOR in nums[2] = 2 -> running value 7"},
+    {"rows":[{"label":"running","bits":"000111","value":7},{"label":"^ nums[3]","bits":"000001","value":1},{"label":"= result","bits":"000110","value":6,"cls":"is-result"}],"panels":{"answer so far":6},"note":"XOR in nums[3] = 1 -> running value 6"},
+    {"rows":[{"label":"running","bits":"000110","value":6},{"label":"^ nums[4]","bits":"000010","value":2},{"label":"= result","bits":"000100","value":4,"cls":"is-result"}],"panels":{"answer so far":4},"note":"XOR in nums[4] = 2 -> running value 4"},
+    {"rows":[{"label":"running","bits":"000100","value":4},{"label":"= result","bits":"000100","value":4,"cls":"is-result"}],"panels":{"answer so far":4},"note":"every pair cancelled; the number left is 4"}
+  ]
+}

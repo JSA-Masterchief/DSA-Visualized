@@ -1,45 +1,249 @@
 {
   "topics": [
-    { "id": "Arrays", "problems": [
-      { "id": "Two Sum", "difficulty": "Easy", "thumb": "hashmap" },
-      { "id": "Binary Search", "difficulty": "Easy", "thumb": "binarysearch" }
-    ]},
-    { "id": "Strings", "problems": [] },
-    { "id": "Linked Lists", "problems": [
-      { "id": "Reverse Linked List", "difficulty": "Easy", "thumb": "default" }
-    ]},
-    { "id": "Stacks", "problems": [
-      { "id": "Valid Parentheses", "difficulty": "Easy", "thumb": "default" }
-    ]},
-    { "id": "Queues", "problems": [] },
-    { "id": "Hash Maps", "problems": [] },
-    { "id": "Sliding Window", "problems": [
-      { "id": "Maximum Sum Subarray", "difficulty": "Easy", "thumb": "default" }
-    ]},
-    { "id": "Two Pointers", "problems": [
-      { "id": "Valid Palindrome", "difficulty": "Easy", "thumb": "binarysearch" }
-    ]},
-    { "id": "Prefix Sum", "problems": [] },
-    { "id": "Sorting", "problems": [
-      { "id": "Bubble Sort", "difficulty": "Easy", "thumb": "default" }
-    ]},
-    { "id": "Recursion", "problems": [] },
-    { "id": "Backtracking", "problems": [] },
-    { "id": "Trees", "problems": [] },
-    { "id": "BST", "problems": [] },
-    { "id": "Heaps", "problems": [] },
-    { "id": "Graphs", "problems": [
-      { "id": "Breadth-First Search", "difficulty": "Medium", "thumb": "default" }
-    ]},
-    { "id": "Tries", "problems": [] },
-    { "id": "Dynamic Programming", "problems": [
-      { "id": "Climbing Stairs", "difficulty": "Easy", "thumb": "default" }
-    ]},
-    { "id": "Greedy", "problems": [] },
-    { "id": "Bit Manipulation", "problems": [] },
-    { "id": "Segment Trees", "problems": [] },
-    { "id": "Fenwick Tree", "problems": [] },
-    { "id": "Union Find", "problems": [] },
-    { "id": "Geometry", "problems": [] }
+    {
+      "id": "Arrays",
+      "problems": [
+        {
+          "id": "Binary Search",
+          "difficulty": "Easy",
+          "thumb": "binarysearch"
+        },
+        {
+          "id": "Two Sum",
+          "difficulty": "Easy",
+          "thumb": "hashmap"
+        }
+      ]
+    },
+    {
+      "id": "Strings",
+      "problems": [
+        {
+          "id": "Reverse String",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Linked Lists",
+      "problems": [
+        {
+          "id": "Reverse Linked List",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Stacks",
+      "problems": [
+        {
+          "id": "Valid Parentheses",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Queues",
+      "problems": [
+        {
+          "id": "Sliding Window Maximum",
+          "difficulty": "Hard",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Hash Maps",
+      "problems": [
+        {
+          "id": "Contains Duplicate",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Sliding Window",
+      "problems": [
+        {
+          "id": "Maximum Sum Subarray",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Two Pointers",
+      "problems": [
+        {
+          "id": "Valid Palindrome",
+          "difficulty": "Easy",
+          "thumb": "binarysearch"
+        }
+      ]
+    },
+    {
+      "id": "Prefix Sum",
+      "problems": [
+        {
+          "id": "Subarray Sum Equals K",
+          "difficulty": "Medium",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Sorting",
+      "problems": [
+        {
+          "id": "Bubble Sort",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Recursion",
+      "problems": [
+        {
+          "id": "Fibonacci Call Tree",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Backtracking",
+      "problems": [
+        {
+          "id": "N-Queens",
+          "difficulty": "Hard",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Trees",
+      "problems": [
+        {
+          "id": "Inorder Traversal",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "BST",
+      "problems": [
+        {
+          "id": "Search in a BST",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Heaps",
+      "problems": [
+        {
+          "id": "Build Max Heap",
+          "difficulty": "Medium",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Graphs",
+      "problems": [
+        {
+          "id": "Breadth-First Search",
+          "difficulty": "Medium",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Tries",
+      "problems": [
+        {
+          "id": "Insert and Search",
+          "difficulty": "Medium",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Dynamic Programming",
+      "problems": [
+        {
+          "id": "Climbing Stairs",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Greedy",
+      "problems": [
+        {
+          "id": "Jump Game",
+          "difficulty": "Medium",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Bit Manipulation",
+      "problems": [
+        {
+          "id": "Single Number",
+          "difficulty": "Easy",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Segment Trees",
+      "problems": [
+        {
+          "id": "Range Sum Query",
+          "difficulty": "Hard",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Fenwick Tree",
+      "problems": [
+        {
+          "id": "Prefix Sums",
+          "difficulty": "Hard",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Union Find",
+      "problems": [
+        {
+          "id": "Connected Components",
+          "difficulty": "Medium",
+          "thumb": "default"
+        }
+      ]
+    },
+    {
+      "id": "Geometry",
+      "problems": [
+        {
+          "id": "Convex Hull",
+          "difficulty": "Hard",
+          "thumb": "default"
+        }
+      ]
+    }
   ]
 }

@@ -1,58 +1,27 @@
 # Two Sum
 
-link: https://leetcode.com/problems/two-sum/
-difficulty: easy
-tags: array, hash map
+**Arrays · Easy**
 
-## the problem
+One pass, one hash map. For each value, ask whether the number that would complete the pair has already been seen — that turns the O(n²) double loop into O(n).
 
-given an array and a target, return the indices of the two numbers that add
-up to it. only one valid answer, can't reuse the same element twice.
+## How the animation is produced
 
+`solution.cpp` solves the problem and prints one **full-state frame per step**
+as JSON. The page replays those frames; it never recomputes the algorithm in
+JavaScript. If the C++ changes, the animation changes with it.
+
+```bash
+g++ -std=c++17 -O2 solution.cpp -o solve && ./solve > steps.json
 ```
-nums = [2, 7, 11, 15], target = 9
-answer -> [0, 1]   (2 + 7 = 9)
-```
 
-## how I thought about it
+## Complexity
 
-brute force is check every pair, O(n^2), obviously works but slow.
+**O(n)** time — one pass with O(1) average map operations. **O(n)** space for the map.
 
-the thing that clicked for me: instead of asking "what number do I need to
-find later", flip it to "have I already seen the number I need". so as I
-walk the array once, before I even store the current number, I check if its
-complement is already in the map. if it is, done. if not, store the current
-number and move on.
+## Files
 
-that "check before insert" order matters — if I inserted first, `nums[i]`
-could accidentally match itself when target is exactly double the value.
-
-## dry run
-
-nums = [2, 7, 11, 15], target = 9
-
-| i | nums[i] | need (9 - nums[i]) | in map? | |
-|---|---|---|---|---|
-| 0 | 2 | 7 | no | store 2 -> 0 |
-| 1 | 7 | 2 | yes, at index 0 | return [0, 1] |
-
-## animation
-
-`index.html` — plays exactly the two steps above. small hash map panel on
-the side shows what's currently stored.
-
-## solution
-
-`solution.cpp`. `solve()` is the actual answer, `solveAndTrace()` is the
-same thing but prints out steps for the animation.
-
-## complexity
-
-time: O(n) — one pass, hash map ops are O(1) average
-space: O(n) — map can hold up to n-1 entries right before it finds the pair
-
-## takeaway
-
-this is basically the pattern for a bunch of "find a pair/pattern in one
-pass" problems — trade a second loop for O(n) extra memory by remembering
-what you've seen.
+| file | what it is |
+|---|---|
+| `solution.cpp` | the algorithm, and the trace printer |
+| `steps.json` | the frames the page replays |
+| `index.html` | the page (renderer: `array`) |

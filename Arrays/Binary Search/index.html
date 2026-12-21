@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <title>Binary Search — DSA Visualized</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Watch left, mid and right walk toward the answer as half the remaining range is thrown away at every step." />
 <link rel="stylesheet" href="../../engine/engine.css" />
 </head>
 <body>
@@ -15,11 +16,12 @@
 <header>
   <div class="eyebrow">Arrays &nbsp;·&nbsp; Easy</div>
   <h1>Binary Search</h1>
-  <p class="sub">Watch left/mid/right walk toward the answer as the search space cuts in half each step.</p>
+  <p class="sub">Watch <code>left</code>, <code>mid</code> and <code>right</code> walk toward the answer as half the remaining range is thrown away at every step.</p>
 </header>
 
 <div id="stage"></div>
 <div id="narration"></div>
+
 
 <div class="legend">
   <span><span class="dot" style="background:var(--pointer-l)"></span> left</span>
@@ -29,62 +31,42 @@
 </div>
 
 <div class="controls">
-  <button id="btn-reset">⟲ reset</button>
-  <button id="btn-back">◀ step</button>
-  <button id="btn-play">▶ play</button>
-  <button id="btn-fwd">step ▶</button>
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
 </div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
 <div id="progress">step 0 / 0</div>
 
 <footer>
   target: 15 &nbsp;·&nbsp; array: [1, 3, 7, 8, 12, 15, 19, 22, 27, 31]<br/>
-  steps come from <code>solveAndTrace()</code> in <code>solution.cpp</code>, mirrored below (also saved in <code>steps.json</code>).
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 <script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
 <script>
-  const DATA = {
-    array: [1, 3, 7, 8, 12, 15, 19, 22, 27, 31],
-    target: 15,
-    steps: [
-      { action: "setBounds", left: 0, mid: 4, right: 9, note: "left = 0, right = 9, mid = 4 → nums[4] = 12" },
-      { action: "compare", indices: [4], note: "12 < 15, answer must be to the right" },
-      { action: "discard", range: [0, 4], note: "throw away everything from index 0 to 4" },
-      { action: "setBounds", left: 5, mid: 7, right: 9, note: "left = 5, right = 9, mid = 7 → nums[7] = 22" },
-      { action: "compare", indices: [7], note: "22 > 15, answer must be to the left" },
-      { action: "discard", range: [7, 9], note: "throw away everything from index 7 to 9" },
-      { action: "setBounds", left: 5, mid: 5, right: 6, note: "left = 5, right = 6, mid = 5 → nums[5] = 15" },
-      { action: "compare", indices: [5], note: "15 == 15, found it" },
-      { action: "found", index: 5, note: "found 15 at index 5" }
-    ]
-  };
-
-  const stage = document.getElementById('stage');
-  const progress = document.getElementById('progress');
-  const narration = document.getElementById('narration');
-  const btnPlay = document.getElementById('btn-play');
-  const btnFwd = document.getElementById('btn-fwd');
-  const btnBack = document.getElementById('btn-back');
-  const btnReset = document.getElementById('btn-reset');
-
-  const engine = new DSAEngine(stage, [...DATA.array], {
-    speed: 900,
-    narrationEl: narration,
-    onStepChange: (cursor, total) => {
-      progress.textContent = `step ${cursor + 1} / ${total}`;
-    }
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const engine = new DSAEngine(stage, DATA.init.array, {
+      speed: 900,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
   });
-  engine.load(DATA.steps);
-  progress.textContent = `step 0 / ${DATA.steps.length}`;
-
-  btnPlay.addEventListener('click', () => {
-    if (engine.playing) { engine.pause(); btnPlay.textContent = '▶ play'; }
-    else { engine.play(); btnPlay.textContent = '⏸ pause'; }
-  });
-  btnFwd.addEventListener('click', () => engine.stepForward());
-  btnBack.addEventListener('click', () => engine.stepBack());
-  btnReset.addEventListener('click', () => { engine.reset(); btnPlay.textContent = '▶ play'; });
 </script>
 
 </body>
