@@ -1,0 +1,29 @@
+{
+  "init": {"array":[0,1,0,2,1,0,1,3,2,1,2,1]},
+  "water": 6,
+  "steps": [
+    {"action":"setBounds","left":0,"right":11,"note":"left wall best 0, right wall best 0, trapped so far 0"},
+    {"action":"compare","indices":[0],"note":"bar 0 is a new tallest wall on the left"},
+    {"action":"setBounds","left":1,"right":11,"note":"left wall best 0, right wall best 0, trapped so far 0"},
+    {"action":"compare","indices":[11],"note":"bar 1 is a new tallest wall on the right"},
+    {"action":"setBounds","left":1,"right":10,"note":"left wall best 0, right wall best 1, trapped so far 0"},
+    {"action":"compare","indices":[1],"note":"bar 1 is a new tallest wall on the left"},
+    {"action":"setBounds","left":2,"right":10,"note":"left wall best 1, right wall best 1, trapped so far 0"},
+    {"action":"lock","indices":[2],"note":"bar 0 sits under a wall of 1 - traps 1 (total 1)"},
+    {"action":"setBounds","left":3,"right":10,"note":"left wall best 1, right wall best 1, trapped so far 1"},
+    {"action":"compare","indices":[10],"note":"bar 2 is a new tallest wall on the right"},
+    {"action":"setBounds","left":3,"right":9,"note":"left wall best 1, right wall best 2, trapped so far 1"},
+    {"action":"lock","indices":[9],"note":"bar 1 sits under a wall of 2 - traps 1 (total 2)"},
+    {"action":"setBounds","left":3,"right":8,"note":"left wall best 1, right wall best 2, trapped so far 2"},
+    {"action":"compare","indices":[8],"note":"bar 2 is a new tallest wall on the right"},
+    {"action":"setBounds","left":3,"right":7,"note":"left wall best 1, right wall best 2, trapped so far 2"},
+    {"action":"compare","indices":[3],"note":"bar 2 is a new tallest wall on the left"},
+    {"action":"setBounds","left":4,"right":7,"note":"left wall best 2, right wall best 2, trapped so far 2"},
+    {"action":"lock","indices":[4],"note":"bar 1 sits under a wall of 2 - traps 1 (total 3)"},
+    {"action":"setBounds","left":5,"right":7,"note":"left wall best 2, right wall best 2, trapped so far 3"},
+    {"action":"lock","indices":[5],"note":"bar 0 sits under a wall of 2 - traps 2 (total 5)"},
+    {"action":"setBounds","left":6,"right":7,"note":"left wall best 2, right wall best 2, trapped so far 5"},
+    {"action":"lock","indices":[6],"note":"bar 1 sits under a wall of 2 - traps 1 (total 6)"},
+    {"action":"lock","indices":[],"note":"total trapped water: 6"}
+  ]
+}

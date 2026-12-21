@@ -1,0 +1,15 @@
+{
+  "init": {"rows":3,"cols":3,"rowLabels":["A","B","C"]},
+  "moves": 7,
+  "steps": [
+    {"cells":[[3,2,1],[null,null,null],[null,null,null]],"marks":{"is-current":[[0,2]]},"panels":{"moves":0,"minimum possible":7},"note":"all 3 disks on peg A, largest at the bottom"},
+    {"cells":[[3,2,null],[null,null,null],[1,null,null]],"marks":{"is-current":[[2,0]]},"panels":{"moves":1,"minimum possible":7},"note":"move disk 1 from A to C"},
+    {"cells":[[3,null,null],[2,null,null],[1,null,null]],"marks":{"is-current":[[1,0]]},"panels":{"moves":2,"minimum possible":7},"note":"move disk 2 from A to B"},
+    {"cells":[[3,null,null],[2,1,null],[null,null,null]],"marks":{"is-current":[[1,1]]},"panels":{"moves":3,"minimum possible":7},"note":"move disk 1 from C to B"},
+    {"cells":[[null,null,null],[2,1,null],[3,null,null]],"marks":{"is-current":[[2,0]]},"panels":{"moves":4,"minimum possible":7},"note":"move disk 3 from A to C"},
+    {"cells":[[1,null,null],[2,null,null],[3,null,null]],"marks":{"is-current":[[0,0]]},"panels":{"moves":5,"minimum possible":7},"note":"move disk 1 from B to A"},
+    {"cells":[[1,null,null],[null,null,null],[3,2,null]],"marks":{"is-current":[[2,1]]},"panels":{"moves":6,"minimum possible":7},"note":"move disk 2 from B to C"},
+    {"cells":[[null,null,null],[null,null,null],[3,2,1]],"marks":{"is-current":[[2,2]]},"panels":{"moves":7,"minimum possible":7},"note":"move disk 1 from A to C"},
+    {"cells":[[null,null,null],[null,null,null],[3,2,1]],"marks":{"is-current":[[2,2]]},"panels":{"moves":7,"minimum possible":7},"note":"done in 7 moves - the minimum for 3 disks"}
+  ]
+}

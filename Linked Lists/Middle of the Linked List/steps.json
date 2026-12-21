@@ -1,0 +1,11 @@
+{
+  "init": {"vals":[1,2,3,4,5,6,7]},
+  "middle": 4,
+  "steps": [
+    {"next":[1,2,3,4,5,6,-1],"head":0,"marks":{"is-slow":[0],"is-fast":[0]},"panels":{"slow":1,"fast":1},"note":"slow and fast both start at the head"},
+    {"next":[1,2,3,4,5,6,-1],"head":0,"marks":{"is-slow":[1],"is-fast":[2]},"panels":{"slow":2,"fast":3},"note":"slow -> 2, fast -> 3"},
+    {"next":[1,2,3,4,5,6,-1],"head":0,"marks":{"is-slow":[2],"is-fast":[4]},"panels":{"slow":3,"fast":5},"note":"slow -> 3, fast -> 5"},
+    {"next":[1,2,3,4,5,6,-1],"head":0,"marks":{"is-slow":[3],"is-fast":[6]},"panels":{"slow":4,"fast":7},"note":"slow -> 4, fast -> 7"},
+    {"next":[1,2,3,4,5,6,-1],"head":0,"marks":{"is-current":[3]},"panels":{"middle":4},"note":"fast ran out, so slow is the middle: 4"}
+  ]
+}

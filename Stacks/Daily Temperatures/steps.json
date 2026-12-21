@@ -1,0 +1,30 @@
+{
+  "init": {"rows":2,"cols":8,"rowLabels":["temp","wait"]},
+  "answer": [1,1,4,2,1,1,0,0],
+  "steps": [
+    {"cells":[[73,74,75,71,69,72,76,73],[null,null,null,null,null,null,null,null]],"marks":{"is-current":[],"is-src":[]},"panels":{"stack (waiting)":[]},"note":"the stack holds days still waiting for a warmer one"},
+    {"cells":[[73,74,75,71,69,72,76,73],[null,null,null,null,null,null,null,null]],"marks":{"is-current":[[0,0]],"is-src":[]},"panels":{"stack (waiting)":[]},"note":"day 0: 73 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[null,null,null,null,null,null,null,null]],"marks":{"is-current":[[0,0]],"is-src":[[0,0]]},"panels":{"stack (waiting)":["day 0 (73)"]},"note":"day 0 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[null,null,null,null,null,null,null,null]],"marks":{"is-current":[[0,1]],"is-src":[[0,0]]},"panels":{"stack (waiting)":["day 0 (73)"]},"note":"day 1: 74 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,null,null,null,null,null,null,null]],"marks":{"is-current":[[0,1]],"is-src":[]},"panels":{"stack (waiting)":[]},"note":"74 is warmer than day 0 (73) - it waited 1 day(s)"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,null,null,null,null,null,null,null]],"marks":{"is-current":[[0,1]],"is-src":[[0,1]]},"panels":{"stack (waiting)":["day 1 (74)"]},"note":"day 1 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,null,null,null,null,null,null,null]],"marks":{"is-current":[[0,2]],"is-src":[[0,1]]},"panels":{"stack (waiting)":["day 1 (74)"]},"note":"day 2: 75 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,2]],"is-src":[]},"panels":{"stack (waiting)":[]},"note":"75 is warmer than day 1 (74) - it waited 1 day(s)"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,2]],"is-src":[[0,2]]},"panels":{"stack (waiting)":["day 2 (75)"]},"note":"day 2 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,3]],"is-src":[[0,2]]},"panels":{"stack (waiting)":["day 2 (75)"]},"note":"day 3: 71 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,3]],"is-src":[[0,2],[0,3]]},"panels":{"stack (waiting)":["day 2 (75)","day 3 (71)"]},"note":"day 3 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,4]],"is-src":[[0,2],[0,3]]},"panels":{"stack (waiting)":["day 2 (75)","day 3 (71)"]},"note":"day 4: 69 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,4]],"is-src":[[0,2],[0,3],[0,4]]},"panels":{"stack (waiting)":["day 2 (75)","day 3 (71)","day 4 (69)"]},"note":"day 4 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,5]],"is-src":[[0,2],[0,3],[0,4]]},"panels":{"stack (waiting)":["day 2 (75)","day 3 (71)","day 4 (69)"]},"note":"day 5: 72 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,null,1,null,null,null]],"marks":{"is-current":[[0,5]],"is-src":[[0,2],[0,3]]},"panels":{"stack (waiting)":["day 2 (75)","day 3 (71)"]},"note":"72 is warmer than day 4 (69) - it waited 1 day(s)"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,2,1,null,null,null]],"marks":{"is-current":[[0,5]],"is-src":[[0,2]]},"panels":{"stack (waiting)":["day 2 (75)"]},"note":"72 is warmer than day 3 (71) - it waited 2 day(s)"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,2,1,null,null,null]],"marks":{"is-current":[[0,5]],"is-src":[[0,2],[0,5]]},"panels":{"stack (waiting)":["day 2 (75)","day 5 (72)"]},"note":"day 5 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,2,1,null,null,null]],"marks":{"is-current":[[0,6]],"is-src":[[0,2],[0,5]]},"panels":{"stack (waiting)":["day 2 (75)","day 5 (72)"]},"note":"day 6: 76 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,null,2,1,1,null,null]],"marks":{"is-current":[[0,6]],"is-src":[[0,2]]},"panels":{"stack (waiting)":["day 2 (75)"]},"note":"76 is warmer than day 5 (72) - it waited 1 day(s)"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,4,2,1,1,null,null]],"marks":{"is-current":[[0,6]],"is-src":[]},"panels":{"stack (waiting)":[]},"note":"76 is warmer than day 2 (75) - it waited 4 day(s)"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,4,2,1,1,null,null]],"marks":{"is-current":[[0,6]],"is-src":[[0,6]]},"panels":{"stack (waiting)":["day 6 (76)"]},"note":"day 6 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,4,2,1,1,null,null]],"marks":{"is-current":[[0,7]],"is-src":[[0,6]]},"panels":{"stack (waiting)":["day 6 (76)"]},"note":"day 7: 73 degrees"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,4,2,1,1,null,null]],"marks":{"is-current":[[0,7]],"is-src":[[0,6],[0,7]]},"panels":{"stack (waiting)":["day 6 (76)","day 7 (73)"]},"note":"day 7 now waits on the stack"},
+    {"cells":[[73,74,75,71,69,72,76,73],[1,1,4,2,1,1,0,0]],"marks":{"is-current":[],"is-src":[[0,6],[0,7]]},"panels":{"stack (waiting)":["day 6 (76)","day 7 (73)"]},"note":"days left on the stack never get warmer - they stay 0"}
+  ]
+}

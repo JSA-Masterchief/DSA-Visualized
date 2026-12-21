@@ -1,0 +1,21 @@
+{
+  "init": {"nodes":[{"id":0,"parent":-1,"side":"L","label":"3"},{"id":1,"parent":0,"side":"L","label":"9"},{"id":2,"parent":0,"side":"R","label":"20"},{"id":3,"parent":1,"side":"L","label":"1"},{"id":4,"parent":1,"side":"R","label":"2"},{"id":5,"parent":2,"side":"L","label":"15"},{"id":6,"parent":2,"side":"R","label":"7"}]},
+  "levels": ["[3]","[9,20]","[1,2,15,7]"],
+  "steps": [
+    {"marks":{"is-current":[],"is-visited":[],"is-queued":[0]},"panels":{"queue":[3],"levels":[]},"note":"start with the root in the queue"},
+    {"marks":{"is-current":[],"is-visited":[],"is-queued":[0]},"panels":{"queue":[3],"levels":[]},"note":"level 0 has exactly 1 node(s) waiting - take that many"},
+    {"marks":{"is-current":[0],"is-visited":[0],"is-queued":[1,2]},"panels":{"queue":[9,20],"levels":[]},"note":"visit 3 and queue its children"},
+    {"marks":{"is-current":[],"is-visited":[0],"is-queued":[1,2]},"panels":{"queue":[9,20],"levels":["[3]"]},"note":"level 0 complete: [3]"},
+    {"marks":{"is-current":[],"is-visited":[0],"is-queued":[1,2]},"panels":{"queue":[9,20],"levels":["[3]"]},"note":"level 1 has exactly 2 node(s) waiting - take that many"},
+    {"marks":{"is-current":[1],"is-visited":[0,1],"is-queued":[2,3,4]},"panels":{"queue":[20,1,2],"levels":["[3]"]},"note":"visit 9 and queue its children"},
+    {"marks":{"is-current":[2],"is-visited":[0,1,2],"is-queued":[3,4,5,6]},"panels":{"queue":[1,2,15,7],"levels":["[3]"]},"note":"visit 20 and queue its children"},
+    {"marks":{"is-current":[],"is-visited":[0,1,2],"is-queued":[3,4,5,6]},"panels":{"queue":[1,2,15,7],"levels":["[3]","[9,20]"]},"note":"level 1 complete: [9,20]"},
+    {"marks":{"is-current":[],"is-visited":[0,1,2],"is-queued":[3,4,5,6]},"panels":{"queue":[1,2,15,7],"levels":["[3]","[9,20]"]},"note":"level 2 has exactly 4 node(s) waiting - take that many"},
+    {"marks":{"is-current":[3],"is-visited":[0,1,2,3],"is-queued":[4,5,6]},"panels":{"queue":[2,15,7],"levels":["[3]","[9,20]"]},"note":"visit 1 and queue its children"},
+    {"marks":{"is-current":[4],"is-visited":[0,1,2,3,4],"is-queued":[5,6]},"panels":{"queue":[15,7],"levels":["[3]","[9,20]"]},"note":"visit 2 and queue its children"},
+    {"marks":{"is-current":[5],"is-visited":[0,1,2,3,4,5],"is-queued":[6]},"panels":{"queue":[7],"levels":["[3]","[9,20]"]},"note":"visit 15 and queue its children"},
+    {"marks":{"is-current":[6],"is-visited":[0,1,2,3,4,5,6],"is-queued":[]},"panels":{"queue":[],"levels":["[3]","[9,20]"]},"note":"visit 7 and queue its children"},
+    {"marks":{"is-current":[],"is-visited":[0,1,2,3,4,5,6],"is-queued":[]},"panels":{"queue":[],"levels":["[3]","[9,20]","[1,2,15,7]"]},"note":"level 2 complete: [1,2,15,7]"},
+    {"marks":{"is-current":[],"is-visited":[0,1,2,3,4,5,6],"is-queued":[]},"panels":{"queue":[],"levels":["[3]","[9,20]","[1,2,15,7]"]},"note":"all 3 levels read off in order"}
+  ]
+}

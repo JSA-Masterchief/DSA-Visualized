@@ -1,0 +1,16 @@
+{
+  "init": {"rows":2,"cols":5,"rowLabels":["house","dp"]},
+  "answer": 12,
+  "steps": [
+    {"cells":[[2,7,9,3,1],[null,null,null,null,null]],"marks":{"is-current":[],"is-src":[]},"note":"dp[i] = the most you can take from the first i+1 houses"},
+    {"cells":[[2,7,9,3,1],[2,null,null,null,null]],"marks":{"is-current":[[0,0],[1,0]],"is-src":[]},"note":"only one house: take it - dp[0] = 2"},
+    {"cells":[[2,7,9,3,1],[2,7,null,null,null]],"marks":{"is-current":[[0,1],[1,1]],"is-src":[]},"note":"two houses, adjacent - take the bigger: dp[1] = 7"},
+    {"cells":[[2,7,9,3,1],[2,7,null,null,null]],"marks":{"is-current":[[0,2],[1,2]],"is-src":[[1,0],[1,1]]},"note":"house 2: skip it keeps 7, robbing it gives 2 + 9 = 11"},
+    {"cells":[[2,7,9,3,1],[2,7,11,null,null]],"marks":{"is-current":[[0,2],[1,2]],"is-src":[[1,0],[1,1]]},"note":"robbing wins - dp[2] = 11"},
+    {"cells":[[2,7,9,3,1],[2,7,11,null,null]],"marks":{"is-current":[[0,3],[1,3]],"is-src":[[1,1],[1,2]]},"note":"house 3: skip it keeps 11, robbing it gives 7 + 3 = 10"},
+    {"cells":[[2,7,9,3,1],[2,7,11,11,null]],"marks":{"is-current":[[0,3],[1,3]],"is-src":[[1,1],[1,2]]},"note":"skipping wins - dp[3] = 11"},
+    {"cells":[[2,7,9,3,1],[2,7,11,11,null]],"marks":{"is-current":[[0,4],[1,4]],"is-src":[[1,2],[1,3]]},"note":"house 4: skip it keeps 11, robbing it gives 11 + 1 = 12"},
+    {"cells":[[2,7,9,3,1],[2,7,11,11,12]],"marks":{"is-current":[[0,4],[1,4]],"is-src":[[1,2],[1,3]]},"note":"robbing wins - dp[4] = 12"},
+    {"cells":[[2,7,9,3,1],[2,7,11,11,12]],"marks":{"is-current":[[0,4],[1,4]],"is-src":[]},"note":"most that can be taken: 12"}
+  ]
+}

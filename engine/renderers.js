@@ -434,5 +434,49 @@ const Renderers = (() => {
     return { render: (s) => draw(s), clear: () => draw(null) };
   }
 
-  return { list, stack, tree, graph, table, bits, points, _h: h, _panels: renderPanels };
+
+  /* ------------------------------------------------------------------ *
+   * INTERVALS - horizontal bars on a shared timeline                    *
+   * data: { count, min, max }                                           *
+   * step: { bars: [{lo, hi, row, cls, label}], marks, panels }          *
+   * ------------------------------------------------------------------ */
+  function intervals(stage, data) {
+    stage.innerHTML = '';
+    const W = data.width || 460, rowH = 26, pad = 8;
+    const lo = data.min, hi = data.max;
+    const sx = (v) => pad + ((v - lo) / Math.max(1, hi - lo)) * (W - pad * 2);
+    const host = h('div', 'iv-host');
+    const axis = h('div', 'iv-axis');
+    for (let t = lo; t <= hi; t += Math.max(1, Math.round((hi - lo) / 8))) {
+      const tick = h('span', 'iv-tick', String(t));
+      tick.style.left = `${sx(t)}px`;
+      axis.appendChild(tick);
+    }
+    const band = h('div', 'iv-band');
+    host.append(band, axis);
+    const panels = h('div', 'll-panels');
+    const cols = h('div', 'graph-stage');
+    const holder = h('div', 'tree-holder'); holder.appendChild(host);
+    cols.append(holder, panels); stage.appendChild(cols);
+    host.style.width = `${W}px`;
+
+    function draw(step) {
+      band.innerHTML = '';
+      const bars = (step && step.bars) || [];
+      let maxRow = 0;
+      for (const b of bars) {
+        const el = h('div', 'iv-bar' + (b.cls ? ' ' + b.cls : ''), b.label != null ? String(b.label) : '');
+        el.style.left = `${sx(b.lo)}px`;
+        el.style.width = `${Math.max(14, sx(b.hi) - sx(b.lo))}px`;
+        el.style.top = `${(b.row || 0) * rowH}px`;
+        band.appendChild(el);
+        maxRow = Math.max(maxRow, b.row || 0);
+      }
+      band.style.height = `${(maxRow + 1) * rowH + 6}px`;
+      renderPanels(panels, step && step.panels);
+    }
+    return { render: (s) => draw(s), clear: () => draw(null) };
+  }
+
+  return { list, stack, tree, graph, table, bits, points, intervals, _h: h, _panels: renderPanels };
 })();

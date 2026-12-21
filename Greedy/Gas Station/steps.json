@@ -1,0 +1,23 @@
+{
+  "init": {"array":[-2,-2,-2,3,3]},
+  "start": 3,
+  "gas": [1,2,3,4,5],
+  "cost": [3,4,5,1,2],
+  "steps": [
+    {"action":"lock","indices":[],"note":"each bar is gas[i] - cost[i]: what the station gives you net"},
+    {"action":"visit","index":0,"note":"station 0: net -2, tank now -2"},
+    {"action":"discard","range":[0,0],"note":"tank went negative - no station from 0 to 0 can be the start, skip them all"},
+    {"action":"setBounds","left":1,"note":"restart the attempt from station 1"},
+    {"action":"visit","index":1,"note":"station 1: net -2, tank now -2"},
+    {"action":"discard","range":[1,1],"note":"tank went negative - no station from 1 to 1 can be the start, skip them all"},
+    {"action":"setBounds","left":2,"note":"restart the attempt from station 2"},
+    {"action":"visit","index":2,"note":"station 2: net -2, tank now -2"},
+    {"action":"discard","range":[2,2],"note":"tank went negative - no station from 2 to 2 can be the start, skip them all"},
+    {"action":"setBounds","left":3,"note":"restart the attempt from station 3"},
+    {"action":"visit","index":3,"note":"station 3: net 3, tank now 3"},
+    {"action":"window","left":3,"right":3,"note":"still going from station 3"},
+    {"action":"visit","index":4,"note":"station 4: net 3, tank now 6"},
+    {"action":"window","left":3,"right":4,"note":"still going from station 3"},
+    {"action":"found","index":3,"note":"total net is 0 (>= 0), so the loop closes - start at station 3"}
+  ]
+}

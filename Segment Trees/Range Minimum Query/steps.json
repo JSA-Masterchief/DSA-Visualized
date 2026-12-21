@@ -1,0 +1,22 @@
+{
+  "init": {"nodes":[{"id":0,"parent":-1,"side":"L","label":"?"},{"id":1,"parent":0,"side":"L","label":"?"},{"id":2,"parent":0,"side":"R","label":"?"},{"id":3,"parent":1,"side":"L","label":"?"},{"id":4,"parent":1,"side":"R","label":"?"},{"id":5,"parent":2,"side":"L","label":"?"},{"id":6,"parent":2,"side":"R","label":"?"}]},
+  "array": [5,2,8,1],
+  "query": [0,2],
+  "answer": 2,
+  "steps": [
+    {"marks":{"is-current":[3],"is-visited":[3],"is-target":[]},"labels":{"0":"?","1":"?","2":"?","3":"5","4":"?","5":"?","6":"?"},"panels":{"best so far":"-"},"note":"leaf [0] = 5"},
+    {"marks":{"is-current":[4],"is-visited":[3,4],"is-target":[]},"labels":{"0":"?","1":"?","2":"?","3":"5","4":"2","5":"?","6":"?"},"panels":{"best so far":"-"},"note":"leaf [1] = 2"},
+    {"marks":{"is-current":[1],"is-visited":[3,4,1],"is-target":[]},"labels":{"0":"?","1":"2","2":"?","3":"5","4":"2","5":"?","6":"?"},"panels":{"best so far":"-"},"note":"node [0..1] = min(5, 2) = 2"},
+    {"marks":{"is-current":[5],"is-visited":[3,4,1,5],"is-target":[]},"labels":{"0":"?","1":"2","2":"?","3":"5","4":"2","5":"8","6":"?"},"panels":{"best so far":"-"},"note":"leaf [2] = 8"},
+    {"marks":{"is-current":[6],"is-visited":[3,4,1,5,6],"is-target":[]},"labels":{"0":"?","1":"2","2":"?","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":"-"},"note":"leaf [3] = 1"},
+    {"marks":{"is-current":[2],"is-visited":[3,4,1,5,6,2],"is-target":[]},"labels":{"0":"?","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":"-"},"note":"node [2..3] = min(8, 1) = 1"},
+    {"marks":{"is-current":[0],"is-visited":[3,4,1,5,6,2,0],"is-target":[]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":"-"},"note":"node [0..3] = min(2, 1) = 1"},
+    {"marks":{"is-current":[],"is-visited":[3,4,1,5,6,2,0],"is-target":[]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":"-"},"note":"tree built - now ask for the minimum over [0..2]"},
+    {"marks":{"is-current":[0],"is-visited":[3,4,1,5,6,2,0],"is-target":[]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":"-"},"note":"[0..3] only partly overlaps - split into children"},
+    {"marks":{"is-current":[1],"is-visited":[3,4,1,5,6,2,0],"is-target":[1]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":2},"note":"[0..1] is fully inside - its minimum 2 folds in (best now 2)"},
+    {"marks":{"is-current":[2],"is-visited":[3,4,1,5,6,2,0],"is-target":[1]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":2},"note":"[2..3] only partly overlaps - split into children"},
+    {"marks":{"is-current":[5],"is-visited":[3,4,1,5,6,2,0],"is-target":[1,5]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":2},"note":"[2..2] is fully inside - its minimum 8 folds in (best now 2)"},
+    {"marks":{"is-current":[6],"is-visited":[3,4,1,5,6,2,0],"is-target":[1,5]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":2},"note":"[3..3] is outside the query - skip this whole subtree"},
+    {"marks":{"is-current":[],"is-visited":[3,4,1,5,6,2,0],"is-target":[1,5]},"labels":{"0":"1","1":"2","2":"1","3":"5","4":"2","5":"8","6":"1"},"panels":{"best so far":2},"note":"minimum over [0..2] is 2, from only 2 node(s)"}
+  ]
+}

@@ -440,5 +440,1114 @@
     ],
     "footer": "O(n log n), dominated by the initial sort.",
     "complexity": "**O(n log n)** time — the sort dominates; the two sweeps are O(n) because each point is pushed and popped at most once. **O(n)** space."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "At every index the only question is whether to extend the running subarray or start fresh here. Kadane's algorithm keeps one running sum and one best - no nested loops.",
+    "legend": [
+      [
+        "looking at",
+        "current"
+      ],
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "settled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time, **O(1)** space. The brute force over all subarrays is O(n²); the insight is that a prefix with a negative sum can never help what follows it."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Walk the prices once holding the cheapest day seen so far. Selling today is worth <code>price[today] - cheapest</code>, so the answer is the largest of those as the minimum keeps dropping.",
+    "legend": [
+      [
+        "cheapest day",
+        "pointer-l"
+      ],
+      [
+        "today",
+        "current"
+      ],
+      [
+        "best pair",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space - one pass.",
+    "complexity": "**O(n)** time, **O(1)** space. You never need to compare every pair: only the minimum before today matters.",
+    "variant": "bars"
+  },
+  {
+    "topic": "Arrays",
+    "title": "Product of Array Except Self",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Division is not allowed. Everything to the left of <code>i</code> times everything to the right of <code>i</code> is exactly the answer for <code>i</code>, so two sweeps do it.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, two passes, no division.",
+    "complexity": "**O(n)** time, **O(1)** extra space if the output array is not counted. Division would break on a zero in the input."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 900,
+    "blurb": "The array was sorted, then rotated. Split at the middle and one half is always still sorted - check whether the target lies inside that half and discard the one that cannot hold it.",
+    "legend": [
+      [
+        "left",
+        "pointer-l"
+      ],
+      [
+        "mid",
+        "pointer-m"
+      ],
+      [
+        "right",
+        "pointer-r"
+      ],
+      [
+        "found",
+        "found"
+      ]
+    ],
+    "footer": "O(log n) despite the rotation.",
+    "complexity": "**O(log n)** time, **O(1)** space. The trick is that a rotation leaves at least one half of any split in sorted order."
+  },
+  {
+    "topic": "Strings",
+    "title": "Valid Anagram",
+    "difficulty": "Easy",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Two words are anagrams exactly when their letter counts match. Count up through the first word and down through the second; if every tally lands back on zero they use the same letters.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time - no sorting needed.",
+    "complexity": "**O(n)** time, **O(k)** space for the alphabet. Sorting both strings also works but costs O(n log n)."
+  },
+  {
+    "topic": "Strings",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 600,
+    "blurb": "Every palindrome has a centre - a character, or the gap between two. Try all <code>2n-1</code> centres and push outwards while the characters match.",
+    "legend": [
+      [
+        "centre / edges",
+        "pointer-m"
+      ],
+      [
+        "palindrome",
+        "pointer-m"
+      ],
+      [
+        "longest",
+        "found"
+      ]
+    ],
+    "footer": "O(n²) time but only O(1) space.",
+    "complexity": "**O(n²)** time, **O(1)** space. The DP solution is also O(n²) but needs O(n²) memory; Manacher's gets it to O(n)."
+  },
+  {
+    "topic": "Linked Lists",
+    "title": "Linked List Cycle",
+    "difficulty": "Easy",
+    "renderer": "graph",
+    "speed": 900,
+    "blurb": "Two pointers move at different speeds. If the list ends, the fast one falls off. If there is a cycle, the fast pointer laps the slow one and they land on the same node.",
+    "legend": [
+      [
+        "slow",
+        "current"
+      ],
+      [
+        "fast",
+        "pointer-r"
+      ],
+      [
+        "met here",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space - no visited set.",
+    "complexity": "**O(n)** time, **O(1)** space. A hash set of visited nodes also works but costs O(n) memory; Floyd's trick needs none."
+  },
+  {
+    "topic": "Linked Lists",
+    "title": "Middle of the Linked List",
+    "difficulty": "Easy",
+    "renderer": "list",
+    "speed": 900,
+    "blurb": "The same two-speed trick, used differently: when the fast pointer reaches the end, the slow one is exactly halfway. No need to count the length first.",
+    "legend": [
+      [
+        "slow",
+        "pointer-m"
+      ],
+      [
+        "fast",
+        "pointer-r"
+      ],
+      [
+        "middle",
+        "current"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space, one pass.",
+    "complexity": "**O(n)** time, **O(1)** space - and only a single traversal, unlike counting then walking again."
+  },
+  {
+    "topic": "Stacks",
+    "title": "Min Stack",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 850,
+    "blurb": "<code>getMin()</code> has to be O(1), so the minimum cannot be searched for. A second stack records what the minimum was at each depth, and popping restores the previous one for free.",
+    "legend": [
+      [
+        "top of stack",
+        "pointer-l"
+      ],
+      [
+        "being popped",
+        "pointer-r"
+      ]
+    ],
+    "footer": "Every operation is O(1), including getMin().",
+    "complexity": "**O(1)** for push, pop, top and getMin. **O(n)** extra space for the history of minima."
+  },
+  {
+    "topic": "Stacks",
+    "title": "Daily Temperatures",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Keep a stack of days still waiting for a warmer one, with temperatures decreasing down the stack. A hotter day resolves every colder day sitting above it.",
+    "legend": [
+      [
+        "today",
+        "current"
+      ],
+      [
+        "still waiting",
+        "pointer-l"
+      ]
+    ],
+    "footer": "O(n) - each day is pushed and popped once.",
+    "complexity": "**O(n)** time amortised, **O(n)** space. The naive scan-forward-from-each-day is O(n²)."
+  },
+  {
+    "topic": "Queues",
+    "title": "Implement Queue using Stacks",
+    "difficulty": "Easy",
+    "renderer": "stack",
+    "speed": 900,
+    "blurb": "A stack is last-in-first-out, a queue is first-in-first-out. Pouring one stack into another reverses it, so an in stack takes pushes and an out stack serves pops.",
+    "legend": [
+      [
+        "top of in stack",
+        "pointer-l"
+      ]
+    ],
+    "footer": "O(1) amortised - each element crosses over once.",
+    "complexity": "**O(1)** amortised per operation. A single pour costs O(n), but each element is moved at most once in its lifetime."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Anagrams share the same letters, so sorting a word gives every anagram of it the same key. One hash map from sorted key to bucket groups the whole list in a single pass.",
+    "legend": [
+      [
+        "current word",
+        "current"
+      ]
+    ],
+    "footer": "O(n k log k) for n words of length k.",
+    "complexity": "**O(n·k log k)** time for n words of length k (the sort per word), **O(n·k)** space. Counting letters instead of sorting makes the key O(k)."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Count every value, then bucket the values by how often they appeared. A value cannot appear more than <code>n</code> times, so reading buckets from the back gives the top k without sorting.",
+    "legend": [
+      [
+        "counting",
+        "current"
+      ],
+      [
+        "picked",
+        "found"
+      ]
+    ],
+    "footer": "O(n) with bucket sort - no heap needed.",
+    "complexity": "**O(n)** time and space with bucketing. A heap gives O(n log k), and a full sort O(n log n)."
+  },
+  {
+    "topic": "Sliding Window",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Grow the window to the right. When a repeat appears, jump the left edge past the previous copy instead of restarting. The left edge only moves forward, so the scan is O(n).",
+    "legend": [
+      [
+        "right edge",
+        "current"
+      ],
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "longest",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time - both edges only move forward.",
+    "complexity": "**O(n)** time, **O(k)** space for the alphabet. Re-checking every substring would be O(n³)."
+  },
+  {
+    "topic": "Sliding Window",
+    "title": "Minimum Size Subarray Sum",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Grow on the right until the sum reaches the target, then shrink from the left while it still does, recording the shortest. Despite the nested loop both edges only move forward.",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "shortest",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time - each index enters and leaves the window once - and **O(1)** space."
+  },
+  {
+    "topic": "Two Pointers",
+    "title": "Container With Most Water",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Start with the widest pair and walk inwards. Water is limited by the shorter wall, so moving the taller one in can only lose area - move the shorter one and nothing is missed.",
+    "legend": [
+      [
+        "left",
+        "pointer-l"
+      ],
+      [
+        "mid",
+        "pointer-m"
+      ],
+      [
+        "right",
+        "pointer-r"
+      ],
+      [
+        "found",
+        "found"
+      ]
+    ],
+    "footer": "O(n) instead of checking all O(n²) pairs.",
+    "complexity": "**O(n)** time, **O(1)** space. The proof is the exchange argument: the shorter wall caps the area, so it can never be part of a better pair at a smaller width.",
+    "variant": "bars"
+  },
+  {
+    "topic": "Two Pointers",
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Sort first. Fix one number, then two pointers sweep the rest for a pair that cancels it. Sorting also makes duplicates adjacent so they can be skipped cleanly.",
+    "legend": [
+      [
+        "fixed value",
+        "current"
+      ],
+      [
+        "left / right",
+        "pointer-l"
+      ],
+      [
+        "triplet",
+        "found"
+      ]
+    ],
+    "footer": "O(n²) time after an O(n log n) sort.",
+    "complexity": "**O(n²)** time, **O(1)** extra space. The brute force over all triples is O(n³)."
+  },
+  {
+    "topic": "Two Pointers",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Water above a bar is capped by the tallest wall on each side, whichever is shorter. Two pointers track the best wall from each end; the shorter side is the binding one, so its water can be settled immediately.",
+    "legend": [
+      [
+        "left / right",
+        "pointer-l"
+      ],
+      [
+        "water trapped",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space - no prefix arrays.",
+    "complexity": "**O(n)** time, **O(1)** space. The prefix/suffix-maximum solution is also O(n) time but needs O(n) memory.",
+    "variant": "bars"
+  },
+  {
+    "topic": "Prefix Sum",
+    "title": "Find Pivot Index",
+    "difficulty": "Easy",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "The pivot is where the numbers to its left sum to the same as those to its right. Knowing the total, the right side is just <code>total - left - a[i]</code>.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time, **O(1)** space after one pass for the total."
+  },
+  {
+    "topic": "Sorting",
+    "title": "Merge Sort",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 450,
+    "blurb": "Split down to single elements, then merge sorted halves back together. Merging two sorted runs is a linear walk with two pointers, and there are log n levels of it.",
+    "legend": [
+      [
+        "merging range",
+        "pointer-m"
+      ],
+      [
+        "comparing",
+        "pointer-m"
+      ],
+      [
+        "sorted",
+        "found"
+      ]
+    ],
+    "footer": "O(n log n) always, and stable.",
+    "complexity": "**O(n log n)** in every case - no bad input like quicksort has - and **stable**. Costs **O(n)** auxiliary space for the merge buffer.",
+    "variant": "bars"
+  },
+  {
+    "topic": "Sorting",
+    "title": "Quick Sort",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 550,
+    "blurb": "Pick a pivot, push everything smaller to its left, then recurse on each side. After a partition the pivot is already in its final position and never moves again.",
+    "legend": [
+      [
+        "pivot",
+        "pointer-m"
+      ],
+      [
+        "comparing",
+        "pointer-m"
+      ],
+      [
+        "final position",
+        "found"
+      ]
+    ],
+    "footer": "O(n log n) average, O(n²) worst case, in place.",
+    "complexity": "**O(n log n)** average, **O(n²)** worst case (already-sorted input with a bad pivot choice). **O(log n)** stack space, and sorts in place.",
+    "variant": "bars"
+  },
+  {
+    "topic": "Sorting",
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Three values, one pass, no counting. Two boundaries track where the 0s end and the 2s begin while a middle pointer walks forward. After swapping a 2 the pointer does <em>not</em> advance - the value it received is unseen.",
+    "legend": [
+      [
+        "low / mid / high",
+        "pointer-l"
+      ],
+      [
+        "settled",
+        "found"
+      ]
+    ],
+    "footer": "One pass, O(1) space - the Dutch national flag problem.",
+    "complexity": "**O(n)** time in a single pass, **O(1)** space. Counting sort also works but needs two passes."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Tower of Hanoi",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 700,
+    "blurb": "Move n disks from A to C, never putting a larger disk on a smaller one. The recursion is the entire solution: move n-1 out of the way, move the big disk, move the n-1 back.",
+    "legend": [
+      [
+        "disk just moved",
+        "current"
+      ]
+    ],
+    "footer": "2ⁿ - 1 moves, which is provably the minimum.",
+    "complexity": "**O(2ⁿ)** moves, and that is optimal - each of the 2ⁿ-1 moves is forced. **O(n)** stack depth."
+  },
+  {
+    "topic": "Backtracking",
+    "title": "Subsets",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 500,
+    "blurb": "Every element is either in or out, so the search is a binary decision tree of depth n with 2ⁿ leaves. Each leaf is one subset - the tree below is the actual recursion.",
+    "legend": [
+      [
+        "current branch",
+        "current"
+      ],
+      [
+        "subset recorded",
+        "found"
+      ]
+    ],
+    "footer": "O(2ⁿ) subsets, each built in O(n).",
+    "complexity": "**O(n·2ⁿ)** time and space - there are 2ⁿ subsets and each takes O(n) to write out."
+  },
+  {
+    "topic": "Backtracking",
+    "title": "Permutations",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 420,
+    "blurb": "At each level pick a value not used yet, recurse, then put it back. That undo is the backtracking - without it later branches would see a polluted state.",
+    "legend": [
+      [
+        "current branch",
+        "current"
+      ],
+      [
+        "permutation found",
+        "found"
+      ]
+    ],
+    "footer": "n! leaves, one per permutation.",
+    "complexity": "**O(n·n!)** time - n! permutations, each O(n) to record. **O(n)** recursion depth."
+  },
+  {
+    "topic": "Trees",
+    "title": "Maximum Depth",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "<code>depth(node) = 1 + the deeper of its two children</code>. The recursion unwinds from the leaves back up, so each node only needs answers it already has.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "done",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(h) stack space.",
+    "complexity": "**O(n)** time - every node is visited once. **O(h)** space for the call stack, which is O(log n) when balanced and O(n) for a chain."
+  },
+  {
+    "topic": "Trees",
+    "title": "Level Order Traversal",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "A queue visits the tree level by level. Taking exactly the number of nodes already in the queue at the start of each round is what keeps the levels separated.",
+    "legend": [
+      [
+        "visiting",
+        "current"
+      ],
+      [
+        "done",
+        "found"
+      ],
+      [
+        "in queue",
+        "pointer-m"
+      ]
+    ],
+    "footer": "O(n) time, O(w) space for the widest level.",
+    "complexity": "**O(n)** time, **O(w)** space where w is the widest level - up to n/2 for a full tree."
+  },
+  {
+    "topic": "Trees",
+    "title": "Invert Binary Tree",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "Swap every node's two children, top to bottom. The positions stay fixed below so you can watch the values trade places - that is exactly what the swap does.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "just swapped",
+        "pointer-r"
+      ],
+      [
+        "done",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(h) stack space.",
+    "complexity": "**O(n)** time, **O(h)** space. Famously the question that Max Howell could not whiteboard."
+  },
+  {
+    "topic": "BST",
+    "title": "Validate BST",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 850,
+    "blurb": "Checking only node &gt; left child and node &lt; right child is the classic wrong answer. Every node has to fit a <code>(low, high)</code> range inherited from its ancestors, which narrows on the way down.",
+    "legend": [
+      [
+        "checking",
+        "current"
+      ],
+      [
+        "valid so far",
+        "found"
+      ],
+      [
+        "breaks the rule",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n) time - one pass with inherited bounds.",
+    "complexity": "**O(n)** time, **O(h)** space. The local-comparison version passes this very tree and is wrong: a value can sit on the correct side of its parent and the wrong side of its grandparent."
+  },
+  {
+    "topic": "BST",
+    "title": "Lowest Common Ancestor",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 900,
+    "blurb": "Walk down from the root. While both targets sit on the same side the answer is further that way; the first node that splits them is the lowest common ancestor.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "path",
+        "found"
+      ],
+      [
+        "targets",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(h) time, O(1) space.",
+    "complexity": "**O(h)** time, **O(1)** space iteratively. On a general binary tree without the ordering you need a full O(n) search."
+  },
+  {
+    "topic": "Heaps",
+    "title": "Heap Sort",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 550,
+    "blurb": "Build a max-heap, then repeatedly swap the root - the largest remaining value - to the end and sift the new root down over the shrinking heap.",
+    "legend": [
+      [
+        "sifting",
+        "current"
+      ],
+      [
+        "children",
+        "pointer-m"
+      ],
+      [
+        "sorted / fixed",
+        "found"
+      ]
+    ],
+    "footer": "O(n log n) guaranteed, in place, not stable.",
+    "complexity": "**O(n log n)** in every case, **O(1)** extra space. Not stable, and in practice slower than quicksort because of poor cache locality."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Depth-First Search",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 750,
+    "blurb": "DFS commits to one branch and goes as deep as it can before backing up. The call stack holds the way back. Compare with BFS: same graph, very different order.",
+    "legend": [
+      [
+        "current",
+        "current"
+      ],
+      [
+        "visited",
+        "found"
+      ]
+    ],
+    "footer": "O(V + E) time, O(V) stack space.",
+    "complexity": "**O(V + E)** time, **O(V)** space. DFS finds *a* path, not necessarily the shortest - that is BFS's job."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 550,
+    "blurb": "Scan the grid; every unvisited piece of land is a new island, and a flood fill sinks the whole connected blob so it is never counted twice.",
+    "legend": [
+      [
+        "scanning",
+        "current"
+      ],
+      [
+        "sunk",
+        "found"
+      ],
+      [
+        "water",
+        "dim"
+      ]
+    ],
+    "footer": "O(R·C) - every cell is touched a constant number of times.",
+    "complexity": "**O(R·C)** time and, worst case, **O(R·C)** stack space for the flood fill."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Course Schedule",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 750,
+    "blurb": "Repeatedly take any course with no outstanding prerequisites and remove it, which may free others. If every course comes out the plan works; if some never do, they are in a cycle.",
+    "legend": [
+      [
+        "current",
+        "current"
+      ],
+      [
+        "settled",
+        "found"
+      ],
+      [
+        "frontier",
+        "pointer-m"
+      ]
+    ],
+    "footer": "O(V + E) - Kahn's topological sort.",
+    "complexity": "**O(V + E)** time and space. The leftover nodes with non-zero in-degree are exactly the cycle."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Dijkstra Shortest Path",
+    "difficulty": "Hard",
+    "renderer": "graph",
+    "speed": 750,
+    "blurb": "Each round, take the unsettled node with the smallest tentative distance - with non-negative weights nothing can improve it later, so it can be locked in - and relax its edges.",
+    "legend": [
+      [
+        "current",
+        "current"
+      ],
+      [
+        "settled",
+        "found"
+      ],
+      [
+        "frontier",
+        "pointer-m"
+      ]
+    ],
+    "footer": "O(E log V) with a priority queue.",
+    "complexity": "**O(E log V)** with a binary heap. Requires non-negative weights: a negative edge breaks the argument that the closest unsettled node is final. Use Bellman-Ford there."
+  },
+  {
+    "topic": "Tries",
+    "title": "Autocomplete",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 850,
+    "blurb": "Walking the prefix costs only its own length. Whatever hangs below the node you land on is every stored word with that prefix, so suggestions are a prefix walk plus a small traversal.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "prefix path",
+        "found"
+      ],
+      [
+        "suggestions below",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(L) to find the branch, then O(output).",
+    "complexity": "**O(L)** to walk a prefix of length L, independent of how many words are stored, plus O(size of the answer) to collect them."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "You cannot rob two adjacent houses, so at each one the choice is: skip it and keep the previous best, or rob it and add the best from two houses back.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space if you keep just two values.",
+    "complexity": "**O(n)** time, **O(n)** space as shown - but only the last two entries are ever read, so it reduces to **O(1)** space."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "<code>dp[v]</code> is the fewest coins making value v. Build upwards from 0 so every smaller answer is known. Greedy fails here: 6 from {1,3,4} needs 3+3, not 4+1+1.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(target × coins) time.",
+    "complexity": "**O(target × coins)** time, **O(target)** space. The greedy choice is not safe unless the coin system is canonical."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Longest Common Subsequence",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Matching characters extend the diagonal answer by one; otherwise take the better of dropping a character from either string. The bottom-right cell is the answer.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n·m) time and space.",
+    "complexity": "**O(n·m)** time and space; the space drops to **O(min(n,m))** if you keep only the previous row."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "0-1 Knapsack",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Each item is taken whole or not at all. <code>dp[i][w]</code> is the best value from the first i items within capacity w: skip the item, or take it and add the best for the leftover capacity.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n·W) - pseudo-polynomial, not polynomial.",
+    "complexity": "**O(n·W)** time and space. This is *pseudo*-polynomial: W is a value, not an input length, so it is exponential in the number of bits of W."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Unique Paths",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Moving only right or down, the ways to reach a square are the ways to reach the one above plus the one to the left. The top row and left column are all 1.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(R·C) time - or one binomial coefficient.",
+    "complexity": "**O(R·C)** time and space. It is also just the binomial coefficient C(R+C-2, R-1), computable in O(min(R,C))."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "renderer": "intervals",
+    "speed": 750,
+    "blurb": "Sort by start time. Each interval then either overlaps the block being built - stretch its end - or starts after it ends, beginning a new block. Sorting is what makes one pass enough.",
+    "legend": [
+      [
+        "input",
+        "pointer-l"
+      ],
+      [
+        "current",
+        "current"
+      ],
+      [
+        "merged",
+        "found"
+      ]
+    ],
+    "footer": "O(n log n), dominated by the sort.",
+    "complexity": "**O(n log n)** time for the sort, then **O(n)** for the sweep. **O(n)** space for the output."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Gas Station",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "If total gas covers total cost a solution exists. And if the tank runs dry between i and j, no station in that stretch can be the start - so restart from j+1 rather than retrying each one.",
+    "legend": [
+      [
+        "current station",
+        "current"
+      ],
+      [
+        "attempt so far",
+        "pointer-m"
+      ],
+      [
+        "answer",
+        "found"
+      ]
+    ],
+    "footer": "O(n) - a single pass, not n simulations.",
+    "complexity": "**O(n)** time, **O(1)** space. Trying every start independently would be O(n²); the skip argument removes it."
+  },
+  {
+    "topic": "Bit Manipulation",
+    "title": "Number of 1 Bits",
+    "difficulty": "Easy",
+    "renderer": "bits",
+    "speed": 900,
+    "blurb": "<code>n & (n - 1)</code> clears the lowest set bit: subtracting 1 flips that bit to 0 and fills below it with 1s, so the AND wipes the tail. The loop runs once per set bit.",
+    "legend": [
+      [
+        "bit set",
+        "pointer-l"
+      ],
+      [
+        "after clearing",
+        "found"
+      ]
+    ],
+    "footer": "O(number of set bits), not O(word size).",
+    "complexity": "**O(s)** where s is the number of set bits - better than the O(32) shift-and-test loop when few bits are set."
+  },
+  {
+    "topic": "Bit Manipulation",
+    "title": "Counting Bits",
+    "difficulty": "Easy",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Rather than counting each number from scratch, reuse the answer for <code>n &gt;&gt; 1</code>: shifting right drops the last bit, so <code>bits(n) = bits(n/2) + (n &amp; 1)</code>.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) total - one lookup and one add each.",
+    "complexity": "**O(n)** time and space. Counting each number independently would be O(n log n)."
+  },
+  {
+    "topic": "Segment Trees",
+    "title": "Range Minimum Query",
+    "difficulty": "Hard",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Same shape as the range-sum tree, but each node stores the minimum of its range. That is the point of a segment tree: any associative operation works, and a query still touches O(log n) nodes.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "built",
+        "found"
+      ],
+      [
+        "used for the answer",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n) build, O(log n) per query and update.",
+    "complexity": "**O(n)** build, **O(log n)** query and point update, **O(n)** space. A sparse table answers static RMQ in O(1) but cannot handle updates."
+  },
+  {
+    "topic": "Fenwick Tree",
+    "title": "Count Inversions",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "An inversion is a pair out of order. Sweep right to left asking how many smaller values have already been seen - a prefix query - and the Fenwick tree answers it in O(log n).",
+    "legend": [
+      [
+        "slot touched",
+        "found"
+      ],
+      [
+        "current slot",
+        "current"
+      ]
+    ],
+    "footer": "O(n log n) instead of O(n²).",
+    "complexity": "**O(n log n)** time, **O(max value)** space. Merge sort counts inversions in the same bound; the Fenwick version is shorter to write."
+  },
+  {
+    "topic": "Union Find",
+    "title": "Redundant Connection",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 900,
+    "blurb": "A tree on n nodes has exactly n-1 edges, so one extra edge closes a cycle. Add edges one at a time: the first whose endpoints already share a root is the culprit.",
+    "legend": [
+      [
+        "endpoints",
+        "current"
+      ],
+      [
+        "kept",
+        "found"
+      ]
+    ],
+    "footer": "Near O(1) amortised per edge.",
+    "complexity": "**O(n·α(n))** overall - effectively linear. **O(n)** space for the parent array."
+  },
+  {
+    "topic": "Geometry",
+    "title": "Polygon Area",
+    "difficulty": "Medium",
+    "renderer": "points",
+    "speed": 800,
+    "blurb": "The shoelace formula: walk the vertices in order summing <code>xᵢ·yᵢ₊₁ - xᵢ₊₁·yᵢ</code>. Each term is twice the signed area of a triangle from the origin, and the parts outside cancel.",
+    "legend": [
+      [
+        "current vertex",
+        "current"
+      ],
+      [
+        "polygon",
+        "found"
+      ]
+    ],
+    "footer": "O(n) for any simple polygon.",
+    "complexity": "**O(n)** time, **O(1)** space. The sign of the total also tells you the winding direction."
   }
 ]

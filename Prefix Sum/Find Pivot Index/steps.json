@@ -1,0 +1,11 @@
+{
+  "init": {"rows":3,"cols":6,"rowLabels":["nums","left sum","right sum"]},
+  "pivot": 3,
+  "steps": [
+    {"cells":[[1,7,3,6,5,6],[null,null,null,null,null,null],[null,null,null,null,null,null]],"marks":{"is-current":[],"is-answer":[]},"panels":{"total":28},"note":"total is 28 - the right side is always total - left - a[i]"},
+    {"cells":[[1,7,3,6,5,6],[0,null,null,null,null,null],[27,null,null,null,null,null]],"marks":{"is-current":[[0,0],[1,0],[2,0]],"is-answer":[]},"panels":{"total":28},"note":"at index 0: left 0 vs right 27 - not balanced"},
+    {"cells":[[1,7,3,6,5,6],[0,1,null,null,null,null],[27,20,null,null,null,null]],"marks":{"is-current":[[0,1],[1,1],[2,1]],"is-answer":[]},"panels":{"total":28},"note":"at index 1: left 1 vs right 20 - not balanced"},
+    {"cells":[[1,7,3,6,5,6],[0,1,8,null,null,null],[27,20,17,null,null,null]],"marks":{"is-current":[[0,2],[1,2],[2,2]],"is-answer":[]},"panels":{"total":28},"note":"at index 2: left 8 vs right 17 - not balanced"},
+    {"cells":[[1,7,3,6,5,6],[0,1,8,11,null,null],[27,20,17,11,null,null]],"marks":{"is-current":[],"is-answer":[[0,3],[1,3],[2,3]]},"panels":{"total":28},"note":"at index 3: left 11 == right 11 - this is the pivot"}
+  ]
+}

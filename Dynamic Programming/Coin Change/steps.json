@@ -1,0 +1,33 @@
+{
+  "init": {"rows":1,"cols":7,"colLabels":["0","1","2","3","4","5","6"]},
+  "target": 6,
+  "answer": 2,
+  "steps": [
+    {"cells":[[0,null,null,null,null,null,null]],"marks":{"is-current":[[0,0]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"dp[0] = 0 - making nothing takes no coins"},
+    {"cells":[[0,null,null,null,null,null,null]],"marks":{"is-current":[[0,1]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"what is the cheapest way to make 1?"},
+    {"cells":[[0,1,null,null,null,null,null]],"marks":{"is-current":[[0,1]],"is-src":[[0,0]]},"panels":{"coins":[1,3,4]},"note":"use coin 1: 1 + dp[0] = 1 - better, so dp[1] = 1"},
+    {"cells":[[0,1,null,null,null,null,null]],"marks":{"is-current":[[0,1]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"coin 3 is bigger than 1 - skip"},
+    {"cells":[[0,1,null,null,null,null,null]],"marks":{"is-current":[[0,1]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"coin 4 is bigger than 1 - skip"},
+    {"cells":[[0,1,null,null,null,null,null]],"marks":{"is-current":[[0,2]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"what is the cheapest way to make 2?"},
+    {"cells":[[0,1,2,null,null,null,null]],"marks":{"is-current":[[0,2]],"is-src":[[0,1]]},"panels":{"coins":[1,3,4]},"note":"use coin 1: 1 + dp[1] = 2 - better, so dp[2] = 2"},
+    {"cells":[[0,1,2,null,null,null,null]],"marks":{"is-current":[[0,2]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"coin 3 is bigger than 2 - skip"},
+    {"cells":[[0,1,2,null,null,null,null]],"marks":{"is-current":[[0,2]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"coin 4 is bigger than 2 - skip"},
+    {"cells":[[0,1,2,null,null,null,null]],"marks":{"is-current":[[0,3]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"what is the cheapest way to make 3?"},
+    {"cells":[[0,1,2,3,null,null,null]],"marks":{"is-current":[[0,3]],"is-src":[[0,2]]},"panels":{"coins":[1,3,4]},"note":"use coin 1: 1 + dp[2] = 3 - better, so dp[3] = 3"},
+    {"cells":[[0,1,2,1,null,null,null]],"marks":{"is-current":[[0,3]],"is-src":[[0,0]]},"panels":{"coins":[1,3,4]},"note":"use coin 3: 1 + dp[0] = 1 - better, so dp[3] = 1"},
+    {"cells":[[0,1,2,1,null,null,null]],"marks":{"is-current":[[0,3]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"coin 4 is bigger than 3 - skip"},
+    {"cells":[[0,1,2,1,null,null,null]],"marks":{"is-current":[[0,4]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"what is the cheapest way to make 4?"},
+    {"cells":[[0,1,2,1,2,null,null]],"marks":{"is-current":[[0,4]],"is-src":[[0,3]]},"panels":{"coins":[1,3,4]},"note":"use coin 1: 1 + dp[3] = 2 - better, so dp[4] = 2"},
+    {"cells":[[0,1,2,1,2,null,null]],"marks":{"is-current":[[0,4]],"is-src":[[0,1]]},"panels":{"coins":[1,3,4]},"note":"use coin 3: 1 + dp[1] = 2 - not better than 2"},
+    {"cells":[[0,1,2,1,1,null,null]],"marks":{"is-current":[[0,4]],"is-src":[[0,0]]},"panels":{"coins":[1,3,4]},"note":"use coin 4: 1 + dp[0] = 1 - better, so dp[4] = 1"},
+    {"cells":[[0,1,2,1,1,null,null]],"marks":{"is-current":[[0,5]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"what is the cheapest way to make 5?"},
+    {"cells":[[0,1,2,1,1,2,null]],"marks":{"is-current":[[0,5]],"is-src":[[0,4]]},"panels":{"coins":[1,3,4]},"note":"use coin 1: 1 + dp[4] = 2 - better, so dp[5] = 2"},
+    {"cells":[[0,1,2,1,1,2,null]],"marks":{"is-current":[[0,5]],"is-src":[[0,2]]},"panels":{"coins":[1,3,4]},"note":"use coin 3: 1 + dp[2] = 3 - not better than 2"},
+    {"cells":[[0,1,2,1,1,2,null]],"marks":{"is-current":[[0,5]],"is-src":[[0,1]]},"panels":{"coins":[1,3,4]},"note":"use coin 4: 1 + dp[1] = 2 - not better than 2"},
+    {"cells":[[0,1,2,1,1,2,null]],"marks":{"is-current":[[0,6]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"what is the cheapest way to make 6?"},
+    {"cells":[[0,1,2,1,1,2,3]],"marks":{"is-current":[[0,6]],"is-src":[[0,5]]},"panels":{"coins":[1,3,4]},"note":"use coin 1: 1 + dp[5] = 3 - better, so dp[6] = 3"},
+    {"cells":[[0,1,2,1,1,2,2]],"marks":{"is-current":[[0,6]],"is-src":[[0,3]]},"panels":{"coins":[1,3,4]},"note":"use coin 3: 1 + dp[3] = 2 - better, so dp[6] = 2"},
+    {"cells":[[0,1,2,1,1,2,2]],"marks":{"is-current":[[0,6]],"is-src":[[0,2]]},"panels":{"coins":[1,3,4]},"note":"use coin 4: 1 + dp[2] = 3 - not better than 2"},
+    {"cells":[[0,1,2,1,1,2,2]],"marks":{"is-current":[[0,6]],"is-src":[]},"panels":{"coins":[1,3,4]},"note":"fewest coins for 6 is 2 - note greedy would have taken 4 first and needed 3 coins"}
+  ]
+}

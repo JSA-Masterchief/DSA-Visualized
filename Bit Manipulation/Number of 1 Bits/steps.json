@@ -1,0 +1,17 @@
+{
+  "init": {"width":8},
+  "n": 156,
+  "bits": 4,
+  "steps": [
+    {"rows":[{"label":"n","bits":"10011100","value":156,"cls":""}],"panels":{"set bits found":0},"note":"count the set bits of 156 - one loop per set bit"},
+    {"rows":[{"label":"n","bits":"10011100","value":156,"cls":""},{"label":"n - 1","bits":"10011011","value":155,"cls":""},{"label":"n & (n-1)","bits":"10011000","value":152,"cls":"is-result"}],"panels":{"set bits found":0},"note":"subtracting 1 flips the lowest 1 and fills below it, so the AND clears that bit"},
+    {"rows":[{"label":"n","bits":"10011000","value":152,"cls":""}],"panels":{"set bits found":1},"note":"that is 1 bit(s) cleared; n is now 152"},
+    {"rows":[{"label":"n","bits":"10011000","value":152,"cls":""},{"label":"n - 1","bits":"10010111","value":151,"cls":""},{"label":"n & (n-1)","bits":"10010000","value":144,"cls":"is-result"}],"panels":{"set bits found":1},"note":"subtracting 1 flips the lowest 1 and fills below it, so the AND clears that bit"},
+    {"rows":[{"label":"n","bits":"10010000","value":144,"cls":""}],"panels":{"set bits found":2},"note":"that is 2 bit(s) cleared; n is now 144"},
+    {"rows":[{"label":"n","bits":"10010000","value":144,"cls":""},{"label":"n - 1","bits":"10001111","value":143,"cls":""},{"label":"n & (n-1)","bits":"10000000","value":128,"cls":"is-result"}],"panels":{"set bits found":2},"note":"subtracting 1 flips the lowest 1 and fills below it, so the AND clears that bit"},
+    {"rows":[{"label":"n","bits":"10000000","value":128,"cls":""}],"panels":{"set bits found":3},"note":"that is 3 bit(s) cleared; n is now 128"},
+    {"rows":[{"label":"n","bits":"10000000","value":128,"cls":""},{"label":"n - 1","bits":"01111111","value":127,"cls":""},{"label":"n & (n-1)","bits":"00000000","value":0,"cls":"is-result"}],"panels":{"set bits found":3},"note":"subtracting 1 flips the lowest 1 and fills below it, so the AND clears that bit"},
+    {"rows":[{"label":"n","bits":"00000000","value":0,"cls":""}],"panels":{"set bits found":4},"note":"that is 4 bit(s) cleared; n is now 0"},
+    {"rows":[{"label":"n","bits":"00000000","value":0,"cls":""}],"panels":{"set bits found":4},"note":"156 has 4 set bits, found in 4 iterations"}
+  ]
+}

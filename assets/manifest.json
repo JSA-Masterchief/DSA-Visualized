@@ -4,9 +4,29 @@
       "id": "Arrays",
       "problems": [
         {
+          "id": "Best Time to Buy and Sell Stock",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Binary Search",
           "difficulty": "Easy",
           "thumb": "binarysearch"
+        },
+        {
+          "id": "Maximum Subarray",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Product of Array Except Self",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Search in Rotated Sorted Array",
+          "difficulty": "Medium",
+          "thumb": "default"
         },
         {
           "id": "Two Sum",
@@ -19,7 +39,17 @@
       "id": "Strings",
       "problems": [
         {
+          "id": "Longest Palindromic Substring",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Reverse String",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Valid Anagram",
           "difficulty": "Easy",
           "thumb": "default"
         }
@@ -28,6 +58,16 @@
     {
       "id": "Linked Lists",
       "problems": [
+        {
+          "id": "Linked List Cycle",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Middle of the Linked List",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
         {
           "id": "Reverse Linked List",
           "difficulty": "Easy",
@@ -39,6 +79,16 @@
       "id": "Stacks",
       "problems": [
         {
+          "id": "Daily Temperatures",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Min Stack",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Valid Parentheses",
           "difficulty": "Easy",
           "thumb": "default"
@@ -48,6 +98,11 @@
     {
       "id": "Queues",
       "problems": [
+        {
+          "id": "Implement Queue using Stacks",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
         {
           "id": "Sliding Window Maximum",
           "difficulty": "Hard",
@@ -62,6 +117,16 @@
           "id": "Contains Duplicate",
           "difficulty": "Easy",
           "thumb": "default"
+        },
+        {
+          "id": "Group Anagrams",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Top K Frequent Elements",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
@@ -69,8 +134,18 @@
       "id": "Sliding Window",
       "problems": [
         {
+          "id": "Longest Substring Without Repeating Characters",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Maximum Sum Subarray",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Minimum Size Subarray Sum",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -78,6 +153,21 @@
     {
       "id": "Two Pointers",
       "problems": [
+        {
+          "id": "3Sum",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Container With Most Water",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Trapping Rain Water",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
         {
           "id": "Valid Palindrome",
           "difficulty": "Easy",
@@ -88,6 +178,11 @@
     {
       "id": "Prefix Sum",
       "problems": [
+        {
+          "id": "Find Pivot Index",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
         {
           "id": "Subarray Sum Equals K",
           "difficulty": "Medium",
@@ -102,6 +197,21 @@
           "id": "Bubble Sort",
           "difficulty": "Easy",
           "thumb": "default"
+        },
+        {
+          "id": "Merge Sort",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Quick Sort",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Sort Colors",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
@@ -111,6 +221,11 @@
         {
           "id": "Fibonacci Call Tree",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Tower of Hanoi",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -122,6 +237,16 @@
           "id": "N-Queens",
           "difficulty": "Hard",
           "thumb": "default"
+        },
+        {
+          "id": "Permutations",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Subsets",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
@@ -132,6 +257,21 @@
           "id": "Inorder Traversal",
           "difficulty": "Easy",
           "thumb": "default"
+        },
+        {
+          "id": "Invert Binary Tree",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Level Order Traversal",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Maximum Depth",
+          "difficulty": "Easy",
+          "thumb": "default"
         }
       ]
     },
@@ -139,8 +279,18 @@
       "id": "BST",
       "problems": [
         {
+          "id": "Lowest Common Ancestor",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Search in a BST",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Validate BST",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -150,6 +300,11 @@
       "problems": [
         {
           "id": "Build Max Heap",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Heap Sort",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -162,12 +317,37 @@
           "id": "Breadth-First Search",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Course Schedule",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Depth-First Search",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Dijkstra Shortest Path",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Number of Islands",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
     {
       "id": "Tries",
       "problems": [
+        {
+          "id": "Autocomplete",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Insert and Search",
           "difficulty": "Medium",
@@ -179,8 +359,33 @@
       "id": "Dynamic Programming",
       "problems": [
         {
+          "id": "0-1 Knapsack",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Climbing Stairs",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Coin Change",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "House Robber",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Longest Common Subsequence",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Unique Paths",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -189,7 +394,17 @@
       "id": "Greedy",
       "problems": [
         {
+          "id": "Gas Station",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Jump Game",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Merge Intervals",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -198,6 +413,16 @@
     {
       "id": "Bit Manipulation",
       "problems": [
+        {
+          "id": "Counting Bits",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Number of 1 Bits",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
         {
           "id": "Single Number",
           "difficulty": "Easy",
@@ -209,6 +434,11 @@
       "id": "Segment Trees",
       "problems": [
         {
+          "id": "Range Minimum Query",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
           "id": "Range Sum Query",
           "difficulty": "Hard",
           "thumb": "default"
@@ -218,6 +448,11 @@
     {
       "id": "Fenwick Tree",
       "problems": [
+        {
+          "id": "Count Inversions",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
         {
           "id": "Prefix Sums",
           "difficulty": "Hard",
@@ -232,6 +467,11 @@
           "id": "Connected Components",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Redundant Connection",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
@@ -241,6 +481,11 @@
         {
           "id": "Convex Hull",
           "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Polygon Area",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]

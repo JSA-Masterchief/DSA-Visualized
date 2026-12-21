@@ -1,0 +1,25 @@
+{
+  "init": {"array":[-4,-1,-1,0,1,2]},
+  "triplets": ["[-1,-1,2]","[-1,0,1]"],
+  "steps": [
+    {"action":"visit","index":0,"note":"fix -4 - now look for a pair summing to 4"},
+    {"action":"setBounds","left":1,"right":5,"note":"-4 + -1 + 2 = -3"},
+    {"action":"compare","indices":[1],"note":"too small - move the left pointer up"},
+    {"action":"setBounds","left":2,"right":5,"note":"-4 + -1 + 2 = -3"},
+    {"action":"compare","indices":[2],"note":"too small - move the left pointer up"},
+    {"action":"setBounds","left":3,"right":5,"note":"-4 + 0 + 2 = -2"},
+    {"action":"compare","indices":[3],"note":"too small - move the left pointer up"},
+    {"action":"setBounds","left":4,"right":5,"note":"-4 + 1 + 2 = -1"},
+    {"action":"compare","indices":[4],"note":"too small - move the left pointer up"},
+    {"action":"visit","index":1,"note":"fix -1 - now look for a pair summing to 1"},
+    {"action":"setBounds","left":2,"right":5,"note":"-1 + -1 + 2 = 0"},
+    {"action":"foundPair","indices":[1,2,5],"note":"sums to zero - triplet found"},
+    {"action":"setBounds","left":3,"right":4,"note":"-1 + 0 + 1 = 0"},
+    {"action":"foundPair","indices":[1,3,4],"note":"sums to zero - triplet found"},
+    {"action":"compare","indices":[2],"note":"a[2] repeats the previous value - skip it"},
+    {"action":"visit","index":3,"note":"fix 0 - now look for a pair summing to 0"},
+    {"action":"setBounds","left":4,"right":5,"note":"0 + 1 + 2 = 3"},
+    {"action":"compare","indices":[5],"note":"too big - move the right pointer down"},
+    {"action":"lock","indices":[],"note":"done - 2 unique triplet(s)"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "init": {"width":400,"height":280,"pts":[[10,10],[60,5],[80,45],[45,70],[15,55]]},
+  "area": 3175,
+  "steps": [
+    {"hull":[0,1,2,3,4,0],"marks":{"is-current":[],"is-hull":[]},"panels":{"running 2x area":0},"note":"walk the vertices in order and sum the cross products"},
+    {"hull":[0,1,2,3,4,0],"marks":{"is-current":[0],"is-hull":[1]},"panels":{"running 2x area":-550},"note":"edge 0->1: 10x5 - 60x10 = -550 (running -550)"},
+    {"hull":[0,1,2,3,4,0],"marks":{"is-current":[1],"is-hull":[2]},"panels":{"running 2x area":1750},"note":"edge 1->2: 60x45 - 80x5 = 2300 (running 1750)"},
+    {"hull":[0,1,2,3,4,0],"marks":{"is-current":[2],"is-hull":[3]},"panels":{"running 2x area":5325},"note":"edge 2->3: 80x70 - 45x45 = 3575 (running 5325)"},
+    {"hull":[0,1,2,3,4,0],"marks":{"is-current":[3],"is-hull":[4]},"panels":{"running 2x area":6750},"note":"edge 3->4: 45x55 - 15x70 = 1425 (running 6750)"},
+    {"hull":[0,1,2,3,4,0],"marks":{"is-current":[4],"is-hull":[0]},"panels":{"running 2x area":6350},"note":"edge 4->0: 15x10 - 10x55 = -400 (running 6350)"},
+    {"hull":[0,1,2,3,4,0],"marks":{"is-current":[],"is-hull":[]},"panels":{"running 2x area":6350},"note":"area = |6350| / 2 = 3175"}
+  ]
+}

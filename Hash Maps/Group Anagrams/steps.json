@@ -1,0 +1,21 @@
+{
+  "init": {"rows":1,"cols":6},
+  "groupCount": 3,
+  "keys": ["abt","aet","ant"],
+  "steps": [
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[]},"panels":{},"note":"sorting a word gives all of its anagrams the same key"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,0]]},"panels":{"current key":"aet"},"note":"eat sorted is aet"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,0]]},"panels":{"key aet":["eat"],"current key":"aet"},"note":"no bucket for aet yet - start one"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,1]]},"panels":{"key aet":["eat"],"current key":"aet"},"note":"tea sorted is aet"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,1]]},"panels":{"key aet":["eat","tea"],"current key":"aet"},"note":"aet already has a bucket - drop tea in"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,2]]},"panels":{"key aet":["eat","tea"],"current key":"ant"},"note":"tan sorted is ant"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,2]]},"panels":{"key aet":["eat","tea"],"key ant":["tan"],"current key":"ant"},"note":"no bucket for ant yet - start one"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,3]]},"panels":{"key aet":["eat","tea"],"key ant":["tan"],"current key":"aet"},"note":"ate sorted is aet"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,3]]},"panels":{"key aet":["eat","tea","ate"],"key ant":["tan"],"current key":"aet"},"note":"aet already has a bucket - drop ate in"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,4]]},"panels":{"key aet":["eat","tea","ate"],"key ant":["tan"],"current key":"ant"},"note":"nat sorted is ant"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,4]]},"panels":{"key aet":["eat","tea","ate"],"key ant":["tan","nat"],"current key":"ant"},"note":"ant already has a bucket - drop nat in"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,5]]},"panels":{"key aet":["eat","tea","ate"],"key ant":["tan","nat"],"current key":"abt"},"note":"bat sorted is abt"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[[0,5]]},"panels":{"key abt":["bat"],"key aet":["eat","tea","ate"],"key ant":["tan","nat"],"current key":"abt"},"note":"no bucket for abt yet - start one"},
+    {"cells":["eat","tea","tan","ate","nat","bat"],"marks":{"is-current":[]},"panels":{"key abt":["bat"],"key aet":["eat","tea","ate"],"key ant":["tan","nat"]},"note":"one pass, 3 groups"}
+  ]
+}
