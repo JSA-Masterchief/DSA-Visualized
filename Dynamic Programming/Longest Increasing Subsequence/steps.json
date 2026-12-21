@@ -1,0 +1,33 @@
+{
+  "init": {"rows":2,"cols":8,"rowLabels":["nums","dp"]},
+  "answer": 4,
+  "steps": [
+    {"cells":[[10,9,2,5,3,7,101,18],[null,null,null,null,null,null,null,null]],"marks":{"is-current":[],"is-src":[]},"note":"dp[i] is the longest increasing run that ENDS at index i"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,null,null,null,null,null,null,null]],"marks":{"is-current":[[0,0],[1,0]],"is-src":[]},"note":"start dp[0] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,null,null,null,null,null,null]],"marks":{"is-current":[[0,1],[1,1]],"is-src":[]},"note":"start dp[1] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,null,null,null,null,null]],"marks":{"is-current":[[0,2],[1,2]],"is-src":[]},"note":"start dp[2] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,1,null,null,null,null]],"marks":{"is-current":[[0,3],[1,3]],"is-src":[]},"note":"start dp[3] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,null,null,null,null]],"marks":{"is-current":[[0,3],[1,3]],"is-src":[[0,2],[1,2]]},"note":"2 < 5 - extend dp[2] to get 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,1,null,null,null]],"marks":{"is-current":[[0,4],[1,4]],"is-src":[]},"note":"start dp[4] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,null,null,null]],"marks":{"is-current":[[0,4],[1,4]],"is-src":[[0,2],[1,2]]},"note":"2 < 3 - extend dp[2] to get 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,1,null,null]],"marks":{"is-current":[[0,5],[1,5]],"is-src":[]},"note":"start dp[5] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,2,null,null]],"marks":{"is-current":[[0,5],[1,5]],"is-src":[[0,2],[1,2]]},"note":"2 < 7 - extend dp[2] to get 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,null,null]],"marks":{"is-current":[[0,5],[1,5]],"is-src":[[0,3],[1,3]]},"note":"5 < 7 - extend dp[3] to get 3"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,null,null]],"marks":{"is-current":[[0,5],[1,5]],"is-src":[[0,4],[1,4]]},"note":"3 < 7 but dp[4] + 1 = 3 is no better than 3"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,1,null]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[]},"note":"start dp[6] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,2,null]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[[0,0],[1,0]]},"note":"10 < 101 - extend dp[0] to get 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,2,null]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[[0,1],[1,1]]},"note":"9 < 101 but dp[1] + 1 = 2 is no better than 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,2,null]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[[0,2],[1,2]]},"note":"2 < 101 but dp[2] + 1 = 2 is no better than 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,3,null]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[[0,3],[1,3]]},"note":"5 < 101 - extend dp[3] to get 3"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,3,null]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[[0,4],[1,4]]},"note":"3 < 101 but dp[4] + 1 = 3 is no better than 3"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,null]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[[0,5],[1,5]]},"note":"7 < 101 - extend dp[5] to get 4"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,1]],"marks":{"is-current":[[0,7],[1,7]],"is-src":[]},"note":"start dp[7] at 1 - the element alone"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,2]],"marks":{"is-current":[[0,7],[1,7]],"is-src":[[0,0],[1,0]]},"note":"10 < 18 - extend dp[0] to get 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,2]],"marks":{"is-current":[[0,7],[1,7]],"is-src":[[0,1],[1,1]]},"note":"9 < 18 but dp[1] + 1 = 2 is no better than 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,2]],"marks":{"is-current":[[0,7],[1,7]],"is-src":[[0,2],[1,2]]},"note":"2 < 18 but dp[2] + 1 = 2 is no better than 2"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,3]],"marks":{"is-current":[[0,7],[1,7]],"is-src":[[0,3],[1,3]]},"note":"5 < 18 - extend dp[3] to get 3"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,3]],"marks":{"is-current":[[0,7],[1,7]],"is-src":[[0,4],[1,4]]},"note":"3 < 18 but dp[4] + 1 = 3 is no better than 3"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,4]],"marks":{"is-current":[[0,7],[1,7]],"is-src":[[0,5],[1,5]]},"note":"7 < 18 - extend dp[5] to get 4"},
+    {"cells":[[10,9,2,5,3,7,101,18],[1,1,1,2,2,3,4,4]],"marks":{"is-current":[[0,6],[1,6]],"is-src":[]},"note":"the answer is the LARGEST dp value (4), not the last one - here it ends at index 6"}
+  ]
+}

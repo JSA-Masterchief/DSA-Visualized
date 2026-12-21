@@ -1,0 +1,16 @@
+{
+  "init": {"vals":[1,2,3,4,5]},
+  "n": 2,
+  "removed": 4,
+  "steps": [
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-fast":[0],"is-slow":[]},"panels":{"lead":1,"trail":"before head"},"note":"remove the 2nd node from the end, in one pass"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-fast":[1],"is-slow":[]},"panels":{"lead":2,"trail":"before head"},"note":"move the lead pointer ahead - gap is now 1"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-fast":[2],"is-slow":[]},"panels":{"lead":3,"trail":"before head"},"note":"move the lead pointer ahead - gap is now 2"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-fast":[2],"is-slow":[]},"panels":{"lead":3,"trail":"before head"},"note":"the gap is exactly 2 - now move both together"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-fast":[3],"is-slow":[0]},"panels":{"lead":4,"trail":1},"note":"step both - trail is at 1"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-fast":[4],"is-slow":[1]},"panels":{"lead":5,"trail":2},"note":"step both - trail is at 2"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-fast":[],"is-slow":[2]},"panels":{"lead":"past the end","trail":3},"note":"step both - trail is at 3"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-current":[3],"is-slow":[2]},"panels":{"removing":4},"note":"lead fell off the end, so the node after trail (4) is the one to remove"},
+    {"next":[1,2,4,-1,-1],"head":0,"marks":{"is-prev":[2]},"panels":{"removed":4},"note":"link routed past it - 4 is gone"}
+  ]
+}

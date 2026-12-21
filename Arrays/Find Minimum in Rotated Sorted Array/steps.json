@@ -1,0 +1,14 @@
+{
+  "init": {"array":[11,13,15,17,1,3,5,7]},
+  "minimum": 1,
+  "index": 4,
+  "steps": [
+    {"action":"setBounds","left":0,"mid":3,"right":7,"note":"compare mid 17 with the right end 7"},
+    {"action":"discard","range":[0,3],"note":"17 > 7 so the array still rises here - the minimum is to the right"},
+    {"action":"setBounds","left":4,"mid":5,"right":7,"note":"compare mid 3 with the right end 7"},
+    {"action":"discard","range":[6,7],"note":"3 <= 7 so mid could be the minimum - keep it, drop the right"},
+    {"action":"setBounds","left":4,"mid":4,"right":5,"note":"compare mid 1 with the right end 3"},
+    {"action":"discard","range":[5,5],"note":"1 <= 3 so mid could be the minimum - keep it, drop the right"},
+    {"action":"found","index":4,"note":"minimum is 1 at index 4"}
+  ]
+}

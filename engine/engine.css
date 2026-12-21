@@ -409,3 +409,9 @@ input[type="range"] { flex: 1; accent-color: var(--pointer-m); background: trans
 .iv-bar.is-dropped { border-color: var(--pointer-r); background: rgba(244,91,105,0.12); opacity: .55; }
 .iv-axis { position: relative; height: 18px; margin-top: 8px; border-top: 1px solid var(--line); }
 .iv-tick { position: absolute; font-size: 10px; color: var(--dim); transform: translateX(-50%); top: 3px; }
+
+/* A wide table (a long DP row, a big candidate range) must not run off the
+   edge of the stage - let the holder scroll instead. */
+.tree-holder { overflow-x: auto; max-width: 100%; }
+.tree-holder::-webkit-scrollbar { height: 8px; }
+.tree-holder::-webkit-scrollbar-thumb { background: #2a3350; border-radius: 4px; }

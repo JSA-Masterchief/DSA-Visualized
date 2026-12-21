@@ -14,8 +14,28 @@
           "thumb": "binarysearch"
         },
         {
+          "id": "Find Minimum in Rotated Sorted Array",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Koko Eating Bananas",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Majority Element",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Maximum Subarray",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Merge Sorted Array",
+          "difficulty": "Easy",
           "thumb": "default"
         },
         {
@@ -24,7 +44,27 @@
           "thumb": "default"
         },
         {
+          "id": "Rotate Array",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Search a 2D Matrix",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Search in Rotated Sorted Array",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Set Matrix Zeroes",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Spiral Matrix",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -64,8 +104,18 @@
           "thumb": "default"
         },
         {
+          "id": "Merge Two Sorted Lists",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Middle of the Linked List",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Remove Nth Node From End",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {
@@ -81,6 +131,16 @@
         {
           "id": "Daily Temperatures",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Evaluate Reverse Polish Notation",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Largest Rectangle in Histogram",
+          "difficulty": "Hard",
           "thumb": "default"
         },
         {
@@ -124,6 +184,11 @@
           "thumb": "default"
         },
         {
+          "id": "Longest Consecutive Sequence",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Top K Frequent Elements",
           "difficulty": "Medium",
           "thumb": "default"
@@ -133,6 +198,11 @@
     {
       "id": "Sliding Window",
       "problems": [
+        {
+          "id": "Longest Repeating Character Replacement",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Longest Substring Without Repeating Characters",
           "difficulty": "Medium",
@@ -145,6 +215,11 @@
         },
         {
           "id": "Minimum Size Subarray Sum",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Permutation in String",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -164,8 +239,18 @@
           "thumb": "default"
         },
         {
+          "id": "Remove Duplicates from Sorted Array",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Trapping Rain Water",
           "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Two Sum II",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {
@@ -199,6 +284,11 @@
           "thumb": "default"
         },
         {
+          "id": "Insertion Sort",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Merge Sort",
           "difficulty": "Medium",
           "thumb": "default"
@@ -206,6 +296,11 @@
         {
           "id": "Quick Sort",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Selection Sort",
+          "difficulty": "Easy",
           "thumb": "default"
         },
         {
@@ -234,6 +329,16 @@
       "id": "Backtracking",
       "problems": [
         {
+          "id": "Combination Sum",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Generate Parentheses",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "N-Queens",
           "difficulty": "Hard",
           "thumb": "default"
@@ -247,12 +352,27 @@
           "id": "Subsets",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Word Search",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
     {
       "id": "Trees",
       "problems": [
+        {
+          "id": "Balanced Binary Tree",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Diameter of Binary Tree",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
         {
           "id": "Inorder Traversal",
           "difficulty": "Easy",
@@ -272,12 +392,22 @@
           "id": "Maximum Depth",
           "difficulty": "Easy",
           "thumb": "default"
+        },
+        {
+          "id": "Right Side View",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
     {
       "id": "BST",
       "problems": [
+        {
+          "id": "Kth Smallest Element",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Lowest Common Ancestor",
           "difficulty": "Medium",
@@ -307,6 +437,11 @@
           "id": "Heap Sort",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Kth Largest Element",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
@@ -315,6 +450,11 @@
       "problems": [
         {
           "id": "Breadth-First Search",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Clone Graph",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -335,6 +475,11 @@
         },
         {
           "id": "Number of Islands",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Rotting Oranges",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -374,6 +519,11 @@
           "thumb": "default"
         },
         {
+          "id": "Edit Distance",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
           "id": "House Robber",
           "difficulty": "Medium",
           "thumb": "default"
@@ -384,7 +534,32 @@
           "thumb": "default"
         },
         {
+          "id": "Longest Increasing Subsequence",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Maximum Product Subarray",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Min Cost Climbing Stairs",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Partition Equal Subset Sum",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Unique Paths",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Word Break",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -399,12 +574,22 @@
           "thumb": "default"
         },
         {
+          "id": "Insert Interval",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Jump Game",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
           "id": "Merge Intervals",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Non-overlapping Intervals",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -420,6 +605,11 @@
         },
         {
           "id": "Number of 1 Bits",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Reverse Bits",
           "difficulty": "Easy",
           "thumb": "default"
         },

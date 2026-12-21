@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Longest Consecutive Sequence — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Put everything in a set, then only start counting from a value whose predecessor is absent - that is a true run start. Each value is walked at most once overall, so it is O(n) without sorting." />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Hash Maps</a> / Longest Consecutive Sequence
+</div>
+
+<header>
+  <div class="eyebrow">Hash Maps &nbsp;·&nbsp; Medium</div>
+  <h1>Longest Consecutive Sequence</h1>
+  <p class="sub">Put everything in a set, then only start counting from a value whose predecessor is absent - that is a true run start. Each value is walked at most once overall, so it is O(n) without sorting.</p>
+</header>
+
+<div id="stage"></div>
+<div id="narration"></div>
+
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--current)"></span> run start</span>
+  <span><span class="dot" style="background:var(--found)"></span> run</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
+</div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  O(n) time - the start check is what prevents O(n²).<br/>
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const engine = new DSAEngine(stage, DATA.init.array, {
+      speed: 750,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
+  });
+</script>
+
+</body>
+</html>

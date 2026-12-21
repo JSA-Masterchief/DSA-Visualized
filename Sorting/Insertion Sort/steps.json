@@ -1,0 +1,32 @@
+{
+  "init": {"array":[12,4,9,2,7]},
+  "sorted": [2,4,7,9,12],
+  "steps": [
+    {"action":"lock","indices":[0],"note":"the first element alone is trivially sorted"},
+    {"action":"visit","index":1,"note":"insert 4 into the sorted left part"},
+    {"action":"compare","indices":[0,1],"note":"12 > 4 - slide it right"},
+    {"action":"swap","indices":[0,1],"note":"moved 12 back one place"},
+    {"action":"lock","indices":[0,1],"note":"the first 2 are now in order"},
+    {"action":"visit","index":2,"note":"insert 9 into the sorted left part"},
+    {"action":"compare","indices":[1,2],"note":"12 > 9 - slide it right"},
+    {"action":"swap","indices":[1,2],"note":"moved 12 back one place"},
+    {"action":"compare","indices":[0,1],"note":"4 <= 9 - it has landed"},
+    {"action":"lock","indices":[0,1,2],"note":"the first 3 are now in order"},
+    {"action":"visit","index":3,"note":"insert 2 into the sorted left part"},
+    {"action":"compare","indices":[2,3],"note":"12 > 2 - slide it right"},
+    {"action":"swap","indices":[2,3],"note":"moved 12 back one place"},
+    {"action":"compare","indices":[1,2],"note":"9 > 2 - slide it right"},
+    {"action":"swap","indices":[1,2],"note":"moved 9 back one place"},
+    {"action":"compare","indices":[0,1],"note":"4 > 2 - slide it right"},
+    {"action":"swap","indices":[0,1],"note":"moved 4 back one place"},
+    {"action":"lock","indices":[0,1,2,3],"note":"the first 4 are now in order"},
+    {"action":"visit","index":4,"note":"insert 7 into the sorted left part"},
+    {"action":"compare","indices":[3,4],"note":"12 > 7 - slide it right"},
+    {"action":"swap","indices":[3,4],"note":"moved 12 back one place"},
+    {"action":"compare","indices":[2,3],"note":"9 > 7 - slide it right"},
+    {"action":"swap","indices":[2,3],"note":"moved 9 back one place"},
+    {"action":"compare","indices":[1,2],"note":"4 <= 7 - it has landed"},
+    {"action":"lock","indices":[0,1,2,3,4],"note":"the first 5 are now in order"},
+    {"action":"lock","indices":[],"note":"sorted - and on nearly-ordered input the inner loop barely runs"}
+  ]
+}

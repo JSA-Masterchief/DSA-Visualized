@@ -1,0 +1,18 @@
+{
+  "init": {"input":["4","13","5","/","+","2","*"],"stackLabel":"value stack"},
+  "answer": 12,
+  "steps": [
+    {"stack":[],"popping":false,"marks":{"is-current":[]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"postfix: operators come after their operands, so no brackets are needed"},
+    {"stack":[4],"popping":false,"marks":{"is-current":[0]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"push the number 4"},
+    {"stack":[4,13],"popping":false,"marks":{"is-current":[1]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"push the number 13"},
+    {"stack":[4,13,5],"popping":false,"marks":{"is-current":[2]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"push the number 5"},
+    {"stack":[4,13,5],"popping":true,"marks":{"is-current":[3]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"operator / - pop the top two values"},
+    {"stack":[4,2],"popping":false,"marks":{"is-current":[3]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"13 / 5 = 2 - note the first value popped (5) is the right operand"},
+    {"stack":[4,2],"popping":true,"marks":{"is-current":[4]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"operator + - pop the top two values"},
+    {"stack":[6],"popping":false,"marks":{"is-current":[4]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"4 + 2 = 6 - note the first value popped (2) is the right operand"},
+    {"stack":[6,2],"popping":false,"marks":{"is-current":[5]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"push the number 2"},
+    {"stack":[6,2],"popping":true,"marks":{"is-current":[6]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"operator * - pop the top two values"},
+    {"stack":[12],"popping":false,"marks":{"is-current":[6]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"6 * 2 = 12 - note the first value popped (2) is the right operand"},
+    {"stack":[12],"popping":false,"marks":{"is-current":[]},"panels":{"expression":["4","13","5","/","+","2","*"]},"note":"one value left on the stack - the answer is 12"}
+  ]
+}

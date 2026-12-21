@@ -14,8 +14,11 @@ int main() {
     Trace T;
 
     vector<vector<int> > dp(n + 1, vector<int>(W + 1, 0));
+    // Separate display grid so uncomputed cells stay blank.
+    vector<vector<int> > shown(n + 1, vector<int>(W + 1, INT_MIN));
+    for (int w = 0; w <= W; ++w) shown[0][w] = 0;
     auto frame = [&](int r, int c, const vector<pair<int,int> >& src, const string& note) {
-        T.add(obj({{"cells", grid(dp)},
+        T.add(obj({{"cells", gridN(shown, INT_MIN)},
                    {"marks", marksP({{"is-current", oneP(r, c)}, {"is-src", src}})},
                    {"panels", obj({{"weights", arrI(wt)}, {"values", arrI(val)}})},
                    {"note", str(note)}}));
@@ -27,14 +30,14 @@ int main() {
             vector<pair<int,int> > src;
             src.push_back(make_pair(i - 1, w));
             if (wt[i - 1] > w) {
-                dp[i][w] = dp[i - 1][w];
+                dp[i][w] = dp[i - 1][w]; shown[i][w] = dp[i][w];
                 frame(i, w, src, "item " + to_string(i) + " weighs " + to_string(wt[i - 1]) +
                                  ", too heavy for capacity " + to_string(w) + " - carry the row above down");
             } else {
                 int skip = dp[i - 1][w];
                 int take = dp[i - 1][w - wt[i - 1]] + val[i - 1];
                 src.push_back(make_pair(i - 1, w - wt[i - 1]));
-                dp[i][w] = max(skip, take);
+                dp[i][w] = max(skip, take); shown[i][w] = dp[i][w];
                 frame(i, w, src, "capacity " + to_string(w) + ": skip = " + to_string(skip) +
                                  ", take = " + to_string(dp[i - 1][w - wt[i - 1]]) + " + " +
                                  to_string(val[i - 1]) + " = " + to_string(take) + " -> " +

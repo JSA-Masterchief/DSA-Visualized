@@ -1,0 +1,33 @@
+{
+  "init": {"array":[29,10,14,37,13]},
+  "sorted": [10,13,14,29,37],
+  "swaps": 3,
+  "steps": [
+    {"action":"setBounds","left":0,"mid":0,"right":4,"note":"find the smallest in positions 0..4; assume 29 for now"},
+    {"action":"compare","indices":[0,1],"note":"10 vs current smallest 29"},
+    {"action":"setBounds","left":0,"mid":1,"right":4,"note":"10 is the new smallest"},
+    {"action":"compare","indices":[1,2],"note":"14 vs current smallest 10"},
+    {"action":"compare","indices":[1,3],"note":"37 vs current smallest 10"},
+    {"action":"compare","indices":[1,4],"note":"13 vs current smallest 10"},
+    {"action":"swap","indices":[0,1],"note":"swap it into position 0 (swap number 1)"},
+    {"action":"lock","indices":[0],"note":"position 0 is final"},
+    {"action":"setBounds","left":1,"mid":1,"right":4,"note":"find the smallest in positions 1..4; assume 29 for now"},
+    {"action":"compare","indices":[1,2],"note":"14 vs current smallest 29"},
+    {"action":"setBounds","left":1,"mid":2,"right":4,"note":"14 is the new smallest"},
+    {"action":"compare","indices":[2,3],"note":"37 vs current smallest 14"},
+    {"action":"compare","indices":[2,4],"note":"13 vs current smallest 14"},
+    {"action":"setBounds","left":1,"mid":4,"right":4,"note":"13 is the new smallest"},
+    {"action":"swap","indices":[1,4],"note":"swap it into position 1 (swap number 2)"},
+    {"action":"lock","indices":[1],"note":"position 1 is final"},
+    {"action":"setBounds","left":2,"mid":2,"right":4,"note":"find the smallest in positions 2..4; assume 14 for now"},
+    {"action":"compare","indices":[2,3],"note":"37 vs current smallest 14"},
+    {"action":"compare","indices":[2,4],"note":"29 vs current smallest 14"},
+    {"action":"lock","indices":[2],"note":"position 2 is final"},
+    {"action":"setBounds","left":3,"mid":3,"right":4,"note":"find the smallest in positions 3..4; assume 37 for now"},
+    {"action":"compare","indices":[3,4],"note":"29 vs current smallest 37"},
+    {"action":"setBounds","left":3,"mid":4,"right":4,"note":"29 is the new smallest"},
+    {"action":"swap","indices":[3,4],"note":"swap it into position 3 (swap number 3)"},
+    {"action":"lock","indices":[3],"note":"position 3 is final"},
+    {"action":"lock","indices":[4],"note":"sorted with only 3 swaps - the fewest writes of any simple sort"}
+  ]
+}

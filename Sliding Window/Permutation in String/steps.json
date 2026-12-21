@@ -1,0 +1,13 @@
+{
+  "init": {"array":["l","e","c","a","b","e","e","o"]},
+  "pattern": "abc",
+  "foundAt": 2,
+  "steps": [
+    {"action":"window","left":0,"right":0,"panels":{"needed":["a:1","b:1","c:1"],"in window":["l:1"]},"note":"window is \"l\" - add 'l'"},
+    {"action":"window","left":0,"right":1,"panels":{"needed":["a:1","b:1","c:1"],"in window":["e:1","l:1"]},"note":"window is \"le\" - add 'e'"},
+    {"action":"window","left":0,"right":2,"panels":{"needed":["a:1","b:1","c:1"],"in window":["c:1","e:1","l:1"]},"note":"window is \"lec\" - add 'c'"},
+    {"action":"window","left":1,"right":3,"panels":{"needed":["a:1","b:1","c:1"],"in window":["a:1","c:1","e:1"]},"note":"window is \"eca\" - add 'a', drop 'l'"},
+    {"action":"window","left":2,"right":4,"panels":{"needed":["a:1","b:1","c:1"],"in window":["a:1","b:1","c:1"]},"note":"window is \"cab\" - add 'b', drop 'e'"},
+    {"action":"foundPair","indices":[2,4],"panels":{"needed":["a:1","b:1","c:1"],"in window":["a:1","b:1","c:1"]},"note":"counts match exactly - \"cab\" is a permutation of \"abc\""}
+  ]
+}

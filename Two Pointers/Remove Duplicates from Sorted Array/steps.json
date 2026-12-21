@@ -1,0 +1,26 @@
+{
+  "init": {"array":[1,1,2,2,2,3,4,4]},
+  "uniqueCount": 4,
+  "result": [1,2,3,4],
+  "steps": [
+    {"action":"setBounds","left":0,"right":1,"note":"first element is always kept - write pointer starts at 1"},
+    {"action":"setBounds","left":1,"right":1,"note":"read 1 at index 1, last kept is 1"},
+    {"action":"discard","range":[1,1],"note":"1 repeats the last kept value - skip it"},
+    {"action":"setBounds","left":1,"right":2,"note":"read 2 at index 2, last kept is 1"},
+    {"action":"setValue","index":1,"value":2,"note":"new value - write it at position 1"},
+    {"action":"lock","indices":[1],"note":"kept 2 (2 unique so far)"},
+    {"action":"setBounds","left":2,"right":3,"note":"read 2 at index 3, last kept is 2"},
+    {"action":"discard","range":[3,3],"note":"2 repeats the last kept value - skip it"},
+    {"action":"setBounds","left":2,"right":4,"note":"read 2 at index 4, last kept is 2"},
+    {"action":"discard","range":[4,4],"note":"2 repeats the last kept value - skip it"},
+    {"action":"setBounds","left":2,"right":5,"note":"read 3 at index 5, last kept is 2"},
+    {"action":"setValue","index":2,"value":3,"note":"new value - write it at position 2"},
+    {"action":"lock","indices":[2],"note":"kept 3 (3 unique so far)"},
+    {"action":"setBounds","left":3,"right":6,"note":"read 4 at index 6, last kept is 3"},
+    {"action":"setValue","index":3,"value":4,"note":"new value - write it at position 3"},
+    {"action":"lock","indices":[3],"note":"kept 4 (4 unique so far)"},
+    {"action":"setBounds","left":4,"right":7,"note":"read 4 at index 7, last kept is 4"},
+    {"action":"discard","range":[7,7],"note":"4 repeats the last kept value - skip it"},
+    {"action":"lock","indices":[0,1,2,3],"note":"the first 4 positions hold the unique values; the tail is leftover junk"}
+  ]
+}

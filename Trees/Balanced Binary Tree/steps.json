@@ -1,0 +1,14 @@
+{
+  "init": {"nodes":[{"id":0,"parent":-1,"side":"L","label":"1"},{"id":1,"parent":0,"side":"L","label":"2"},{"id":2,"parent":0,"side":"R","label":"3"},{"id":3,"parent":1,"side":"L","label":"4"},{"id":7,"parent":3,"side":"L","label":"8"}]},
+  "balanced": false,
+  "steps": [
+    {"marks":{"is-current":[0],"is-visited":[],"is-target":[]},"labels":{},"panels":{"balanced so far":true},"note":"measure the subtree at 1"},
+    {"marks":{"is-current":[1],"is-visited":[],"is-target":[]},"labels":{},"panels":{"balanced so far":true},"note":"measure the subtree at 2"},
+    {"marks":{"is-current":[3],"is-visited":[],"is-target":[]},"labels":{},"panels":{"balanced so far":true},"note":"measure the subtree at 4"},
+    {"marks":{"is-current":[7],"is-visited":[],"is-target":[]},"labels":{},"panels":{"balanced so far":true},"note":"measure the subtree at 8"},
+    {"marks":{"is-current":[7],"is-visited":[7],"is-target":[]},"labels":{"7":"8 h1"},"panels":{"balanced so far":true},"note":"8: children 0 and 0 differ by at most 1 - height 1"},
+    {"marks":{"is-current":[3],"is-visited":[3,7],"is-target":[]},"labels":{"3":"4 h2","7":"8 h1"},"panels":{"balanced so far":true},"note":"4: children 1 and 0 differ by at most 1 - height 2"},
+    {"marks":{"is-current":[1],"is-visited":[3,7],"is-target":[1]},"labels":{"3":"4 h2","7":"8 h1"},"panels":{"balanced so far":false},"note":"children of 2 differ by 2 (2 vs 0) - more than 1, so the tree is unbalanced; stop here"},
+    {"marks":{"is-current":[],"is-visited":[3,7],"is-target":[1]},"labels":{"3":"4 h2","7":"8 h1"},"panels":{"balanced so far":false},"note":"unbalanced at 2 - and the single pass stopped as soon as that was known"}
+  ]
+}

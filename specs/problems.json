@@ -1549,5 +1549,888 @@
     ],
     "footer": "O(n) for any simple polygon.",
     "complexity": "**O(n)** time, **O(1)** space. The sign of the total also tells you the winding direction."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "<code>nums1</code> has spare room at the end. Filling from the front would overwrite values not yet read, so fill from the <em>back</em> - the tail is exactly the free space, so nothing is clobbered.",
+    "legend": [
+      [
+        "read pointers",
+        "pointer-l"
+      ],
+      [
+        "write position",
+        "current"
+      ]
+    ],
+    "footer": "O(m + n) time, O(1) space - merged in place.",
+    "complexity": "**O(m + n)** time, **O(1)** space. Writing forwards would need a copy of nums1 first."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Majority Element",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Boyer-Moore voting: hold a candidate and a counter. Matching values vote for it, others vote against. A true majority cannot be cancelled out, so whatever survives is the answer.",
+    "legend": [
+      [
+        "candidate adopted",
+        "found"
+      ],
+      [
+        "votes for",
+        "current"
+      ],
+      [
+        "votes against",
+        "pointer-m"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space - one variable, no hash map.",
+    "complexity": "**O(n)** time, **O(1)** space. A hash map of counts also works but needs O(n) memory."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Rotate Array",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Reverse the whole array, then reverse the first k and the rest separately. The double reversal lands every element exactly where a rotation would, with no second array.",
+    "legend": [
+      [
+        "range being reversed",
+        "pointer-m"
+      ],
+      [
+        "swapping",
+        "pointer-m"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time, **O(1)** space. The obvious approach needs an O(n) copy; the cyclic-replacement method is O(1) too but much fiddlier to get right."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Spiral Matrix",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 420,
+    "blurb": "Keep four walls and walk one edge at a time, pulling the wall in behind you. The subtlety is rechecking that the walls have not crossed before the two return passes, or a leftover row gets read twice.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "already read",
+        "found"
+      ]
+    ],
+    "footer": "O(R·C) - every cell read exactly once.",
+    "complexity": "**O(R·C)** time, **O(1)** extra space. The off-by-one that bites is a single remaining row or column at the centre."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Set Matrix Zeroes",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Zeroing a row the moment you find a 0 destroys information you still need. The O(1)-space trick is to use the first row and column as the notepad of which lines to clear, handling those two lines last.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "flag written",
+        "pointer-l"
+      ],
+      [
+        "zero",
+        "dim"
+      ]
+    ],
+    "footer": "O(R·C) time, O(1) extra space.",
+    "complexity": "**O(R·C)** time, **O(1)** space. The easy version marks rows and columns in two separate O(R+C) arrays."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 900,
+    "blurb": "Compare the middle with the <em>right</em> end, not the left. If mid exceeds the right element the rotation point is after mid; otherwise mid may itself be the minimum. Comparing against the left is ambiguous when the array is not rotated.",
+    "legend": [
+      [
+        "left",
+        "pointer-l"
+      ],
+      [
+        "mid",
+        "pointer-m"
+      ],
+      [
+        "right",
+        "pointer-r"
+      ],
+      [
+        "found",
+        "found"
+      ]
+    ],
+    "footer": "O(log n) despite the rotation.",
+    "complexity": "**O(log n)** time, **O(1)** space. With duplicates allowed it degrades to O(n) in the worst case."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 800,
+    "blurb": "The search space is not the array - it is the <em>answer</em>. Eating speed is monotone: if a speed finishes in time so does every higher one, so binary search the speed and test each candidate by simulation.",
+    "legend": [
+      [
+        "low",
+        "pointer-l"
+      ],
+      [
+        "mid being tested",
+        "current"
+      ],
+      [
+        "high",
+        "found"
+      ],
+      [
+        "ruled out",
+        "dim"
+      ]
+    ],
+    "footer": "O(n log maxPile) - binary search on the answer.",
+    "complexity": "**O(n log maxPile)**. The pattern - binary searching a monotone predicate rather than a sorted array - covers a whole family of problems."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Search a 2D Matrix",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 850,
+    "blurb": "Each row is sorted and every row starts above the previous row's end, so the grid is one sorted list folded up. Binary search the flat index and convert with <code>/C</code> and <code>%C</code>.",
+    "legend": [
+      [
+        "low",
+        "pointer-l"
+      ],
+      [
+        "mid",
+        "current"
+      ],
+      [
+        "high",
+        "found"
+      ],
+      [
+        "discarded",
+        "dim"
+      ]
+    ],
+    "footer": "O(log(R·C)) - one binary search, not two.",
+    "complexity": "**O(log(R·C))** time, **O(1)** space - the same as searching the flattened array, because that is what it is."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Put everything in a set, then only start counting from a value whose predecessor is absent - that is a true run start. Each value is walked at most once overall, so it is O(n) without sorting.",
+    "legend": [
+      [
+        "run start",
+        "current"
+      ],
+      [
+        "run",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time - the start check is what prevents O(n²).",
+    "complexity": "**O(n)** time, **O(n)** space. Without the predecessor check every element would re-walk its run and the total would be O(n²)."
+  },
+  {
+    "topic": "Two Pointers",
+    "title": "Two Sum II",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Because the array is sorted, a pointer at each end suffices: too big and only the right end can shrink it, too small and only the left end can grow it. No hash map, no extra memory.",
+    "legend": [
+      [
+        "left",
+        "pointer-l"
+      ],
+      [
+        "mid",
+        "pointer-m"
+      ],
+      [
+        "right",
+        "pointer-r"
+      ],
+      [
+        "found",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time, **O(1)** space - better than the hash-map Two Sum, which needs O(n) memory. Sorting is what buys it."
+  },
+  {
+    "topic": "Two Pointers",
+    "title": "Remove Duplicates from Sorted Array",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "A read pointer scans everything while a write pointer trails behind marking where the next unique value belongs. Duplicates are adjacent because the array is sorted.",
+    "legend": [
+      [
+        "write / read",
+        "pointer-l"
+      ],
+      [
+        "kept",
+        "found"
+      ],
+      [
+        "skipped",
+        "dim"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space, in place.",
+    "complexity": "**O(n)** time, **O(1)** space. The values past the write pointer are left as junk, which the problem explicitly allows."
+  },
+  {
+    "topic": "Linked Lists",
+    "title": "Merge Two Sorted Lists",
+    "difficulty": "Easy",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Walk both lists at once, always taking the smaller head. A dummy node in front removes the special case for the very first append - which is where this one usually breaks.",
+    "legend": [
+      [
+        "heads being compared",
+        "current"
+      ],
+      [
+        "just written",
+        "found"
+      ]
+    ],
+    "footer": "O(n + m) time, O(1) extra space.",
+    "complexity": "**O(n + m)** time, **O(1)** space if the nodes are relinked rather than copied."
+  },
+  {
+    "topic": "Linked Lists",
+    "title": "Remove Nth Node From End",
+    "difficulty": "Medium",
+    "renderer": "list",
+    "speed": 750,
+    "blurb": "Send one pointer n steps ahead, then advance both together. When the leader falls off the end the trailer sits just before the node to remove - one pass, without ever counting the length.",
+    "legend": [
+      [
+        "lead",
+        "pointer-r"
+      ],
+      [
+        "trail",
+        "pointer-m"
+      ],
+      [
+        "removing",
+        "current"
+      ]
+    ],
+    "footer": "O(n) time, one pass, O(1) space.",
+    "complexity": "**O(n)** time in a single pass. Counting the length first then walking again is also O(n) but takes two passes."
+  },
+  {
+    "topic": "Stacks",
+    "title": "Evaluate Reverse Polish Notation",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 750,
+    "blurb": "Postfix needs no brackets and no precedence. Push numbers; on an operator pop two, apply, push the result. Order matters for <code>-</code> and <code>/</code>: the first value popped is the right-hand operand.",
+    "legend": [
+      [
+        "current token",
+        "current"
+      ],
+      [
+        "popping",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n) time, O(n) stack space.",
+    "complexity": "**O(n)** time and space. Infix needs the shunting-yard algorithm to handle precedence; postfix needs none of it."
+  },
+  {
+    "topic": "Stacks",
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "Hard",
+    "renderer": "array",
+    "speed": 600,
+    "blurb": "A bar's rectangle stretches while its neighbours are at least as tall. Keep a stack of increasing bars; a shorter bar gives every taller one on the stack its right edge, so each rectangle can be settled then.",
+    "legend": [
+      [
+        "current bar",
+        "current"
+      ],
+      [
+        "on the stack",
+        "pointer-m"
+      ],
+      [
+        "best rectangle",
+        "found"
+      ]
+    ],
+    "footer": "O(n) - each bar is pushed and popped once.",
+    "complexity": "**O(n)** time amortised, **O(n)** space. Checking every pair of boundaries is O(n²).",
+    "variant": "bars"
+  },
+  {
+    "topic": "Backtracking",
+    "title": "Generate Parentheses",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 450,
+    "blurb": "Build the string one bracket at a time under two rules: open while opens remain, close only while closes trail opens. Those rules make every leaf valid, so nothing is ever generated and discarded.",
+    "legend": [
+      [
+        "current branch",
+        "current"
+      ],
+      [
+        "valid string",
+        "found"
+      ]
+    ],
+    "footer": "Catalan(n) results, each produced without any filtering.",
+    "complexity": "**O(4ⁿ/√n)** - the nth Catalan number of results. The constraints prune invalid prefixes rather than filtering at the end."
+  },
+  {
+    "topic": "Trees",
+    "title": "Diameter of Binary Tree",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "The longest path between two nodes need not pass through the root. At each node the best path <em>through</em> it is leftHeight + rightHeight, so one height computation records the diameter as a side effect.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "measured",
+        "found"
+      ],
+      [
+        "diameter through here",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n) - one traversal, not one per node.",
+    "complexity": "**O(n)** time, **O(h)** space. Computing height separately at every node would be O(n²)."
+  },
+  {
+    "topic": "Trees",
+    "title": "Balanced Binary Tree",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "Calling <code>height()</code> at every node from a separate check is O(n²). Instead let the height function itself report failure - once a subtree is unbalanced the answer is known and the recursion stops measuring.",
+    "legend": [
+      [
+        "measuring",
+        "current"
+      ],
+      [
+        "balanced",
+        "found"
+      ],
+      [
+        "unbalanced here",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n) with early exit, not O(n²).",
+    "complexity": "**O(n)** time, **O(h)** space. The naive version recomputes heights from scratch at every node."
+  },
+  {
+    "topic": "Heaps",
+    "title": "Kth Largest Element",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "A min-heap of size k holds the k biggest values seen. Its root is the smallest of those, so any value beating the root replaces it - and any value that does not can never be in the top k.",
+    "legend": [
+      [
+        "kept",
+        "current"
+      ],
+      [
+        "swapped in",
+        "current"
+      ],
+      [
+        "rejected",
+        "pointer-m"
+      ]
+    ],
+    "footer": "O(n log k) time, O(k) space.",
+    "complexity": "**O(n log k)** time, **O(k)** space - better than sorting everything when k is small. Quickselect gets O(n) average."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Rot spreads to all four neighbours at once, which is exactly BFS from several sources simultaneously. Seeding the queue with every rotten orange makes the round number the elapsed minutes.",
+    "legend": [
+      [
+        "just rotted",
+        "current"
+      ],
+      [
+        "rotten",
+        "found"
+      ],
+      [
+        "empty",
+        "dim"
+      ]
+    ],
+    "footer": "O(R·C) - multi-source BFS.",
+    "complexity": "**O(R·C)** time and space. Running a separate BFS from each rotten orange would be far slower and give the wrong notion of time."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Clone Graph",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 750,
+    "blurb": "A deep copy of a cyclic graph needs a map from original to copy, consulted <em>before</em> recursing. Without it the recursion follows a cycle forever; with it every node is created exactly once.",
+    "legend": [
+      [
+        "current",
+        "current"
+      ],
+      [
+        "cloned",
+        "found"
+      ]
+    ],
+    "footer": "O(V + E) time and space.",
+    "complexity": "**O(V + E)** time and space. The map is doing double duty: it is both the visited set and the original-to-copy lookup used to wire edges."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "<code>dp[i]</code> is the longest increasing run <em>ending</em> at i. Look back at every smaller earlier value and extend the best. The answer is the largest dp entry, not the last one.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n²) here; O(n log n) with patience sorting.",
+    "complexity": "**O(n²)** time, **O(n)** space as shown. Binary-searching a tails array brings it to **O(n log n)**."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "<code>dp[i]</code> asks whether the first i characters split into dictionary words. It is true when some earlier reachable cut j leaves a word in <code>s[j..i)</code>. Greedy longest-match fails, which is why the DP is needed.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n² · L) time, O(n) space.",
+    "complexity": "**O(n²·L)** time for substring checks of length L, **O(n)** space. Greedy fails on inputs where a long early match blocks a valid split."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Kadane's does not transfer directly: a large <em>negative</em> product becomes the best one the moment another negative arrives. So track the running maximum and minimum together, swapping them when the value is negative.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space.",
+    "complexity": "**O(n)** time, **O(1)** space. Tracking only the maximum silently fails on inputs with an even number of negatives."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Edit Distance",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "<code>dp[i][j]</code> is the edits to turn the first i characters of A into the first j of B. A match is free and copies the diagonal; otherwise it is 1 + the cheapest of replace, delete and insert.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n·m) time and space.",
+    "complexity": "**O(n·m)** time and space; space drops to **O(min(n,m))** keeping one row. The three neighbours map exactly to replace, delete and insert."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "An odd total rules it out immediately. Otherwise it is a 0/1 knapsack asking whether some subset hits exactly half. Sweeping capacity <em>downwards</em> is what stops one item being used twice.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n · sum) - pseudo-polynomial.",
+    "complexity": "**O(n·sum)** time, **O(sum)** space. Sweeping the capacity upwards would turn it into the unbounded knapsack by mistake."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Min Cost Climbing Stairs",
+    "difficulty": "Easy",
+    "renderer": "table",
+    "speed": 750,
+    "blurb": "Reaching step i costs the cheaper of arriving from i-1 or i-2, plus what that step charged. You may start on either of the first two steps, and the top is one past the last.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-l"
+      ],
+      [
+        "filled",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time, O(1) space if you keep two values.",
+    "complexity": "**O(n)** time, **O(1)** space achievable. The off-by-one that bites is forgetting the top is index n, not n-1."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Non-overlapping Intervals",
+    "difficulty": "Medium",
+    "renderer": "intervals",
+    "speed": 750,
+    "blurb": "Sort by <em>end</em> time, not start. Keeping the interval that finishes earliest leaves the most room for everything after it - the classic activity-selection exchange argument.",
+    "legend": [
+      [
+        "kept",
+        "found"
+      ],
+      [
+        "removed",
+        "pointer-r"
+      ],
+      [
+        "considering",
+        "current"
+      ]
+    ],
+    "footer": "O(n log n), dominated by the sort.",
+    "complexity": "**O(n log n)** for the sort then **O(n)** to sweep. Sorting by start time instead gives wrong answers on nested intervals."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Insert Interval",
+    "difficulty": "Medium",
+    "renderer": "intervals",
+    "speed": 750,
+    "blurb": "The list is already sorted and disjoint, so it splits into three parts: intervals entirely before the new one, the run that overlaps it (all merging into one), and those entirely after.",
+    "legend": [
+      [
+        "copied through",
+        "found"
+      ],
+      [
+        "absorbed",
+        "pointer-r"
+      ],
+      [
+        "new interval",
+        "current"
+      ]
+    ],
+    "footer": "O(n) - the list is already sorted, so no sort is needed.",
+    "complexity": "**O(n)** time, **O(n)** space for the output. Unlike Merge Intervals there is no sort, because the input is already ordered."
+  },
+  {
+    "topic": "Bit Manipulation",
+    "title": "Reverse Bits",
+    "difficulty": "Easy",
+    "renderer": "bits",
+    "speed": 750,
+    "blurb": "Pull the lowest bit off the input and push it onto the bottom of the result, shifting the result up each round. After n rounds the first bit taken has risen to the top - a reversal.",
+    "legend": [
+      [
+        "bit set",
+        "pointer-l"
+      ],
+      [
+        "result",
+        "found"
+      ]
+    ],
+    "footer": "O(word size), O(1) space.",
+    "complexity": "**O(w)** for a w-bit word, **O(1)** space. Divide-and-conquer masks can do it in O(log w) swaps."
+  },
+  {
+    "topic": "Sliding Window",
+    "title": "Longest Repeating Character Replacement",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "A window is valid when its length minus the count of its most common character is at most k - that difference is how many letters would need changing. Grow right, shrink left when it stops being valid.",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "longest",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time - both edges only move forward.",
+    "complexity": "**O(n)** time, **O(k)** space for the alphabet counts."
+  },
+  {
+    "topic": "Sliding Window",
+    "title": "Permutation in String",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "A permutation of the pattern is any window with identical letter counts. Rather than recounting, slide a fixed-width window adding the entering letter and removing the leaving one.",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "match",
+        "found"
+      ]
+    ],
+    "footer": "O(n) time with a fixed-width window.",
+    "complexity": "**O(n)** time, **O(k)** space. Recounting each window from scratch would be O(n·m)."
+  },
+  {
+    "topic": "Backtracking",
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 420,
+    "blurb": "Numbers may be reused, so a branch recurses on the <em>same</em> index rather than the next. Never going back to an earlier index is what stops <code>[2,3]</code> and <code>[3,2]</code> both appearing.",
+    "legend": [
+      [
+        "current branch",
+        "current"
+      ],
+      [
+        "combination found",
+        "found"
+      ]
+    ],
+    "footer": "Exponential, but pruned hard by the remaining total.",
+    "complexity": "**O(n^(target/min))** worst case. The pruning - abandoning a branch once a candidate exceeds what remains - is what makes it practical."
+  },
+  {
+    "topic": "Backtracking",
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 600,
+    "blurb": "Depth-first from every cell, marking squares used on the way in and <em>unmarking</em> them on the way out. Without that undo a failed branch would permanently block cells another path still needs.",
+    "legend": [
+      [
+        "current cell",
+        "current"
+      ],
+      [
+        "on the path",
+        "found"
+      ],
+      [
+        "dead end",
+        "dim"
+      ]
+    ],
+    "footer": "O(R·C·4^L) worst case for a word of length L.",
+    "complexity": "**O(R·C·4^L)** worst case, **O(L)** stack. The unmark step is the entire difference between backtracking and a plain visited set."
+  },
+  {
+    "topic": "Trees",
+    "title": "Right Side View",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "Standing to the right you see one node per level: the last one in that level's order. A level-order traversal already groups nodes by depth, so the answer is the final node of each round.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "seen already",
+        "found"
+      ],
+      [
+        "visible",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(n) time, O(w) space.",
+    "complexity": "**O(n)** time, **O(w)** space for the widest level. A right-first DFS recording the first node at each new depth also works."
+  },
+  {
+    "topic": "BST",
+    "title": "Kth Smallest Element",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "Inorder on a BST emits values in sorted order, so the kth value emitted is the answer - and the walk can stop the moment it is reached rather than traversing the whole tree.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "emitted",
+        "found"
+      ],
+      [
+        "the answer",
+        "pointer-r"
+      ]
+    ],
+    "footer": "O(h + k) with the early exit, not O(n).",
+    "complexity": "**O(h + k)** time with the early stop, **O(h)** space. Augmenting nodes with subtree sizes makes repeated queries O(h)."
+  },
+  {
+    "topic": "Sorting",
+    "title": "Insertion Sort",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 550,
+    "blurb": "Take each element and slide it back past everything larger, the way you sort a hand of cards. Quadratic in general, but close to linear on nearly-sorted input.",
+    "legend": [
+      [
+        "being inserted",
+        "current"
+      ],
+      [
+        "comparing",
+        "pointer-m"
+      ],
+      [
+        "sorted prefix",
+        "found"
+      ]
+    ],
+    "footer": "O(n²) worst case, O(n) on nearly-sorted input.",
+    "complexity": "**O(n²)** worst case, **O(n)** best case, **O(1)** space, and **stable**. Real library sorts fall back to it for small runs for exactly that reason.",
+    "variant": "bars"
+  },
+  {
+    "topic": "Sorting",
+    "title": "Selection Sort",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 550,
+    "blurb": "Scan the unsorted part for the smallest value and swap it into place. Always quadratic, even on sorted input - but it makes the fewest possible swaps, which matters when writes are expensive.",
+    "legend": [
+      [
+        "scan range",
+        "pointer-l"
+      ],
+      [
+        "smallest so far",
+        "pointer-m"
+      ],
+      [
+        "final",
+        "found"
+      ]
+    ],
+    "footer": "O(n²) comparisons always, but only n-1 swaps.",
+    "complexity": "**O(n²)** comparisons regardless of input, **O(n)** swaps, **O(1)** space. Not stable in its usual swap-based form.",
+    "variant": "bars"
   }
 ]
