@@ -1,0 +1,15 @@
+{
+  "init": {"stackLabel":"powers taken"},
+  "answer": 8192,
+  "steps": [
+    {"stack":[],"marks":{},"panels":{"exponent left":13,"base":"2","result so far":"1","rule":"13 in binary is 1101"},"note":"compute 2^13 by squaring, not by multiplying 13 times"},
+    {"stack":["x 2"],"marks":{},"panels":{"exponent left":13,"base":"2","result so far":"2","rule":"odd: take this power"},"note":"the exponent is odd (13) - fold the current base 2 into the result, now 2"},
+    {"stack":["x 2"],"marks":{},"panels":{"exponent left":6,"base":"4","result so far":"2","rule":"step 1"},"note":"square the base to 4 and halve the exponent to 6"},
+    {"stack":["x 2"],"marks":{},"panels":{"exponent left":6,"base":"4","result so far":"2","rule":"even: skip this power"},"note":"the exponent is even (6) - this power is not needed"},
+    {"stack":["x 2"],"marks":{},"panels":{"exponent left":3,"base":"16","result so far":"2","rule":"step 2"},"note":"square the base to 16 and halve the exponent to 3"},
+    {"stack":["x 2","x 16"],"marks":{},"panels":{"exponent left":3,"base":"16","result so far":"32","rule":"odd: take this power"},"note":"the exponent is odd (3) - fold the current base 16 into the result, now 32"},
+    {"stack":["x 2","x 16"],"marks":{},"panels":{"exponent left":1,"base":"256","result so far":"32","rule":"step 3"},"note":"square the base to 256 and halve the exponent to 1"},
+    {"stack":["x 2","x 16","x 256"],"marks":{},"panels":{"exponent left":1,"base":"256","result so far":"8192","rule":"odd: take this power"},"note":"the exponent is odd (1) - fold the current base 256 into the result, now 8192"},
+    {"stack":["x 2","x 16","x 256"],"marks":{},"panels":{"exponent left":0,"base":"65536","result so far":"8192","rule":"done"},"note":"2^13 = 8192 in 4 squarings"}
+  ]
+}

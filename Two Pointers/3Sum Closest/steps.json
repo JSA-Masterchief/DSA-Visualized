@@ -1,0 +1,15 @@
+{
+  "init": {"rows":1,"cols":6,"colLabels":["0","1","2","3","4","5"]},
+  "answer": 7,
+  "steps": [
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[],"is-current":[],"is-compare":[]},"panels":{"target":7,"closest sum":-4,"distance":11},"note":"sorted; fix one value and close two pointers in on the other two"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[0],"is-current":[1],"is-compare":[5]},"panels":{"target":7,"closest sum":-4,"distance":11},"note":"fix -4 at index 0"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[0],"is-current":[1],"is-compare":[5]},"panels":{"target":7,"closest sum":4,"distance":3},"note":"-4 + -1 + 9 = 4 - closer to 7 than anything so far"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[0],"is-current":[1],"is-compare":[5]},"panels":{"target":7,"closest sum":4,"distance":3},"note":"below target - move the left pointer right"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[0],"is-current":[2],"is-compare":[5]},"panels":{"target":7,"closest sum":6,"distance":1},"note":"-4 + 1 + 9 = 6 - closer to 7 than anything so far"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[0],"is-current":[2],"is-compare":[5]},"panels":{"target":7,"closest sum":6,"distance":1},"note":"below target - move the left pointer right"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[0],"is-current":[3],"is-compare":[5]},"panels":{"target":7,"closest sum":7,"distance":0},"note":"-4 + 2 + 9 = 7 - closer to 7 than anything so far"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[0],"is-current":[3],"is-compare":[5]},"panels":{"target":7,"closest sum":7,"distance":0},"note":"exactly on target - nothing can beat a distance of 0"},
+    {"cells":[-4,-1,1,2,5,9],"marks":{"is-done":[],"is-current":[],"is-compare":[]},"panels":{"target":7,"closest sum":7,"distance":0},"note":"closest achievable sum: 7"}
+  ]
+}

@@ -344,13 +344,33 @@
       "id": "Queues",
       "problems": [
         {
+          "id": "Design Circular Queue",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "First Unique Character in a String",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Implement Queue using Stacks",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Moving Average from Data Stream",
           "difficulty": "Easy",
           "thumb": "default"
         },
         {
           "id": "Sliding Window Maximum",
           "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Task Scheduler",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -369,6 +389,21 @@
           "thumb": "default"
         },
         {
+          "id": "Happy Number",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Isomorphic Strings",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "LRU Cache",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Longest Consecutive Sequence",
           "difficulty": "Medium",
           "thumb": "default"
@@ -377,12 +412,27 @@
           "id": "Top K Frequent Elements",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Valid Sudoku",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
     {
       "id": "Sliding Window",
       "problems": [
+        {
+          "id": "Find All Anagrams in a String",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Fruit Into Baskets",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Longest Repeating Character Replacement",
           "difficulty": "Medium",
@@ -394,6 +444,11 @@
           "thumb": "default"
         },
         {
+          "id": "Max Consecutive Ones III",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Maximum Sum Subarray",
           "difficulty": "Easy",
           "thumb": "default"
@@ -401,6 +456,11 @@
         {
           "id": "Minimum Size Subarray Sum",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Minimum Window Substring",
+          "difficulty": "Hard",
           "thumb": "default"
         },
         {
@@ -419,12 +479,32 @@
           "thumb": "default"
         },
         {
+          "id": "3Sum Closest",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "4Sum",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Container With Most Water",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
+          "id": "Partition Labels",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Remove Duplicates from Sorted Array",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Sort Array By Parity",
           "difficulty": "Easy",
           "thumb": "default"
         },
@@ -449,7 +529,22 @@
       "id": "Prefix Sum",
       "problems": [
         {
+          "id": "Contiguous Array",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Find Pivot Index",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Range Sum Query 2D",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Range Sum Query Immutable",
           "difficulty": "Easy",
           "thumb": "default"
         },
@@ -469,8 +564,28 @@
           "thumb": "default"
         },
         {
+          "id": "Counting Sort",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "H-Index",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Insertion Sort",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Largest Number",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Meeting Rooms II",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {
@@ -499,8 +614,23 @@
       "id": "Recursion",
       "problems": [
         {
+          "id": "Binary Tree Paths",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Fibonacci Call Tree",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Letter Combinations of a Phone Number",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Pow(x, n)",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {

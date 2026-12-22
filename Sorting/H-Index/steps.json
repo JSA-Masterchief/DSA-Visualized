@@ -1,0 +1,16 @@
+{
+  "init": {"array":[6,5,3,1,0]},
+  "answer": 3,
+  "steps": [
+    {"action":"lock","indices":[],"note":"sorted descending - now the i-th paper has at least as many citations as every paper after it"},
+    {"action":"compare","indices":[0],"note":"the first 1 papers each have at least 6 citations - is 6 >= 1? yes"},
+    {"action":"lock","indices":[0],"note":"h is now 1"},
+    {"action":"compare","indices":[1],"note":"the first 2 papers each have at least 5 citations - is 5 >= 2? yes"},
+    {"action":"lock","indices":[1],"note":"h is now 2"},
+    {"action":"compare","indices":[2],"note":"the first 3 papers each have at least 3 citations - is 3 >= 3? yes"},
+    {"action":"lock","indices":[2],"note":"h is now 3"},
+    {"action":"compare","indices":[3],"note":"the first 4 papers each have at least 1 citations - is 1 >= 4? no"},
+    {"action":"discard","range":[3,4],"note":"from here on the counts are too small - nothing past this helps"},
+    {"action":"found","index":2,"note":"h-index = 3: 3 papers with at least 3 citations each"}
+  ]
+}

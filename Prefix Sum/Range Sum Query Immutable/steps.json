@@ -1,0 +1,17 @@
+{
+  "init": {"rows":1,"cols":7,"colLabels":["P0","P1 (a0=-2)","P2 (a1=0)","P3 (a2=3)","P4 (a3=-5)","P5 (a4=2)","P6 (a5=-1)"]},
+  "steps": [
+    {"cells":[0,null,null,null,null,null,null],"marks":{"is-compare":[],"is-current":[0]},"panels":{"phase":"build"},"note":"P[0] = 0 - the empty prefix. That padding slot is what removes the special case at l = 0"},
+    {"cells":[0,-2,null,null,null,null,null],"marks":{"is-compare":[0],"is-current":[1]},"panels":{"phase":"build"},"note":"P[1] = P[0] + a[0] = 0 + -2 = -2"},
+    {"cells":[0,-2,-2,null,null,null,null],"marks":{"is-compare":[1],"is-current":[2]},"panels":{"phase":"build"},"note":"P[2] = P[1] + a[1] = -2 + 0 = -2"},
+    {"cells":[0,-2,-2,1,null,null,null],"marks":{"is-compare":[2],"is-current":[3]},"panels":{"phase":"build"},"note":"P[3] = P[2] + a[2] = -2 + 3 = 1"},
+    {"cells":[0,-2,-2,1,-4,null,null],"marks":{"is-compare":[3],"is-current":[4]},"panels":{"phase":"build"},"note":"P[4] = P[3] + a[3] = 1 + -5 = -4"},
+    {"cells":[0,-2,-2,1,-4,-2,null],"marks":{"is-compare":[4],"is-current":[5]},"panels":{"phase":"build"},"note":"P[5] = P[4] + a[4] = -4 + 2 = -2"},
+    {"cells":[0,-2,-2,1,-4,-2,-3],"marks":{"is-compare":[5],"is-current":[6]},"panels":{"phase":"build"},"note":"P[6] = P[5] + a[5] = -2 + -1 = -3"},
+    {"cells":[0,-2,-2,1,-4,-2,-3],"marks":{"is-compare":[],"is-current":[]},"panels":{"phase":"built"},"note":"one pass done - every query is now two lookups"},
+    {"cells":[0,-2,-2,1,-4,-2,-3],"marks":{"is-compare":[],"is-current":[3,0]},"panels":{"phase":"query"},"note":"sum(0..2) = P[3] - P[0] = 1 - 0 = 1"},
+    {"cells":[0,-2,-2,1,-4,-2,-3],"marks":{"is-compare":[],"is-current":[6,2]},"panels":{"phase":"query"},"note":"sum(2..5) = P[6] - P[2] = -3 - -2 = -1"},
+    {"cells":[0,-2,-2,1,-4,-2,-3],"marks":{"is-compare":[],"is-current":[5,1]},"panels":{"phase":"query"},"note":"sum(1..4) = P[5] - P[1] = -2 - -2 = 0"},
+    {"cells":[0,-2,-2,1,-4,-2,-3],"marks":{"is-compare":[],"is-current":[]},"panels":{"phase":"done"},"note":"every query cost O(1); scanning the range would have cost O(n) each time"}
+  ]
+}

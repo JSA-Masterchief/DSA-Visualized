@@ -1,0 +1,25 @@
+{
+  "init": {"input":["1","10","3","5","20","2","7"],"stackLabel":"window"},
+  "steps": [
+    {"stack":[],"marks":{"is-current":[]},"panels":{"sum":0,"average":"-","answers":[]},"note":"window size 3 - keep a running sum instead of re-adding every query"},
+    {"stack":["1"],"marks":{"is-ok":[0]},"panels":{"sum":1,"average":"1.00","answers":[]},"note":"1 arrives - sum is now 1"},
+    {"stack":["1"],"marks":{"is-current":[0]},"panels":{"sum":1,"average":"1.00","answers":["1.00"]},"note":"average of the last 1 value(s) = 1.00"},
+    {"stack":["1","10"],"marks":{"is-ok":[1]},"panels":{"sum":11,"average":"5.50","answers":["1.00"]},"note":"10 arrives - sum is now 11"},
+    {"stack":["1","10"],"marks":{"is-current":[1]},"panels":{"sum":11,"average":"5.50","answers":["1.00","5.50"]},"note":"average of the last 2 value(s) = 5.50"},
+    {"stack":["1","10","3"],"marks":{"is-ok":[2]},"panels":{"sum":14,"average":"4.67","answers":["1.00","5.50"]},"note":"3 arrives - sum is now 14"},
+    {"stack":["1","10","3"],"marks":{"is-current":[2]},"panels":{"sum":14,"average":"4.67","answers":["1.00","5.50","4.67"]},"note":"average of the last 3 value(s) = 4.67"},
+    {"stack":["1","10","3","5"],"marks":{"is-ok":[3]},"panels":{"sum":19,"average":"4.75","answers":["1.00","5.50","4.67"]},"note":"5 arrives - sum is now 19"},
+    {"stack":["10","3","5"],"marks":{"is-dim":[3]},"panels":{"sum":18,"average":"6.00","answers":["1.00","5.50","4.67"]},"note":"the window is over 3 - drop 1 off the front, sum is now 18"},
+    {"stack":["10","3","5"],"marks":{"is-current":[3]},"panels":{"sum":18,"average":"6.00","answers":["1.00","5.50","4.67","6.00"]},"note":"average of the last 3 value(s) = 6.00"},
+    {"stack":["10","3","5","20"],"marks":{"is-ok":[4]},"panels":{"sum":38,"average":"9.50","answers":["1.00","5.50","4.67","6.00"]},"note":"20 arrives - sum is now 38"},
+    {"stack":["3","5","20"],"marks":{"is-dim":[4]},"panels":{"sum":28,"average":"9.33","answers":["1.00","5.50","4.67","6.00"]},"note":"the window is over 3 - drop 10 off the front, sum is now 28"},
+    {"stack":["3","5","20"],"marks":{"is-current":[4]},"panels":{"sum":28,"average":"9.33","answers":["1.00","5.50","4.67","6.00","9.33"]},"note":"average of the last 3 value(s) = 9.33"},
+    {"stack":["3","5","20","2"],"marks":{"is-ok":[5]},"panels":{"sum":30,"average":"7.50","answers":["1.00","5.50","4.67","6.00","9.33"]},"note":"2 arrives - sum is now 30"},
+    {"stack":["5","20","2"],"marks":{"is-dim":[5]},"panels":{"sum":27,"average":"9.00","answers":["1.00","5.50","4.67","6.00","9.33"]},"note":"the window is over 3 - drop 3 off the front, sum is now 27"},
+    {"stack":["5","20","2"],"marks":{"is-current":[5]},"panels":{"sum":27,"average":"9.00","answers":["1.00","5.50","4.67","6.00","9.33","9.00"]},"note":"average of the last 3 value(s) = 9.00"},
+    {"stack":["5","20","2","7"],"marks":{"is-ok":[6]},"panels":{"sum":34,"average":"8.50","answers":["1.00","5.50","4.67","6.00","9.33","9.00"]},"note":"7 arrives - sum is now 34"},
+    {"stack":["20","2","7"],"marks":{"is-dim":[6]},"panels":{"sum":29,"average":"9.67","answers":["1.00","5.50","4.67","6.00","9.33","9.00"]},"note":"the window is over 3 - drop 5 off the front, sum is now 29"},
+    {"stack":["20","2","7"],"marks":{"is-current":[6]},"panels":{"sum":29,"average":"9.67","answers":["1.00","5.50","4.67","6.00","9.33","9.00","9.67"]},"note":"average of the last 3 value(s) = 9.67"},
+    {"stack":["20","2","7"],"marks":{"is-current":[]},"panels":{"sum":29,"average":"9.67","answers":["1.00","5.50","4.67","6.00","9.33","9.00","9.67"]},"note":"each query cost O(1); re-summing the window would have cost O(k)"}
+  ]
+}

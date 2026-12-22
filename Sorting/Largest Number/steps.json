@@ -1,0 +1,27 @@
+{
+  "init": {"stackLabel":"current order"},
+  "answer": "9534330",
+  "steps": [
+    {"stack":["3","30","34","5","9"],"marks":{"is-current":[]},"panels":{"order":["3","30","34","5","9"],"reads as":"3303459"},"note":"numeric order is wrong here: 9 must come before 30, so compare the concatenations instead"},
+    {"stack":["3","30","34","5","9"],"marks":{"is-ok":[0,1]},"panels":{"order":["3","30","34","5","9"],"reads as":"3303459"},"note":"\"330\" vs \"303\" - the current order already reads larger, stop"},
+    {"stack":["3","30","34","5","9"],"marks":{"is-bad":[1,2]},"panels":{"order":["3","30","34","5","9"],"reads as":"3303459"},"note":"\"3034\" vs \"3430\" - putting 34 first reads larger, so swap"},
+    {"stack":["3","34","30","5","9"],"marks":{"is-current":[1,2]},"panels":{"order":["3","34","30","5","9"],"reads as":"3343059"},"note":"swapped - order is now 3343059"},
+    {"stack":["3","34","30","5","9"],"marks":{"is-bad":[0,1]},"panels":{"order":["3","34","30","5","9"],"reads as":"3343059"},"note":"\"334\" vs \"343\" - putting 34 first reads larger, so swap"},
+    {"stack":["34","3","30","5","9"],"marks":{"is-current":[0,1]},"panels":{"order":["34","3","30","5","9"],"reads as":"3433059"},"note":"swapped - order is now 3433059"},
+    {"stack":["34","3","30","5","9"],"marks":{"is-bad":[2,3]},"panels":{"order":["34","3","30","5","9"],"reads as":"3433059"},"note":"\"305\" vs \"530\" - putting 5 first reads larger, so swap"},
+    {"stack":["34","3","5","30","9"],"marks":{"is-current":[2,3]},"panels":{"order":["34","3","5","30","9"],"reads as":"3435309"},"note":"swapped - order is now 3435309"},
+    {"stack":["34","3","5","30","9"],"marks":{"is-bad":[1,2]},"panels":{"order":["34","3","5","30","9"],"reads as":"3435309"},"note":"\"35\" vs \"53\" - putting 5 first reads larger, so swap"},
+    {"stack":["34","5","3","30","9"],"marks":{"is-current":[1,2]},"panels":{"order":["34","5","3","30","9"],"reads as":"3453309"},"note":"swapped - order is now 3453309"},
+    {"stack":["34","5","3","30","9"],"marks":{"is-bad":[0,1]},"panels":{"order":["34","5","3","30","9"],"reads as":"3453309"},"note":"\"345\" vs \"534\" - putting 5 first reads larger, so swap"},
+    {"stack":["5","34","3","30","9"],"marks":{"is-current":[0,1]},"panels":{"order":["5","34","3","30","9"],"reads as":"5343309"},"note":"swapped - order is now 5343309"},
+    {"stack":["5","34","3","30","9"],"marks":{"is-bad":[3,4]},"panels":{"order":["5","34","3","30","9"],"reads as":"5343309"},"note":"\"309\" vs \"930\" - putting 9 first reads larger, so swap"},
+    {"stack":["5","34","3","9","30"],"marks":{"is-current":[3,4]},"panels":{"order":["5","34","3","9","30"],"reads as":"5343930"},"note":"swapped - order is now 5343930"},
+    {"stack":["5","34","3","9","30"],"marks":{"is-bad":[2,3]},"panels":{"order":["5","34","3","9","30"],"reads as":"5343930"},"note":"\"39\" vs \"93\" - putting 9 first reads larger, so swap"},
+    {"stack":["5","34","9","3","30"],"marks":{"is-current":[2,3]},"panels":{"order":["5","34","9","3","30"],"reads as":"5349330"},"note":"swapped - order is now 5349330"},
+    {"stack":["5","34","9","3","30"],"marks":{"is-bad":[1,2]},"panels":{"order":["5","34","9","3","30"],"reads as":"5349330"},"note":"\"349\" vs \"934\" - putting 9 first reads larger, so swap"},
+    {"stack":["5","9","34","3","30"],"marks":{"is-current":[1,2]},"panels":{"order":["5","9","34","3","30"],"reads as":"5934330"},"note":"swapped - order is now 5934330"},
+    {"stack":["5","9","34","3","30"],"marks":{"is-bad":[0,1]},"panels":{"order":["5","9","34","3","30"],"reads as":"5934330"},"note":"\"59\" vs \"95\" - putting 9 first reads larger, so swap"},
+    {"stack":["9","5","34","3","30"],"marks":{"is-current":[0,1]},"panels":{"order":["9","5","34","3","30"],"reads as":"9534330"},"note":"swapped - order is now 9534330"},
+    {"stack":["9","5","34","3","30"],"marks":{"is-ok":[]},"panels":{"order":["9","5","34","3","30"],"reads as":"9534330"},"note":"largest number: 9534330"}
+  ]
+}

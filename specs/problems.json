@@ -1560,6 +1560,58 @@
   },
   {
     "topic": "Hash Maps",
+    "title": "Happy Number",
+    "difficulty": "Easy",
+    "renderer": "stack",
+    "speed": 750,
+    "blurb": "Replace the number with the sum of the squares of its digits and repeat. It either reaches <code>1</code> or enters a cycle, and a set of seen values detects the cycle.",
+    "legend": [
+      [
+        "chain of values",
+        ""
+      ]
+    ],
+    "footer": "19 → 82 → 68 → 100 → 1 &nbsp;·&nbsp; happy",
+    "complexity": "**O(log n)** per step over a short chain — values collapse below 243 quickly, so only finitely many states exist. **O(1)** space with Floyd's cycle detection. Every unhappy number falls into the same cycle: 4 16 37 58 89 145 42 20."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "Isomorphic Strings",
+    "difficulty": "Easy",
+    "renderer": "stack",
+    "speed": 700,
+    "blurb": "A one-to-one mapping must hold in <em>both</em> directions. Keeping only <code>s → t</code> wrongly accepts <code>badc → baba</code>, because two source letters are allowed to collapse onto one target.",
+    "legend": [
+      [
+        "consistent pairing",
+        "found"
+      ],
+      [
+        "contradiction",
+        "pointer-r"
+      ]
+    ],
+    "footer": "\"paper\" and \"title\" &nbsp;·&nbsp; answer: true",
+    "complexity": "**O(n)** time, **O(alphabet)** space. The reverse map is not optional — that is the entire difficulty of this problem."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 750,
+    "blurb": "A hash map from key to node, plus a doubly linked list in recency order. The map gives O(1) lookup, the list gives O(1) move-to-front and drop-the-back — neither structure can do both alone.",
+    "legend": [
+      [
+        "most recent is leftmost",
+        ""
+      ]
+    ],
+    "footer": "capacity 3 &nbsp;·&nbsp; put/get sequence with one eviction",
+    "complexity": "**O(1)** per `get` and `put`, **O(capacity)** space. A map alone cannot answer \"which key is oldest\"; a list alone cannot find a key in O(1). The pairing is the whole design."
+  },
+  {
+    "topic": "Hash Maps",
     "title": "Longest Consecutive Sequence",
     "difficulty": "Medium",
     "renderer": "array",
@@ -1597,6 +1649,30 @@
     ],
     "footer": "O(n) with bucket sort - no heap needed.",
     "complexity": "**O(n)** time and space with bucketing. A heap gives O(n log k), and a full sort O(n log n)."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "Valid Sudoku",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 260,
+    "blurb": "One pass, three sets of seen digits: per row, per column, and per 3×3 box. The box index is <code>(r/3)*3 + c/3</code>, and a digit already present in any of its three groups invalidates the board.",
+    "legend": [
+      [
+        "cell being checked",
+        "current"
+      ],
+      [
+        "recorded",
+        "found"
+      ],
+      [
+        "conflict",
+        "pointer-r"
+      ]
+    ],
+    "footer": "a standard 9×9 partial board &nbsp;·&nbsp; valid",
+    "complexity": "**O(81)** — a constant — and **O(81)** space. Solvability is not being checked, only that no rule is already broken."
   },
   {
     "topic": "Heaps",
@@ -1996,6 +2072,30 @@
   },
   {
     "topic": "Prefix Sum",
+    "title": "Contiguous Array",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 600,
+    "blurb": "Count a <code>0</code> as <code>−1</code>. Then \"equally many 0s and 1s\" becomes \"the running sum returns to a value it has held before\", and the gap between the two occurrences is a balanced stretch.",
+    "legend": [
+      [
+        "current",
+        "current"
+      ],
+      [
+        "new running sum",
+        "pointer-m"
+      ],
+      [
+        "longest balanced stretch",
+        "found"
+      ]
+    ],
+    "footer": "[0,1,0,0,1,1,0,1,1] &nbsp;·&nbsp; answer: 8",
+    "complexity": "**O(n)** time and space. Only the *first* index of each running sum is stored — a later one gives a shorter stretch — and sum 0 must be seeded at index −1, or a balanced prefix is missed."
+  },
+  {
+    "topic": "Prefix Sum",
     "title": "Find Pivot Index",
     "difficulty": "Easy",
     "renderer": "table",
@@ -2020,6 +2120,46 @@
   },
   {
     "topic": "Prefix Sum",
+    "title": "Range Sum Query 2D",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 380,
+    "blurb": "Precompute <code>P[r][c]</code> = everything above and left of <code>(r,c)</code>. Any rectangle is then four lookups: the big corner, minus the strip above, minus the strip left, plus the overlap removed twice.",
+    "legend": [
+      [
+        "cell being written",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ]
+    ],
+    "footer": "4×5 grid &nbsp;·&nbsp; query rows 1–2, cols 1–3 → 12",
+    "complexity": "**O(R·C)** to build, **O(1)** per query, **O(R·C)** space. Inclusion–exclusion: the two strips overlap in the top-left block, so it is removed twice and must be added back once."
+  },
+  {
+    "topic": "Prefix Sum",
+    "title": "Range Sum Query Immutable",
+    "difficulty": "Easy",
+    "renderer": "table",
+    "speed": 650,
+    "blurb": "Build <code>P[i]</code> = the sum of the first <code>i</code> elements once; then <code>sum(l..r)</code> is <code>P[r+1] − P[l]</code>. The array never changes, so the precomputation pays for itself after about two queries.",
+    "legend": [
+      [
+        "being written / read",
+        "current"
+      ],
+      [
+        "source",
+        "pointer-m"
+      ]
+    ],
+    "footer": "[−2,0,3,−5,2,−1] &nbsp;·&nbsp; three O(1) queries",
+    "complexity": "**O(n)** once then **O(1)** per query, **O(n)** space. `P` has n+1 entries, not n — that padding slot is what removes the special case at `l = 0`."
+  },
+  {
+    "topic": "Prefix Sum",
     "title": "Subarray Sum Equals K",
     "difficulty": "Medium",
     "renderer": "table",
@@ -2036,6 +2176,54 @@
   },
   {
     "topic": "Queues",
+    "title": "Design Circular Queue",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 700,
+    "blurb": "A fixed array with a head index and a count. Positions wrap with modulo, so nothing is ever shifted and every operation is O(1). The <em>count</em> — not <code>head == tail</code> — is what tells full apart from empty.",
+    "legend": [
+      [
+        "live elements",
+        "pointer-m"
+      ],
+      [
+        "head",
+        "found"
+      ],
+      [
+        "tail",
+        "pointer-m"
+      ],
+      [
+        "slot just touched",
+        "current"
+      ]
+    ],
+    "footer": "capacity 5 &nbsp;·&nbsp; the buffer wraps around several times",
+    "complexity": "**O(1)** per operation, **O(capacity)** space. `head == tail` is ambiguous between full and empty, hence the separate count (or a deliberately wasted slot)."
+  },
+  {
+    "topic": "Queues",
+    "title": "First Unique Character in a String",
+    "difficulty": "Easy",
+    "renderer": "stack",
+    "speed": 550,
+    "blurb": "Count every character first, then scan again for the first index whose count is <code>1</code>. Two linear passes beat any attempt to decide on the fly, because uniqueness is unknowable until the end.",
+    "legend": [
+      [
+        "counting / unique",
+        "found"
+      ],
+      [
+        "repeats",
+        "pointer-r"
+      ]
+    ],
+    "footer": "\"loveleetcode\" &nbsp;·&nbsp; answer: index 2 ('v')",
+    "complexity": "**O(n)** in two passes, **O(1)** space. The second pass walks the *string*, not the count table — the answer is the earliest index, not the smallest letter."
+  },
+  {
+    "topic": "Queues",
     "title": "Implement Queue using Stacks",
     "difficulty": "Easy",
     "renderer": "stack",
@@ -2049,6 +2237,26 @@
     ],
     "footer": "O(1) amortised - each element crosses over once.",
     "complexity": "**O(1)** amortised per operation. A single pour costs O(n), but each element is moved at most once in its lifetime."
+  },
+  {
+    "topic": "Queues",
+    "title": "Moving Average from Data Stream",
+    "difficulty": "Easy",
+    "renderer": "stack",
+    "speed": 700,
+    "blurb": "Keep a running sum and a queue of the last <code>k</code> values. Each arrival adds to the sum and, once the window is full, the value falling off the back is subtracted — so no re-summing per query.",
+    "legend": [
+      [
+        "arriving",
+        "found"
+      ],
+      [
+        "falling out",
+        "dim"
+      ]
+    ],
+    "footer": "k = 3 over the stream 1, 10, 3, 5, 20, 2, 7",
+    "complexity": "**O(1)** per value, **O(k)** space. Before the window is full the divisor is the current size, not `k` — that is the off-by-one the problem is really testing."
   },
   {
     "topic": "Queues",
@@ -2071,6 +2279,42 @@
     "complexity": "**O(n)** time — amortised, since every index enters and leaves the deque exactly once. **O(k)** space for the deque."
   },
   {
+    "topic": "Queues",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 600,
+    "blurb": "The most frequent task dictates the schedule's shape: it creates <code>max−1</code> gaps of length <code>n</code> that the other tasks fill. The answer is that skeleton's length, or simply the task count when there is more work than gap space.",
+    "legend": [
+      [
+        "task counts",
+        ""
+      ]
+    ],
+    "footer": "AAABBBCCDE, n = 2 &nbsp;·&nbsp; answer: 10 (no idling needed)",
+    "complexity": "**O(total tasks)** to simulate, **O(1)** for the formula. The `max()` matters: with many distinct tasks the gaps overflow and there is no idling at all."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Binary Tree Paths",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Carry the path down the recursion and record it at every leaf. The undo on the way back up is what stops a sibling's path from inheriting this branch's nodes.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "path from the root",
+        "found"
+      ]
+    ],
+    "footer": "3 root-to-leaf paths: 1→2→5, 1→3→6, 1→3→7",
+    "complexity": "**O(n · height)** time — each node appears in every string it lies on — and **O(height)** recursion depth. The `pop_back` after recursing is the whole trick."
+  },
+  {
     "topic": "Recursion",
     "title": "Fibonacci Call Tree",
     "difficulty": "Easy",
@@ -2089,6 +2333,42 @@
     ],
     "footer": "O(φⁿ) time without memoisation — the duplicated subtrees are visible above.",
     "complexity": "**O(φⁿ)** time (φ ≈ 1.618) — the tree roughly doubles each level. **O(n)** space for the call stack. Memoising collapses it to O(n) time."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 600,
+    "blurb": "One level of recursion per digit. At each level every letter that digit can produce is tried in turn, and the leaves of the recursion tree are exactly the answers.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "path from the root",
+        "found"
+      ]
+    ],
+    "footer": "\"23\" &nbsp;·&nbsp; 9 combinations, one per leaf",
+    "complexity": "**O(4ⁿ·n)** time — at most four letters per digit, and each leaf builds a string of length n — with **O(n)** recursion depth. 7 and 9 have four letters; empty input returns an empty list, not a list holding the empty string."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Pow(x, n)",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 750,
+    "blurb": "Fast exponentiation. <code>x^n = (x^(n/2))²</code> for even <code>n</code> and <code>x · x^(n−1)</code> for odd, so the exponent <em>halves</em> instead of decrementing — O(log n) multiplications, not O(n).",
+    "legend": [
+      [
+        "powers folded into the result",
+        ""
+      ]
+    ],
+    "footer": "2^13 = 8192 &nbsp;·&nbsp; 13 = 1101₂, so powers 1, 4 and 8 are taken",
+    "complexity": "**O(log n)** time, **O(1)** space iteratively. Negating `n` overflows at `LLONG_MIN`, so the sign is handled through an unsigned magnitude rather than `-n`."
   },
   {
     "topic": "Recursion",
@@ -2156,6 +2436,58 @@
   },
   {
     "topic": "Sliding Window",
+    "title": "Find All Anagrams in a String",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 600,
+    "blurb": "A fixed-width window sliding one step at a time. Adding the entering character and removing the leaving one keeps the frequency table current in O(1), so each position is a check rather than a re-count.",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "anagram found",
+        "found"
+      ],
+      [
+        "counts differ",
+        "pointer-r"
+      ]
+    ],
+    "footer": "s = cbaebabacd, p = abc &nbsp;·&nbsp; matches at index 0 and 6",
+    "complexity": "**O(n)** time (26 comparisons per step is a constant), **O(1)** space. The window only starts comparing once full, and the leaving character must be removed *before* the comparison."
+  },
+  {
+    "topic": "Sliding Window",
+    "title": "Fruit Into Baskets",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 650,
+    "blurb": "\"Longest subarray with at most 2 distinct values\" wearing a costume. The window counts each fruit type; when a third appears, the left edge walks in until one type is gone entirely.",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "being examined",
+        "current"
+      ],
+      [
+        "type eliminated",
+        "dim"
+      ],
+      [
+        "best run",
+        "found"
+      ]
+    ],
+    "footer": "[1,2,1,2,3,3,3,1,1] &nbsp;·&nbsp; answer: 5",
+    "complexity": "**O(n)** time, **O(1)** space — the map never holds more than three entries. Erasing an entry when its count hits zero is what keeps `size()` meaningful."
+  },
+  {
+    "topic": "Sliding Window",
     "title": "Longest Repeating Character Replacement",
     "difficulty": "Medium",
     "renderer": "array",
@@ -2200,6 +2532,30 @@
   },
   {
     "topic": "Sliding Window",
+    "title": "Max Consecutive Ones III",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 650,
+    "blurb": "The invariant is \"at most <code>k</code> zeros inside the window\". Grow the right edge freely; when the window holds too many zeros, walk the left edge in until it holds <code>k</code> again.",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "being examined",
+        "current"
+      ],
+      [
+        "best run",
+        "found"
+      ]
+    ],
+    "footer": "[1,1,1,0,0,0,1,1,1,1,0], k = 2 &nbsp;·&nbsp; answer: 6",
+    "complexity": "**O(n)** time — the left edge only moves forward — and **O(1)** space. The window never shrinks below its best width, so a plain `best = max(best, width)` suffices."
+  },
+  {
+    "topic": "Sliding Window",
     "title": "Minimum Size Subarray Sum",
     "difficulty": "Medium",
     "renderer": "array",
@@ -2220,6 +2576,34 @@
   },
   {
     "topic": "Sliding Window",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "renderer": "stack",
+    "speed": 550,
+    "blurb": "Grow the right edge until the window covers every required character, then shrink the left edge as far as it will go while still covering. A count of <em>satisfied requirements</em> makes the check O(1).",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "needed character",
+        "found"
+      ],
+      [
+        "current best",
+        "found"
+      ],
+      [
+        "not needed",
+        "dim"
+      ]
+    ],
+    "footer": "s = ADOBECODEBANC, t = ABC &nbsp;·&nbsp; answer: BANC",
+    "complexity": "**O(|s| + |t|)** time — each index enters and leaves the window once — and **O(alphabet)** space. The satisfied-counter only changes when a count crosses its requirement *exactly*; comparing whole maps each step is what turns this into O(n·alphabet)."
+  },
+  {
+    "topic": "Sliding Window",
     "title": "Permutation in String",
     "difficulty": "Medium",
     "renderer": "array",
@@ -2237,6 +2621,46 @@
     ],
     "footer": "O(n) time with a fixed-width window.",
     "complexity": "**O(n)** time, **O(k)** space. Recounting each window from scratch would be O(n·m)."
+  },
+  {
+    "topic": "Sorting",
+    "title": "Counting Sort",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 480,
+    "blurb": "No comparisons at all. Count how many of each value exist, turn the counts into running positions, then place each element straight into its slot — walking the input <em>backwards</em>, which is what makes it stable.",
+    "legend": [
+      [
+        "slot just filled",
+        "current"
+      ]
+    ],
+    "footer": "[4,2,7,1,4,0,2,4,6,1], values 0–7 &nbsp;·&nbsp; O(n + k)",
+    "complexity": "**O(n + k)** time and space, beating the Ω(n log n) comparison bound by not comparing. The placement loop runs backwards: forwards still sorts, but equal elements come out reversed, which breaks radix sort."
+  },
+  {
+    "topic": "Sorting",
+    "title": "H-Index",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 750,
+    "blurb": "Sort descending and walk: after reading <code>i+1</code> papers, each has at least <code>citations[i]</code> citations. The h-index is the largest <code>i+1</code> still no greater than <code>citations[i]</code>.",
+    "legend": [
+      [
+        "being tested",
+        "pointer-m"
+      ],
+      [
+        "qualifies",
+        "found"
+      ],
+      [
+        "too small",
+        "dim"
+      ]
+    ],
+    "footer": "[3, 0, 6, 1, 5] → sorted [6, 5, 3, 1, 0] &nbsp;·&nbsp; h = 3",
+    "complexity": "**O(n log n)**, or **O(n)** with counting sort since h ≤ n. The loop can stop at the first failure: after a descending sort, once `c[i] < i+1` it stays that way."
   },
   {
     "topic": "Sorting",
@@ -2262,6 +2686,42 @@
     "footer": "O(n²) worst case, O(n) on nearly-sorted input.",
     "complexity": "**O(n²)** worst case, **O(n)** best case, **O(1)** space, and **stable**. Real library sorts fall back to it for small runs for exactly that reason.",
     "variant": "bars"
+  },
+  {
+    "topic": "Sorting",
+    "title": "Largest Number",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 600,
+    "blurb": "Sort by a custom rule: <code>a</code> comes before <code>b</code> when <code>a+b</code> reads larger than <code>b+a</code> as a string. That comparison is what makes 9 beat 30 and 34 beat 3.",
+    "legend": [
+      [
+        "order is right",
+        "found"
+      ],
+      [
+        "swap needed",
+        "pointer-r"
+      ]
+    ],
+    "footer": "[3, 30, 34, 5, 9] &nbsp;·&nbsp; answer: 9534330",
+    "complexity": "**O(n log n)** comparisons each costing O(digits), **O(n)** space. `a+b > b+a` is transitive, so it is a valid strict weak ordering; the all-zeros case needs its own check or the output is a string of zeros."
+  },
+  {
+    "topic": "Sorting",
+    "title": "Meeting Rooms II",
+    "difficulty": "Medium",
+    "renderer": "intervals",
+    "speed": 650,
+    "blurb": "Rooms needed = the most meetings overlapping at any one instant. Sort the starts and the ends <em>separately</em> and sweep: a start takes a room, an end frees one, and the peak is the answer.",
+    "legend": [
+      [
+        "in progress",
+        "current"
+      ]
+    ],
+    "footer": "[0,30] [5,10] [15,20] [6,12] [25,35] &nbsp;·&nbsp; answer: 3 rooms",
+    "complexity": "**O(n log n)** for the two sorts, **O(n)** space. The starts and ends are deliberately mismatched — a start is never paired with its own end; the sweep only counts how many boundaries of each kind have passed."
   },
   {
     "topic": "Sorting",
@@ -3113,6 +3573,54 @@
   },
   {
     "topic": "Two Pointers",
+    "title": "3Sum Closest",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 600,
+    "blurb": "Sort, fix one index, move two pointers inwards. Each step compares the sum against the best so far, and whether the sum is under or over the target decides which pointer moves.",
+    "legend": [
+      [
+        "fixed",
+        "found"
+      ],
+      [
+        "left pointer",
+        "current"
+      ],
+      [
+        "right pointer",
+        "pointer-m"
+      ]
+    ],
+    "footer": "[−4,−1,1,2,5,9], target 7 &nbsp;·&nbsp; closest sum: 7",
+    "complexity": "**O(n²)** after an **O(n log n)** sort, **O(1)** space. Seed `best` with a real triple — `INT_MAX` makes the distance calculation overflow."
+  },
+  {
+    "topic": "Two Pointers",
+    "title": "4Sum",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 420,
+    "blurb": "Sort, fix the outer two indices, and let two pointers close in on the remaining pair. Sorting is what makes both the pointer sweep and the duplicate-skipping possible.",
+    "legend": [
+      [
+        "fixed pair",
+        "found"
+      ],
+      [
+        "left pointer",
+        "current"
+      ],
+      [
+        "right pointer",
+        "pointer-m"
+      ]
+    ],
+    "footer": "[1,0,−1,0,−2,2], target 0 &nbsp;·&nbsp; 3 distinct quadruplets",
+    "complexity": "**O(n³)** time after the sort, **O(1)** extra space. The sum needs 64 bits — four values near `INT_MAX` overflow an `int`, and that is a real test case."
+  },
+  {
+    "topic": "Two Pointers",
     "title": "Container With Most Water",
     "difficulty": "Medium",
     "renderer": "array",
@@ -3142,6 +3650,30 @@
   },
   {
     "topic": "Two Pointers",
+    "title": "Partition Labels",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 550,
+    "blurb": "Every letter must live inside a single part, so a part cannot end before the last occurrence of any letter it contains. Track the furthest such index; when the scan reaches it, cut.",
+    "legend": [
+      [
+        "current part",
+        "pointer-m"
+      ],
+      [
+        "cut",
+        "found"
+      ],
+      [
+        "finished parts",
+        "found"
+      ]
+    ],
+    "footer": "\"ababcbacadefegdehijhklij\" &nbsp;·&nbsp; sizes 9, 7, 8",
+    "complexity": "**O(n)** in two passes, **O(1)** space. The cut condition is `i == end`, not `i == last[s[i]]` — a later letter can push the boundary out after the current one was read."
+  },
+  {
+    "topic": "Two Pointers",
     "title": "Remove Duplicates from Sorted Array",
     "difficulty": "Easy",
     "renderer": "array",
@@ -3163,6 +3695,30 @@
     ],
     "footer": "O(n) time, O(1) space, in place.",
     "complexity": "**O(n)** time, **O(1)** space. The values past the write pointer are left as junk, which the problem explicitly allows."
+  },
+  {
+    "topic": "Two Pointers",
+    "title": "Sort Array By Parity",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 700,
+    "blurb": "A left pointer hunting for an odd value and a right pointer hunting for an even one; when both have found what they want, swap. It is quicksort's partition step.",
+    "legend": [
+      [
+        "left",
+        "pointer-l"
+      ],
+      [
+        "right",
+        "pointer-r"
+      ],
+      [
+        "being compared",
+        "pointer-m"
+      ]
+    ],
+    "footer": "[3,1,2,4,7,6,5,8] &nbsp;·&nbsp; evens first, order within each half not preserved",
+    "complexity": "**O(n)** time, **O(1)** space. A *stable* version would need an output array — the problem deliberately does not ask for one."
   },
   {
     "topic": "Two Pointers",

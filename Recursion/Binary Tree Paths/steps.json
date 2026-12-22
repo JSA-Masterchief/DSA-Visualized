@@ -1,0 +1,18 @@
+{
+  "init": {"nodes":[{"id":0,"label":"1","parent":-1,"side":""},{"id":1,"label":"2","parent":0,"side":"L"},{"id":2,"label":"3","parent":0,"side":"R"},{"id":3,"label":"5","parent":1,"side":"R"},{"id":4,"label":"6","parent":2,"side":"L"},{"id":5,"label":"7","parent":2,"side":"R"}]},
+  "steps": [
+    {"marks":{"is-visited":[],"is-current":[]},"panels":{"current path":"(empty)","paths found":[]},"note":"collect the root-to-leaf paths; the path is carried down and undone on the way back up"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"current path":"1","paths found":[]},"note":"at 1 - not a leaf, keep descending"},
+    {"marks":{"is-visited":[0,1],"is-current":[1]},"panels":{"current path":"1->2","paths found":[]},"note":"at 2 - not a leaf, keep descending"},
+    {"marks":{"is-visited":[0,1,3],"is-current":[3]},"panels":{"current path":"1->2->5","paths found":["1->2->5"]},"note":"5 is a leaf - record the path 1->2->5"},
+    {"marks":{"is-visited":[0,1],"is-current":[1]},"panels":{"current path":"1->2","paths found":["1->2->5"]},"note":"back at 2 - the right subtree is finished"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"current path":"1","paths found":["1->2->5"]},"note":"back at 1 - the left subtree is finished"},
+    {"marks":{"is-visited":[0,2],"is-current":[2]},"panels":{"current path":"1->3","paths found":["1->2->5"]},"note":"at 3 - not a leaf, keep descending"},
+    {"marks":{"is-visited":[0,2,4],"is-current":[4]},"panels":{"current path":"1->3->6","paths found":["1->2->5","1->3->6"]},"note":"6 is a leaf - record the path 1->3->6"},
+    {"marks":{"is-visited":[0,2],"is-current":[2]},"panels":{"current path":"1->3","paths found":["1->2->5","1->3->6"]},"note":"back at 3 - the left subtree is finished"},
+    {"marks":{"is-visited":[0,2,5],"is-current":[5]},"panels":{"current path":"1->3->7","paths found":["1->2->5","1->3->6","1->3->7"]},"note":"7 is a leaf - record the path 1->3->7"},
+    {"marks":{"is-visited":[0,2],"is-current":[2]},"panels":{"current path":"1->3","paths found":["1->2->5","1->3->6","1->3->7"]},"note":"back at 3 - the right subtree is finished"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"current path":"1","paths found":["1->2->5","1->3->6","1->3->7"]},"note":"back at 1 - the right subtree is finished"},
+    {"marks":{"is-visited":[],"is-current":[]},"panels":{"current path":"(empty)","paths found":["1->2->5","1->3->6","1->3->7"]},"note":"3 root-to-leaf paths"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "init": {"rows":1,"cols":5,"colLabels":["slot 0","slot 1","slot 2","slot 3","slot 4"]},
+  "steps": [
+    {"cells":[null,null,null,null,null],"marks":{"is-window":[],"is-done":[],"is-compare":[],"is-current":[]},"panels":{"operation":"start","head":0,"size":"0 / 5"},"note":"capacity 5; head marks the front, and the count says how many are live"},
+    {"cells":[10,null,null,null,null],"marks":{"is-window":[0],"is-done":[0],"is-compare":[0],"is-current":[0]},"panels":{"operation":"enqueue(10)","head":0,"size":"1 / 5"},"note":"write 10 at slot (head + size) mod 5 = 0"},
+    {"cells":[10,20,null,null,null],"marks":{"is-window":[0,1],"is-done":[0],"is-compare":[1],"is-current":[1]},"panels":{"operation":"enqueue(20)","head":0,"size":"2 / 5"},"note":"write 20 at slot (head + size) mod 5 = 1"},
+    {"cells":[10,20,30,null,null],"marks":{"is-window":[0,1,2],"is-done":[0],"is-compare":[2],"is-current":[2]},"panels":{"operation":"enqueue(30)","head":0,"size":"3 / 5"},"note":"write 30 at slot (head + size) mod 5 = 2"},
+    {"cells":[null,20,30,null,null],"marks":{"is-window":[1,2],"is-done":[1],"is-compare":[2],"is-current":[0]},"panels":{"operation":"dequeue()","head":1,"size":"2 / 5"},"note":"take 10 from slot 0 and move head to 1 - no shifting"},
+    {"cells":[null,null,30,null,null],"marks":{"is-window":[2],"is-done":[2],"is-compare":[2],"is-current":[1]},"panels":{"operation":"dequeue()","head":2,"size":"1 / 5"},"note":"take 20 from slot 1 and move head to 2 - no shifting"},
+    {"cells":[null,null,30,40,null],"marks":{"is-window":[2,3],"is-done":[2],"is-compare":[3],"is-current":[3]},"panels":{"operation":"enqueue(40)","head":2,"size":"2 / 5"},"note":"write 40 at slot (head + size) mod 5 = 3"},
+    {"cells":[null,null,30,40,50],"marks":{"is-window":[2,3,4],"is-done":[2],"is-compare":[4],"is-current":[4]},"panels":{"operation":"enqueue(50)","head":2,"size":"3 / 5"},"note":"write 50 at slot (head + size) mod 5 = 4"},
+    {"cells":[60,null,30,40,50],"marks":{"is-window":[2,3,4,0],"is-done":[2],"is-compare":[0],"is-current":[0]},"panels":{"operation":"enqueue(60)","head":2,"size":"4 / 5"},"note":"write 60 at slot (head + size) mod 5 = 0"},
+    {"cells":[60,70,30,40,50],"marks":{"is-window":[2,3,4,0,1],"is-done":[2],"is-compare":[1],"is-current":[1]},"panels":{"operation":"enqueue(70)","head":2,"size":"5 / 5"},"note":"write 70 at slot (head + size) mod 5 = 1"},
+    {"cells":[60,70,30,40,50],"marks":{"is-window":[2,3,4,0,1],"is-done":[2],"is-compare":[1],"is-current":[]},"panels":{"operation":"enqueue(80)","head":2,"size":"5 / 5"},"note":"the queue is full - enqueue is refused, nothing is overwritten"},
+    {"cells":[60,70,null,40,50],"marks":{"is-window":[3,4,0,1],"is-done":[3],"is-compare":[1],"is-current":[2]},"panels":{"operation":"dequeue()","head":3,"size":"4 / 5"},"note":"take 30 from slot 2 and move head to 3 - no shifting"},
+    {"cells":[60,70,90,40,50],"marks":{"is-window":[3,4,0,1,2],"is-done":[3],"is-compare":[2],"is-current":[2]},"panels":{"operation":"enqueue(90)","head":3,"size":"5 / 5"},"note":"write 90 at slot (head + size) mod 5 = 2"},
+    {"cells":[60,70,90,40,50],"marks":{"is-window":[3,4,0,1,2],"is-done":[3],"is-compare":[2],"is-current":[]},"panels":{"operation":"done","head":3,"size":"5 / 5"},"note":"the buffer wrapped around several times; every operation touched a constant number of cells"}
+  ]
+}
