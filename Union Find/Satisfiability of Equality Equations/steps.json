@@ -1,0 +1,14 @@
+{
+  "init": {"n":6,"x":[60,160,260,380,460,160],"y":[60,60,60,60,150,160],"edges":[[0,1],[1,2],[3,4],[0,3],[2,5],[5,0]],"labels":["a","b","c","d","e","f"],"width":520,"height":205},
+  "answer": false,
+  "steps": [
+    {"marks":{"is-current":[]},"edgeMarks":{"is-path":[],"is-active":[]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{a}","{b}","{c}","{d}","{e}","{f}"]},"note":"pass 1: merge everything joined by '=='. The '!=' checks have to wait until the groups are final"},
+    {"marks":{"is-found":[0,1]},"edgeMarks":{"is-path":[0],"is-active":[0]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{ab}","{c}","{d}","{e}","{f}"]},"note":"a == b - merge the two groups"},
+    {"marks":{"is-found":[1,2]},"edgeMarks":{"is-path":[0,1],"is-active":[1]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{abc}","{d}","{e}","{f}"]},"note":"b == c - merge the two groups"},
+    {"marks":{"is-found":[3,4]},"edgeMarks":{"is-path":[0,1,2],"is-active":[2]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{abc}","{de}","{f}"]},"note":"d == e - merge the two groups"},
+    {"marks":{"is-found":[2,5]},"edgeMarks":{"is-path":[0,1,2,4],"is-active":[4]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{abcf}","{de}"]},"note":"c == f - merge the two groups"},
+    {"marks":{"is-current":[0,3]},"edgeMarks":{"is-path":[0,1,2,4],"is-active":[3]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{abcf}","{de}"]},"note":"a != d - different groups, so this is satisfiable"},
+    {"marks":{"is-bad":[5,0]},"edgeMarks":{"is-path":[0,1,2,4],"is-active":[5]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{abcf}","{de}"]},"note":"f != a - but they ended up in the same group, so the system contradicts itself"},
+    {"marks":{"is-bad":[]},"edgeMarks":{"is-path":[0,1,2,4],"is-active":[]},"labels":["a","b","c","d","e","f"],"panels":{"groups":["{abcf}","{de}"]},"note":"an inequality was violated - no assignment can work"}
+  ]
+}

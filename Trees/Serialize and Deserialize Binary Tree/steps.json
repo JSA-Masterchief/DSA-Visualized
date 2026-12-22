@@ -1,0 +1,31 @@
+{
+  "init": {"nodes":[{"id":0,"label":"1","parent":-1,"side":""},{"id":1,"label":"2","parent":0,"side":"L"},{"id":2,"label":"3","parent":0,"side":"R"},{"id":3,"label":"4","parent":2,"side":"L"},{"id":4,"label":"5","parent":2,"side":"R"}]},
+  "encoded": "1,2,#,#,3,4,#,#,5,#,#",
+  "steps": [
+    {"marks":{"is-visited":[],"is-current":[]},"panels":{"phase":"serialize","encoded":"(empty)"},"note":"walk preorder, writing a '#' wherever a child is absent"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"phase":"serialize","encoded":"1"},"note":"write 1, then its left subtree, then its right"},
+    {"marks":{"is-visited":[0,1],"is-current":[1]},"panels":{"phase":"serialize","encoded":"1,2"},"note":"write 2, then its left subtree, then its right"},
+    {"marks":{"is-visited":[0,1],"is-current":[]},"panels":{"phase":"serialize","encoded":"1,2,#"},"note":"a missing child - write '#'. Without this marker the string could describe several trees"},
+    {"marks":{"is-visited":[0,1],"is-current":[]},"panels":{"phase":"serialize","encoded":"1,2,#,#"},"note":"a missing child - write '#'. Without this marker the string could describe several trees"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3"},"note":"write 3, then its left subtree, then its right"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3,4"},"note":"write 4, then its left subtree, then its right"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3,4,#"},"note":"a missing child - write '#'. Without this marker the string could describe several trees"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3,4,#,#"},"note":"a missing child - write '#'. Without this marker the string could describe several trees"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[4]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3,4,#,#,5"},"note":"write 5, then its left subtree, then its right"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3,4,#,#,5,#"},"note":"a missing child - write '#'. Without this marker the string could describe several trees"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"a missing child - write '#'. Without this marker the string could describe several trees"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[]},"panels":{"phase":"serialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"encoded: 1,2,#,#,3,4,#,#,5,#,#"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token 1 - create this node, then read its left subtree next"},
+    {"marks":{"is-visited":[0,1],"is-current":[1]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token 2 - create this node, then read its left subtree next"},
+    {"marks":{"is-visited":[0,1],"is-current":[]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token '#' - this child is absent, back up"},
+    {"marks":{"is-visited":[0,1],"is-current":[]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token '#' - this child is absent, back up"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token 3 - create this node, then read its left subtree next"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token 4 - create this node, then read its left subtree next"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token '#' - this child is absent, back up"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token '#' - this child is absent, back up"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[4]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token 5 - create this node, then read its left subtree next"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token '#' - this child is absent, back up"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"token '#' - this child is absent, back up"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[]},"panels":{"phase":"deserialize","encoded":"1,2,#,#,3,4,#,#,5,#,#"},"note":"all 11 tokens consumed, 5 nodes rebuilt - the original tree exactly"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "init": {"nodes":[{"id":0,"label":"3","parent":-1,"side":""},{"id":1,"label":"9","parent":0,"side":"L"},{"id":2,"label":"1","parent":1,"side":"L"},{"id":3,"label":"2","parent":1,"side":"R"},{"id":4,"label":"20","parent":0,"side":"R"},{"id":5,"label":"15","parent":4,"side":"L"},{"id":6,"label":"7","parent":4,"side":"R"}]},
+  "steps": [
+    {"marks":{"is-visited":[],"is-current":[]},"panels":{"inorder range":"0..6","next preorder":"3","nodes built":0},"note":"preorder 3 9 1 2 20 15 7, inorder 1 9 2 3 15 20 7 - together they pin down one tree"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"inorder range":"0..6","next preorder":"9","nodes built":1},"note":"preorder says 3 is this subtree's root; inorder puts it at index 3, so 3 node(s) go left and 3 go right"},
+    {"marks":{"is-visited":[0,1],"is-current":[1]},"panels":{"inorder range":"0..2","next preorder":"1","nodes built":2},"note":"preorder says 9 is this subtree's root; inorder puts it at index 1, so 1 node(s) go left and 1 go right"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"inorder range":"0..0","next preorder":"2","nodes built":3},"note":"preorder says 1 is this subtree's root; inorder puts it at index 0, so 0 node(s) go left and 0 go right"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"inorder range":"empty","next preorder":"2","nodes built":3},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"inorder range":"empty","next preorder":"2","nodes built":3},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"inorder range":"0..0","next preorder":"2","nodes built":3},"note":"both subtrees of 1 are finished"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"inorder range":"2..2","next preorder":"20","nodes built":4},"note":"preorder says 2 is this subtree's root; inorder puts it at index 2, so 0 node(s) go left and 0 go right"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"inorder range":"empty","next preorder":"20","nodes built":4},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"inorder range":"empty","next preorder":"20","nodes built":4},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"inorder range":"2..2","next preorder":"20","nodes built":4},"note":"both subtrees of 2 are finished"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[1]},"panels":{"inorder range":"0..2","next preorder":"20","nodes built":4},"note":"both subtrees of 9 are finished"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[4]},"panels":{"inorder range":"4..6","next preorder":"15","nodes built":5},"note":"preorder says 20 is this subtree's root; inorder puts it at index 5, so 1 node(s) go left and 1 go right"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"inorder range":"4..4","next preorder":"7","nodes built":6},"note":"preorder says 15 is this subtree's root; inorder puts it at index 4, so 0 node(s) go left and 0 go right"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"inorder range":"empty","next preorder":"7","nodes built":6},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"inorder range":"empty","next preorder":"7","nodes built":6},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"inorder range":"4..4","next preorder":"7","nodes built":6},"note":"both subtrees of 15 are finished"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"inorder range":"6..6","next preorder":"-","nodes built":7},"note":"preorder says 7 is this subtree's root; inorder puts it at index 6, so 0 node(s) go left and 0 go right"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"inorder range":"empty","next preorder":"-","nodes built":7},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"inorder range":"empty","next preorder":"-","nodes built":7},"note":"the inorder range is empty - no child on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"inorder range":"6..6","next preorder":"-","nodes built":7},"note":"both subtrees of 7 are finished"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[4]},"panels":{"inorder range":"4..6","next preorder":"-","nodes built":7},"note":"both subtrees of 20 are finished"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[0]},"panels":{"inorder range":"0..6","next preorder":"-","nodes built":7},"note":"both subtrees of 3 are finished"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[]},"panels":{"inorder range":"0..6","next preorder":"-","nodes built":7},"note":"7 nodes placed, each from one preorder value"}
+  ]
+}

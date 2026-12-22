@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Longest Word in Dictionary — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A word qualifies only if &lt;em&gt;every one of its prefixes&lt;/em&gt; is also a word — which in a trie is &quot;a root path where every node is marked&quot;. A DFS that refuses to pass an unmarked node answers it directly." />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Tries</a> / Longest Word in Dictionary
+</div>
+
+<header>
+  <div class="eyebrow">Tries &nbsp;·&nbsp; Medium</div>
+  <h1>Longest Word in Dictionary</h1>
+  <p class="sub">A word qualifies only if <em>every one of its prefixes</em> is also a word — which in a trie is "a root path where every node is marked". A DFS that refuses to pass an unmarked node answers it directly.</p>
+</header>
+
+<div id="stage" class="free"></div>
+<div id="narration"></div>
+
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--current)"></span> current node</span>
+  <span><span class="dot" style="background:var(--found)"></span> qualifying path</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
+</div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  w, wo, wor, worl, world, a, ap, appl, banana &nbsp;·&nbsp; answer: "world"<br/>
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const r = Renderers.tree(stage, DATA.init);
+    const engine = new DSAEngine(null, [], {
+      speed: 700,
+      render: r.render,
+      clear: r.clear,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
+  });
+</script>
+
+</body>
+</html>

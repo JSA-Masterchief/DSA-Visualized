@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Candy — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Two sweeps. Left to right enforces &quot;a higher rating than your left neighbour means more sweets&quot;; right to left enforces the same against the right neighbour, taking the &lt;em&gt;max&lt;/em&gt; so the first pass survives." />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Greedy</a> / Candy
+</div>
+
+<header>
+  <div class="eyebrow">Greedy &nbsp;·&nbsp; Hard</div>
+  <h1>Candy</h1>
+  <p class="sub">Two sweeps. Left to right enforces "a higher rating than your left neighbour means more sweets"; right to left enforces the same against the right neighbour, taking the <em>max</em> so the first pass survives.</p>
+</header>
+
+<div id="stage" class="free"></div>
+<div id="narration"></div>
+
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--current)"></span> child being set</span>
+  <span><span class="dot" style="background:var(--pointer-m)"></span> neighbour compared</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
+</div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  ratings [1,0,2,2,3,1,4] &nbsp;·&nbsp; 11 sweets<br/>
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const r = Renderers.table(stage, DATA.init);
+    const engine = new DSAEngine(null, [], {
+      speed: 600,
+      render: r.render,
+      clear: r.clear,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
+  });
+</script>
+
+</body>
+</html>

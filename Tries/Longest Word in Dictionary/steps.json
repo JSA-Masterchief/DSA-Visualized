@@ -1,0 +1,17 @@
+{
+  "init": {"nodes":[{"id":0,"label":"*","parent":-1},{"id":1,"label":"w.","parent":0},{"id":2,"label":"o.","parent":1},{"id":3,"label":"r.","parent":2},{"id":4,"label":"l.","parent":3},{"id":5,"label":"d.","parent":4},{"id":6,"label":"a.","parent":0},{"id":7,"label":"p.","parent":6},{"id":8,"label":"p","parent":7},{"id":9,"label":"l.","parent":8},{"id":10,"label":"b","parent":0},{"id":11,"label":"a","parent":10},{"id":12,"label":"n","parent":11},{"id":13,"label":"a","parent":12},{"id":14,"label":"n","parent":13},{"id":15,"label":"a.","parent":14}]},
+  "answer": "world",
+  "steps": [
+    {"marks":{"is-visited":[],"is-current":[0]},"panels":{"word so far":"(root)","best":"(none)"},"note":"walk down, but only through nodes that are themselves complete words"},
+    {"marks":{"is-visited":[6],"is-current":[6]},"panels":{"word so far":"a","best":"a"},"note":"\"a\" is a word and every prefix of it is too - new best"},
+    {"marks":{"is-visited":[6,7],"is-current":[7]},"panels":{"word so far":"ap","best":"ap"},"note":"\"ap\" is a word and every prefix of it is too - new best"},
+    {"marks":{"is-visited":[6,7],"is-current":[8]},"panels":{"word so far":"ap","best":"ap"},"note":"\"app\" is a prefix in the trie but not a word itself - stop here, nothing below it can qualify"},
+    {"marks":{"is-visited":[],"is-current":[10]},"panels":{"word so far":"(root)","best":"ap"},"note":"\"b\" is a prefix in the trie but not a word itself - stop here, nothing below it can qualify"},
+    {"marks":{"is-visited":[1],"is-current":[1]},"panels":{"word so far":"w","best":"ap"},"note":"\"w\" qualifies but is not better than \"ap\""},
+    {"marks":{"is-visited":[1,2],"is-current":[2]},"panels":{"word so far":"wo","best":"ap"},"note":"\"wo\" qualifies but is not better than \"ap\""},
+    {"marks":{"is-visited":[1,2,3],"is-current":[3]},"panels":{"word so far":"wor","best":"wor"},"note":"\"wor\" is a word and every prefix of it is too - new best"},
+    {"marks":{"is-visited":[1,2,3,4],"is-current":[4]},"panels":{"word so far":"worl","best":"worl"},"note":"\"worl\" is a word and every prefix of it is too - new best"},
+    {"marks":{"is-visited":[1,2,3,4,5],"is-current":[5]},"panels":{"word so far":"world","best":"world"},"note":"\"world\" is a word and every prefix of it is too - new best"},
+    {"marks":{"is-visited":[],"is-current":[0]},"panels":{"word so far":"(root)","best":"world"},"note":"longest word buildable one letter at a time: \"world\""}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "init": {"input":["A","B","C","D"],"stackLabel":"A+B sums seen"},
+  "answer": 2,
+  "steps": [
+    {"stack":[],"marks":{},"panels":{"phase":"start","quadruples":0},"note":"four nested loops would be O(n^4) - instead count A+B sums first, then look each one up"},
+    {"stack":["sum -1: 1 pair(s)"],"marks":{},"panels":{"phase":"A + B","quadruples":0},"note":"1 + -2 = -1 - now seen 1 time(s)"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 1 pair(s)"],"marks":{},"panels":{"phase":"A + B","quadruples":0},"note":"1 + -1 = 0 - now seen 1 time(s)"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 2 pair(s)"],"marks":{},"panels":{"phase":"A + B","quadruples":0},"note":"2 + -2 = 0 - now seen 2 time(s)"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 2 pair(s)","sum 1: 1 pair(s)"],"marks":{},"panels":{"phase":"A + B","quadruples":0},"note":"2 + -1 = 1 - now seen 1 time(s)"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 2 pair(s)","sum 1: 1 pair(s)"],"marks":{},"panels":{"phase":"C + D","quadruples":1},"note":"-1 + 0 = -1, so it needs an A+B sum of 1 - there are 1, running total 1"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 2 pair(s)","sum 1: 1 pair(s)"],"marks":{},"panels":{"phase":"C + D","quadruples":2},"note":"-1 + 2 = 1, so it needs an A+B sum of -1 - there are 1, running total 2"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 2 pair(s)","sum 1: 1 pair(s)"],"marks":{},"panels":{"phase":"C + D","quadruples":2},"note":"2 + 0 = 2, so it needs an A+B sum of -2 - there are 0, running total 2"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 2 pair(s)","sum 1: 1 pair(s)"],"marks":{},"panels":{"phase":"C + D","quadruples":2},"note":"2 + 2 = 4, so it needs an A+B sum of -4 - there are 0, running total 2"},
+    {"stack":["sum -1: 1 pair(s)","sum 0: 2 pair(s)","sum 1: 1 pair(s)"],"marks":{},"panels":{"phase":"done","quadruples":2},"note":"2 quadruples sum to zero"}
+  ]
+}

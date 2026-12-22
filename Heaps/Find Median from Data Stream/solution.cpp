@@ -31,12 +31,19 @@ int main() {
         return v;
     };
     auto medianNow = [&]() {
+        // The frames in the middle of an insertion are deliberately shown in
+        // their unbalanced state, so the median is genuinely undefined there.
+        // Reading lo.back() on an empty vector is undefined behaviour and it
+        // printed a different garbage number on every run, which is how the
+        // reproducibility check caught this.
         ostringstream o;
         if (lo.size() == hi.size()) {
             if (lo.empty()) return string("-");
             o << fixed << setprecision(1) << ((double)lo.back() + (double)hi.front()) / 2.0;
-        } else {
+        } else if (lo.size() > hi.size()) {
             o << fixed << setprecision(1) << (double)lo.back();
+        } else {
+            return string("- (mid-insert)");
         }
         return o.str();
     };

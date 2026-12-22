@@ -1,0 +1,12 @@
+{
+  "init": {"input":["a:dog","b:cat","b:cat","a:dog"],"stackLabel":"mapping"},
+  "answer": true,
+  "steps": [
+    {"stack":[],"marks":{"is-current":[]},"panels":{"pattern":"abba","pairs":0},"note":"the mapping has to be a bijection - one letter per word and one word per letter"},
+    {"stack":["a -> dog"],"marks":{"is-ok":[0]},"panels":{"pattern":"abba","pairs":1},"note":"'a' <-> \"dog\" is a new pairing"},
+    {"stack":["a -> dog","b -> cat"],"marks":{"is-ok":[1]},"panels":{"pattern":"abba","pairs":2},"note":"'b' <-> \"cat\" is a new pairing"},
+    {"stack":["a -> dog","b -> cat"],"marks":{"is-ok":[2]},"panels":{"pattern":"abba","pairs":2},"note":"'b' <-> \"cat\" agrees with what was recorded"},
+    {"stack":["a -> dog","b -> cat"],"marks":{"is-ok":[3]},"panels":{"pattern":"abba","pairs":2},"note":"'a' <-> \"dog\" agrees with what was recorded"},
+    {"stack":["a -> dog","b -> cat"],"marks":{"is-current":[]},"panels":{"pattern":"abba","pairs":2},"note":"every position agreed in both directions - true"}
+  ]
+}

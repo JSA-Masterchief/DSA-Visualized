@@ -54,6 +54,30 @@
   },
   {
     "topic": "Arrays",
+    "title": "Find All Numbers Disappeared in an Array",
+    "difficulty": "Easy",
+    "renderer": "array",
+    "speed": 600,
+    "blurb": "The values are all in <code>1..n</code>, so the array can mark itself: on seeing <code>v</code>, negate the slot at index <code>v−1</code>. Afterwards every still-positive slot was never visited.",
+    "legend": [
+      [
+        "value and its tick box",
+        "pointer-m"
+      ],
+      [
+        "marked",
+        "current"
+      ],
+      [
+        "never seen",
+        "found"
+      ]
+    ],
+    "footer": "[4,3,2,7,8,2,3,1] &nbsp;·&nbsp; missing: 5, 6",
+    "complexity": "**O(n)** in two passes, **O(1)** extra space — the sign bit of each slot is a free extra bit. Every read must use `abs()`, since the value may already have been negated."
+  },
+  {
+    "topic": "Arrays",
     "title": "Find Minimum in Rotated Sorted Array",
     "difficulty": "Medium",
     "renderer": "array",
@@ -131,6 +155,50 @@
     ],
     "footer": "input: [3, 4, -1, 1, 7] &nbsp;·&nbsp; answer: 2",
     "complexity": "**O(n)** time — every swap puts one value in its final home, so the inner loop runs at most n times in total — and **O(1)** space, which is the point of the problem."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Game of Life",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 330,
+    "blurb": "Every cell must update from the <em>original</em> board, so writing in place would corrupt neighbours still to be read. The trick: bit 0 holds the current state and bit 1 the next, then everything shifts down at the end.",
+    "legend": [
+      [
+        "stays alive",
+        "found"
+      ],
+      [
+        "born",
+        "found"
+      ],
+      [
+        "dying",
+        "pointer-r"
+      ],
+      [
+        "being decided",
+        "current"
+      ]
+    ],
+    "footer": "4×5 board, one generation &nbsp;·&nbsp; O(1) extra space",
+    "complexity": "**O(R·C)** time — nine reads per cell is a constant — and **O(1)** space. The neighbour count reads bit 0 only; reading the whole value would mix in decisions already made for earlier cells."
+  },
+  {
+    "topic": "Arrays",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 700,
+    "blurb": "A vector gives O(1) random access but O(n) deletion; a map gives O(1) deletion but no indexing. Together: the map stores each value's position, and a delete swaps the victim with the <em>last</em> element so nothing ever shifts.",
+    "legend": [
+      [
+        "slot being touched",
+        "current"
+      ]
+    ],
+    "footer": "insert ×5, remove ×3 &nbsp;·&nbsp; every operation O(1)",
+    "complexity": "**O(1)** expected for insert, remove and getRandom; **O(n)** space. The moved element's map entry must be updated *before* the erase, and removing the last element makes the swap a no-op."
   },
   {
     "topic": "Arrays",
@@ -720,6 +788,30 @@
   },
   {
     "topic": "BST",
+    "title": "Range Sum of BST",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "The ordering lets whole subtrees be skipped unread: a node below the range has nothing smaller worth visiting on its left, and the mirror holds on the right.",
+    "legend": [
+      [
+        "counted",
+        "found"
+      ],
+      [
+        "out of range",
+        "pointer-r"
+      ],
+      [
+        "never visited",
+        "dim"
+      ]
+    ],
+    "footer": "range [6, 15] &nbsp;·&nbsp; sum = 45, three nodes never read",
+    "complexity": "**O(nodes actually visited)**, **O(n)** worst case, **O(height)** recursion. A node outside the range is not a dead end — only *one* of its subtrees can be discarded."
+  },
+  {
+    "topic": "BST",
     "title": "Search in a BST",
     "difficulty": "Easy",
     "renderer": "tree",
@@ -984,6 +1076,22 @@
   },
   {
     "topic": "Bit Manipulation",
+    "title": "Bitwise AND of Numbers Range",
+    "difficulty": "Medium",
+    "renderer": "bits",
+    "speed": 750,
+    "blurb": "ANDing every number from <code>left</code> to <code>right</code> is just their common binary prefix: any bit where the two ends differ must flip somewhere inside, and a flip means some number has a <code>0</code> there.",
+    "legend": [
+      [
+        "answer",
+        "found"
+      ]
+    ],
+    "footer": "[20, 27] &nbsp;·&nbsp; answer: 16",
+    "complexity": "**O(number of bits)** time, **O(1)** space. There is no loop over the range itself — it can span billions of values, which is the entire point of the problem."
+  },
+  {
+    "topic": "Bit Manipulation",
     "title": "Counting Bits",
     "difficulty": "Easy",
     "renderer": "table",
@@ -1008,6 +1116,22 @@
   },
   {
     "topic": "Bit Manipulation",
+    "title": "Missing Number",
+    "difficulty": "Easy",
+    "renderer": "bits",
+    "speed": 600,
+    "blurb": "XOR every index and every value together. Each number that is present appears twice and cancels itself, since <code>x ^ x = 0</code> — so what survives is the one index with no matching value.",
+    "legend": [
+      [
+        "running XOR",
+        "found"
+      ]
+    ],
+    "footer": "[3,0,1,5,2,6] over 0..6 &nbsp;·&nbsp; missing: 4",
+    "complexity": "**O(n)** time, **O(1)** space. The `n(n+1)/2 − sum` formula also works and reads more easily, but it can overflow; XOR cannot."
+  },
+  {
+    "topic": "Bit Manipulation",
     "title": "Number of 1 Bits",
     "difficulty": "Easy",
     "renderer": "bits",
@@ -1025,6 +1149,22 @@
     ],
     "footer": "O(number of set bits), not O(word size).",
     "complexity": "**O(s)** where s is the number of set bits - better than the O(32) shift-and-test loop when few bits are set."
+  },
+  {
+    "topic": "Bit Manipulation",
+    "title": "Power of Two",
+    "difficulty": "Easy",
+    "renderer": "bits",
+    "speed": 750,
+    "blurb": "A power of two has exactly one bit set. Subtracting 1 flips that bit off and turns everything below it on, so <code>n &amp; (n−1)</code> clears the lowest set bit — and for a power of two that leaves zero.",
+    "legend": [
+      [
+        "result",
+        "found"
+      ]
+    ],
+    "footer": "16, 24, 1, 0, 64 &nbsp;·&nbsp; only 16, 1 and 64 qualify",
+    "complexity": "**O(1)** time and space. The `n > 0` guard is required: `0 & -1` is 0, so without it zero is wrongly reported as a power of two."
   },
   {
     "topic": "Bit Manipulation",
@@ -1067,6 +1207,22 @@
     "complexity": "**O(n)** time, **O(1)** space. XOR is associative and commutative, so order doesn't matter."
   },
   {
+    "topic": "Bit Manipulation",
+    "title": "Sum of Two Integers",
+    "difficulty": "Medium",
+    "renderer": "bits",
+    "speed": 700,
+    "blurb": "Addition without <code>+</code>. XOR adds each column while ignoring carries; AND finds exactly the columns that <em>do</em> carry, shifted left one place. Feed both back in until nothing carries.",
+    "legend": [
+      [
+        "carry",
+        "found"
+      ]
+    ],
+    "footer": "23 + 45 = 68 &nbsp;·&nbsp; three rounds",
+    "complexity": "**O(number of bits)** — each round clears at least one carry position — and **O(1)** space. Unsigned throughout: left-shifting a negative signed int is undefined behaviour, which is how this one usually breaks."
+  },
+  {
     "topic": "Dynamic Programming",
     "title": "0-1 Knapsack",
     "difficulty": "Medium",
@@ -1092,6 +1248,26 @@
   },
   {
     "topic": "Dynamic Programming",
+    "title": "Best Time to Buy and Sell Stock II",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 700,
+    "blurb": "Unlimited transactions, so every upward step between consecutive days can be captured independently. The answer is simply the sum of all the rises — no buy and sell days need identifying.",
+    "legend": [
+      [
+        "day pair",
+        "pointer-m"
+      ],
+      [
+        "profit taken",
+        "found"
+      ]
+    ],
+    "footer": "[7,1,5,3,6,4,8] &nbsp;·&nbsp; profit: 11",
+    "complexity": "**O(n)** time, **O(1)** space. Holding through a climb 1→5→6 earns 5, and so does trading each step (4 + 1) — which is why summing the rises is exact, not an approximation."
+  },
+  {
+    "topic": "Dynamic Programming",
     "title": "Coin Change",
     "difficulty": "Medium",
     "renderer": "table",
@@ -1113,6 +1289,26 @@
     ],
     "footer": "O(target × coins) time.",
     "complexity": "**O(target × coins)** time, **O(target)** space. The greedy choice is not safe unless the coin system is canonical."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Decode Ways",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 700,
+    "blurb": "<code>dp[i]</code> = ways to decode the first <code>i</code> characters. The i-th character stands alone unless it is <code>'0'</code>, and pairs with the previous one when that pair reads 10–26. Fibonacci with two validity conditions.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ]
+    ],
+    "footer": "\"2261\" &nbsp;·&nbsp; 3 decodings",
+    "complexity": "**O(n)** time, **O(1)** space keeping two values. `\"06\"` is not a valid pair — the leading zero makes it a different string from `\"6\"` — which is why the range is 10–26, not 1–26."
   },
   {
     "topic": "Dynamic Programming",
@@ -1164,6 +1360,30 @@
   },
   {
     "topic": "Dynamic Programming",
+    "title": "Jump Game II",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 700,
+    "blurb": "A greedy BFS over the array. Sweep forward tracking the end of the current jump's reach; when the scan arrives there, that jump is spent and a new one begins, reaching as far as anything inside the old range could.",
+    "legend": [
+      [
+        "current jump's range",
+        "pointer-m"
+      ],
+      [
+        "being examined",
+        "current"
+      ],
+      [
+        "the end",
+        "found"
+      ]
+    ],
+    "footer": "[2,3,1,1,4,2,1] &nbsp;·&nbsp; 3 jumps",
+    "complexity": "**O(n)** time, **O(1)** space. The loop stops at n−2 — running to n−1 counts an extra jump when the last index happens to end a range."
+  },
+  {
+    "topic": "Dynamic Programming",
     "title": "Longest Common Subsequence",
     "difficulty": "Medium",
     "renderer": "table",
@@ -1209,6 +1429,50 @@
     ],
     "footer": "O(n²) here; O(n log n) with patience sorting.",
     "complexity": "**O(n²)** time, **O(n)** space as shown. Binary-searching a tails array brings it to **O(n log n)**."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Longest Palindromic Subsequence",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 480,
+    "blurb": "<code>dp[i][j]</code> = the longest palindromic subsequence inside <code>s[i..j]</code>. Matching ends add 2 to the inner answer; otherwise drop one end or the other.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ]
+    ],
+    "footer": "\"bbbab\" &nbsp;·&nbsp; answer: 4 (bbbb)",
+    "complexity": "**O(n²)** time and space, reducible to O(n). Only the upper triangle is meaningful; filling by increasing length is what guarantees `dp[i+1][j-1]` already exists."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Longest Palindromic Substring DP",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 380,
+    "blurb": "The table version: <code>dp[i][j]</code> is 1 when <code>s[i..j]</code> is a palindrome, which holds when the two ends match <em>and</em> the inside is already known to be one.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "the inside it checks",
+        "pointer-m"
+      ],
+      [
+        "longest so far",
+        "found"
+      ]
+    ],
+    "footer": "\"babadada\" &nbsp;·&nbsp; longest: \"adada\"",
+    "complexity": "**O(n²)** time and space. Expand-around-centre gets the same time in **O(1)** space, which is why it is usually preferred — the table is here because it shows *why* the recurrence works."
   },
   {
     "topic": "Dynamic Programming",
@@ -1260,6 +1524,30 @@
   },
   {
     "topic": "Dynamic Programming",
+    "title": "Minimum Path Sum",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 430,
+    "blurb": "<code>dp[r][c]</code> = the cheapest way to reach that cell: its own cost plus the cheaper of the two ways in. The final walk-back traces the route that produced the answer.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ],
+      [
+        "cheapest route",
+        "found"
+      ]
+    ],
+    "footer": "4×4 cost grid &nbsp;·&nbsp; cheapest total: 9",
+    "complexity": "**O(R·C)** time, **O(C)** space. Greedy — always stepping onto the smaller neighbour — is wrong, because a cheap step can lead into an expensive region."
+  },
+  {
+    "topic": "Dynamic Programming",
     "title": "Partition Equal Subset Sum",
     "difficulty": "Medium",
     "renderer": "table",
@@ -1284,6 +1572,66 @@
   },
   {
     "topic": "Dynamic Programming",
+    "title": "Perfect Squares",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 600,
+    "blurb": "<code>dp[v]</code> = the fewest squares summing to <code>v</code>. Each candidate square is tried as the <em>last</em> term, so <code>dp[v] = 1 + min dp[v − s²]</code> — unbounded, since a square may be reused.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ]
+    ],
+    "footer": "13 = 4 + 9 &nbsp;·&nbsp; answer: 2",
+    "complexity": "**O(n·√n)** time, **O(n)** space. Lagrange proved the answer never exceeds 4, so a closed form exists — but the DP is the version that generalises to any coin set."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Target Sum",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 380,
+    "blurb": "Every number takes a <code>+</code> or a <code>−</code>. Counting the assignments that hit the target is a subset-sum count in disguise: if the positives sum to <code>P</code>, then <code>P − (total − P) = target</code>, so <code>P = (total + target) / 2</code>.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ]
+    ],
+    "footer": "[1,1,2,3], target 1 &nbsp;·&nbsp; 3 sign assignments",
+    "complexity": "**O(n · P)** time and space, reducible to O(P). If `total + target` is odd, or `|target| > total`, there is no answer at all — the subset sum would be fractional or out of range."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Triangle",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 520,
+    "blurb": "Work <em>upwards</em> from the bottom row: each cell becomes its own value plus the cheaper of the two below it, so by the time the apex is reached it already holds the answer.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ]
+    ],
+    "footer": "5-row triangle &nbsp;·&nbsp; minimum falling path: 13 (2→3→5→1→2)",
+    "complexity": "**O(n²)** time, **O(n)** space with one rolling row. Bottom-up avoids the \"which two cells feed this one\" bookkeeping a top-down pass needs at the row edges."
+  },
+  {
+    "topic": "Dynamic Programming",
     "title": "Unique Paths",
     "difficulty": "Medium",
     "renderer": "table",
@@ -1305,6 +1653,30 @@
     ],
     "footer": "O(R·C) time - or one binomial coefficient.",
     "complexity": "**O(R·C)** time and space. It is also just the binomial coefficient C(R+C-2, R-1), computable in O(min(R,C))."
+  },
+  {
+    "topic": "Dynamic Programming",
+    "title": "Unique Paths II",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 420,
+    "blurb": "The same recurrence as Unique Paths — ways from above plus ways from the left — with one extra rule: an obstacle has zero ways, and that zero propagates through the rest of the grid on its own.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "cells it reads",
+        "pointer-m"
+      ],
+      [
+        "obstacle",
+        "dim"
+      ]
+    ],
+    "footer": "4×5 grid with 4 obstacles &nbsp;·&nbsp; 4 paths",
+    "complexity": "**O(R·C)** time, **O(C)** space with one rolling row. No special handling is needed for cells behind a wall — writing 0 at the obstacle makes every path through it vanish automatically."
   },
   {
     "topic": "Dynamic Programming",
@@ -1352,6 +1724,26 @@
   },
   {
     "topic": "Fenwick Tree",
+    "title": "Count of Smaller Numbers After Self",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 600,
+    "blurb": "Walk the array from the <strong>right</strong>, keeping a Fenwick tree over the value range. Before inserting a value the tree holds exactly the elements to its right — so one prefix query counts the smaller ones.",
+    "legend": [
+      [
+        "nodes read",
+        "pointer-m"
+      ],
+      [
+        "nodes updated",
+        "current"
+      ]
+    ],
+    "footer": "[5,2,6,1,7,3] &nbsp;·&nbsp; answers [3,1,2,0,1,0]",
+    "complexity": "**O(n log V)** time, **O(V)** space. The query is `prefix(v−1)`, not `prefix(v)` — equal values are not smaller — and it must happen *before* the insert, or the element counts itself."
+  },
+  {
+    "topic": "Fenwick Tree",
     "title": "Prefix Sums",
     "difficulty": "Hard",
     "renderer": "table",
@@ -1369,6 +1761,22 @@
     ],
     "footer": "O(log n) update and query, O(n) space, far less code than a segment tree.",
     "complexity": "**O(log n)** per update and per prefix query — each step clears one set bit. **O(n)** space, with a much smaller constant than a segment tree."
+  },
+  {
+    "topic": "Fenwick Tree",
+    "title": "Range Update Point Query",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 700,
+    "blurb": "The usual Fenwick does point update and prefix query. Flipped around — store a <em>difference</em> array — a range add becomes two point updates and reading one element becomes a prefix sum.",
+    "legend": [
+      [
+        "tree nodes touched",
+        "current"
+      ]
+    ],
+    "footer": "8 elements &nbsp;·&nbsp; +4 over [2,5], then three point reads",
+    "complexity": "**O(log n)** per range update and per point query, **O(n)** space. `i & (-i)` isolates the lowest set bit — that is the span each tree node covers, and why both walks take log n steps."
   },
   {
     "topic": "Geometry",
@@ -1396,6 +1804,50 @@
   },
   {
     "topic": "Geometry",
+    "title": "Line Segment Intersection",
+    "difficulty": "Medium",
+    "renderer": "points",
+    "speed": 800,
+    "blurb": "Two segments cross when each one <em>straddles</em> the other's line. The orientation test — the sign of a cross product — says which side a point falls on, and it uses no division, so no slope can be infinite.",
+    "legend": [
+      [
+        "crossing",
+        "found"
+      ],
+      [
+        "not crossing",
+        "pointer-r"
+      ],
+      [
+        "being tested",
+        "current"
+      ]
+    ],
+    "footer": "two pairs of segments &nbsp;·&nbsp; the first crosses, the second does not",
+    "complexity": "**O(1)** time and space. No division anywhere, so a vertical segment needs no special case — that is the whole reason to use a cross product rather than comparing slopes. Collinear overlap is a separate case this version does not handle."
+  },
+  {
+    "topic": "Geometry",
+    "title": "Max Points on a Line",
+    "difficulty": "Hard",
+    "renderer": "points",
+    "speed": 480,
+    "blurb": "Fix one point and group the others by the slope they make with it; the largest group plus the fixed point is the best line through it. Slopes are reduced integer fractions, so no floating point is involved.",
+    "legend": [
+      [
+        "being measured",
+        "current"
+      ],
+      [
+        "the winning line",
+        "found"
+      ]
+    ],
+    "footer": "6 points &nbsp;·&nbsp; 4 lie on y = x",
+    "complexity": "**O(n² log n)** time, **O(n)** space. The slope must be canonicalised — (1,2) and (−1,−2) are the same direction, so without a sign convention collinear points land in two different groups."
+  },
+  {
+    "topic": "Geometry",
     "title": "Polygon Area",
     "difficulty": "Medium",
     "renderer": "points",
@@ -1413,6 +1865,30 @@
     ],
     "footer": "O(n) for any simple polygon.",
     "complexity": "**O(n)** time, **O(1)** space. The sign of the total also tells you the winding direction."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Bellman-Ford",
+    "difficulty": "Hard",
+    "renderer": "graph",
+    "speed": 600,
+    "blurb": "Relax every edge <code>V−1</code> times. After round <em>i</em> every shortest path using at most <em>i</em> edges is correct — and no shortest path uses more than V−1. Unlike Dijkstra this survives negative weights.",
+    "legend": [
+      [
+        "reached",
+        "found"
+      ],
+      [
+        "endpoints of the edge",
+        "current"
+      ],
+      [
+        "edge being relaxed",
+        "pointer-m"
+      ]
+    ],
+    "footer": "5 nodes with negative edges &nbsp;·&nbsp; labels are node:distance",
+    "complexity": "**O(V·E)** worst case, **O(V)** space. A V-th round that still improves something proves a negative cycle; the early exit when a round changes nothing is what makes it usable in practice."
   },
   {
     "topic": "Graphs",
@@ -1504,6 +1980,26 @@
   },
   {
     "topic": "Graphs",
+    "title": "Flood Fill",
+    "difficulty": "Easy",
+    "renderer": "table",
+    "speed": 400,
+    "blurb": "The paint-bucket tool. From the starting pixel, recolour every four-connected neighbour sharing the original colour.",
+    "legend": [
+      [
+        "repainted",
+        "found"
+      ],
+      [
+        "current",
+        "current"
+      ]
+    ],
+    "footer": "5×6 grid, start (2,3), colour 1 → 5",
+    "complexity": "**O(R·C)** time, **O(R·C)** recursion worst case. The `from == newColor` guard is not an optimisation but a *termination condition* — there is no visited set, the recursion relies on the colour changing."
+  },
+  {
+    "topic": "Graphs",
     "title": "Number of Islands",
     "difficulty": "Medium",
     "renderer": "table",
@@ -1528,6 +2024,34 @@
   },
   {
     "topic": "Graphs",
+    "title": "Pacific Atlantic Water Flow",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 320,
+    "blurb": "Do not ask \"where does this cell drain to\" — that re-walks the grid from every cell. Flood <em>inwards</em> from each ocean, <strong>uphill</strong>, marking what can reach it. A cell in both floods drains to both.",
+    "legend": [
+      [
+        "reaches the Pacific",
+        "pointer-l"
+      ],
+      [
+        "reaches the Atlantic",
+        "pointer-m"
+      ],
+      [
+        "reaches both",
+        "found"
+      ],
+      [
+        "current",
+        "current"
+      ]
+    ],
+    "footer": "4×5 heightmap &nbsp;·&nbsp; 6 cells drain to both oceans",
+    "complexity": "**O(R·C)** — two floods, each visiting every cell once. Running it downhill from every cell instead is **O((R·C)²)**."
+  },
+  {
+    "topic": "Graphs",
     "title": "Rotting Oranges",
     "difficulty": "Medium",
     "renderer": "table",
@@ -1549,6 +2073,146 @@
     ],
     "footer": "O(R·C) - multi-source BFS.",
     "complexity": "**O(R·C)** time and space. Running a separate BFS from each rotten orange would be far slower and give the wrong notion of time."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Surrounded Regions",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 380,
+    "blurb": "Rather than testing each region for enclosure, invert the question: flood from the <strong>border</strong> to mark what escapes. Everything left unmarked is, by definition, surrounded.",
+    "legend": [
+      [
+        "escapes",
+        "found"
+      ],
+      [
+        "surrounded",
+        "pointer-r"
+      ],
+      [
+        "wall",
+        "dim"
+      ],
+      [
+        "current",
+        "current"
+      ]
+    ],
+    "footer": "4×5 board &nbsp;·&nbsp; a 4-cell region is fenced in and captured",
+    "complexity": "**O(R·C)** time and recursion. Inverting the question is the whole idea — testing each region directly means re-walking it while tracking whether any cell touched an edge."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Topological Sort",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 650,
+    "blurb": "Kahn's algorithm. Repeatedly take a node with no remaining prerequisites and remove it, decrementing its successors. If every node comes out the order is valid; if it stalls, there is a cycle.",
+    "legend": [
+      [
+        "taken",
+        "found"
+      ],
+      [
+        "ready (indegree 0)",
+        "pointer-m"
+      ],
+      [
+        "current",
+        "current"
+      ]
+    ],
+    "footer": "6 nodes, 6 edges &nbsp;·&nbsp; labels are node:indegree",
+    "complexity": "**O(V + E)** time and space. The cycle test is free: a cycle's nodes never reach indegree 0, so they are exactly the ones missing from the output."
+  },
+  {
+    "topic": "Graphs",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "renderer": "graph",
+    "speed": 600,
+    "blurb": "A shortest-path problem in disguise: words are nodes, and two are adjacent when they differ in exactly one letter. BFS finds the shortest chain because every edge costs the same.",
+    "legend": [
+      [
+        "dequeued",
+        "found"
+      ],
+      [
+        "in the queue",
+        "pointer-m"
+      ],
+      [
+        "current",
+        "current"
+      ],
+      [
+        "target",
+        "pointer-r"
+      ]
+    ],
+    "footer": "hit → hot → dot → dog → cog &nbsp;·&nbsp; 5 words",
+    "complexity": "**O(N·L²)** to build the adjacency and **O(V + E)** for the BFS. DFS would wander — with equal edge costs, the first time BFS reaches a word is already by a shortest chain."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Boats to Save People",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 700,
+    "blurb": "Sort, then pair the lightest with the heaviest. If they fit together both go; otherwise the heaviest goes alone — nobody lighter could have helped, since they would still leave the heaviest behind.",
+    "legend": [
+      [
+        "lightest",
+        "pointer-l"
+      ],
+      [
+        "heaviest",
+        "pointer-r"
+      ],
+      [
+        "boarded",
+        "found"
+      ]
+    ],
+    "footer": "[1,2,3,3,4,5], limit 5 &nbsp;·&nbsp; 4 boats",
+    "complexity": "**O(n log n)** for the sort, **O(1)** space. The exchange argument: the heaviest must travel in *some* boat, and pairing them with the lightest who fits is never worse."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Candy",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 600,
+    "blurb": "Two sweeps. Left to right enforces \"a higher rating than your left neighbour means more sweets\"; right to left enforces the same against the right neighbour, taking the <em>max</em> so the first pass survives.",
+    "legend": [
+      [
+        "child being set",
+        "current"
+      ],
+      [
+        "neighbour compared",
+        "pointer-m"
+      ]
+    ],
+    "footer": "ratings [1,0,2,2,3,1,4] &nbsp;·&nbsp; 11 sweets",
+    "complexity": "**O(n)** in two passes, **O(n)** space. The second pass takes a max rather than assigning — assigning would satisfy the right-hand rule while silently breaking the left-hand one."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Car Pooling",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 650,
+    "blurb": "A difference array over the route: <code>+passengers</code> where a trip starts, <code>−passengers</code> where it ends. Sweeping the running total gives the occupancy everywhere without simulating each kilometre.",
+    "legend": [
+      [
+        "stop being updated / read",
+        "current"
+      ]
+    ],
+    "footer": "4 trips, capacity 6 &nbsp;·&nbsp; peak occupancy 6 — feasible",
+    "complexity": "**O(trips + range)** time, **O(range)** space. The drop goes *at* the drop-off stop, not after it — which is what lets one trip ending at a stop and another starting there share the seat."
   },
   {
     "topic": "Greedy",
@@ -1648,6 +2312,26 @@
   },
   {
     "topic": "Greedy",
+    "title": "Minimum Number of Arrows",
+    "difficulty": "Medium",
+    "renderer": "intervals",
+    "speed": 700,
+    "blurb": "Sort by <em>right</em> edge and always shoot at the current right edge. That arrow bursts everything it can reach; the next balloon starting after it needs a new one.",
+    "legend": [
+      [
+        "burst",
+        "found"
+      ],
+      [
+        "being considered",
+        "current"
+      ]
+    ],
+    "footer": "6 balloons &nbsp;·&nbsp; 3 arrows",
+    "complexity": "**O(n log n)** time, **O(1)** space. Sorting by *left* edge and shooting there over-counts — a wide balloon that starts early can be burst much later."
+  },
+  {
+    "topic": "Greedy",
     "title": "Non-overlapping Intervals",
     "difficulty": "Medium",
     "renderer": "intervals",
@@ -1669,6 +2353,38 @@
     ],
     "footer": "O(n log n), dominated by the sort.",
     "complexity": "**O(n log n)** for the sort then **O(n)** to sweep. Sorting by start time instead gives wrong answers on nested intervals."
+  },
+  {
+    "topic": "Greedy",
+    "title": "Queue Reconstruction by Height",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 700,
+    "blurb": "Place the tallest first: for them, \"<code>k</code> people at least as tall in front\" counts only people already placed, so inserting at index <code>k</code> is exactly right. Shorter people inserted later never disturb that count.",
+    "legend": [
+      [
+        "person being placed",
+        "found"
+      ]
+    ],
+    "footer": "[7,0] [4,4] [7,1] [5,0] [6,1] [5,2] &nbsp;·&nbsp; rebuilt queue",
+    "complexity": "**O(n²)** with a vector insert, **O(n log n)** with an order-statistic tree. The two-level sort matters — among equal heights the smaller `k` must go first, or a later insert pushes an earlier person out of place."
+  },
+  {
+    "topic": "Hash Maps",
+    "title": "4Sum II",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 700,
+    "blurb": "Four nested loops would be O(n⁴). Split it: count every sum of one element from A and one from B, then for each C+D pair look up how many stored sums cancel it.",
+    "legend": [
+      [
+        "A+B sums seen",
+        ""
+      ]
+    ],
+    "footer": "four arrays of 2 &nbsp;·&nbsp; 2 zero-sum quadruples",
+    "complexity": "**O(n²)** time and space, down from **O(n⁴)**. The *counts* matter, not just presence — several distinct (i, j) pairs can make the same sum, and each is a different quadruple."
   },
   {
     "topic": "Hash Maps",
@@ -1827,6 +2543,26 @@
     "complexity": "**O(81)** — a constant — and **O(81)** space. Solvability is not being checked, only that no rule is already broken."
   },
   {
+    "topic": "Hash Maps",
+    "title": "Word Pattern",
+    "difficulty": "Easy",
+    "renderer": "stack",
+    "speed": 700,
+    "blurb": "A bijection between pattern letters and words, so <em>both</em> directions must hold. Letter→word alone wrongly accepts <code>\"abba\"</code> against <code>\"dog dog dog dog\"</code>.",
+    "legend": [
+      [
+        "consistent",
+        "found"
+      ],
+      [
+        "contradiction",
+        "pointer-r"
+      ]
+    ],
+    "footer": "\"abba\" vs \"dog cat cat dog\" &nbsp;·&nbsp; true",
+    "complexity": "**O(total characters)** time, **O(distinct words)** space. This is Isomorphic Strings with words in place of letters — and the same trap: one map is not enough."
+  },
+  {
     "topic": "Heaps",
     "title": "Build Max Heap",
     "difficulty": "Medium",
@@ -1953,6 +2689,22 @@
     ],
     "footer": "3 lists, 10 values &nbsp;·&nbsp; the heap never exceeds 3 entries",
     "complexity": "**O(n log k)** for n values across k lists, **O(k)** space. The heap holds k entries, not n — that is the whole saving over concatenate-then-sort at O(n log n)."
+  },
+  {
+    "topic": "Heaps",
+    "title": "Reorganize String",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 650,
+    "blurb": "Always place the most frequent character that is not the one just placed. If any character occurs more than <code>⌈n/2⌉</code> times, no arrangement exists at all.",
+    "legend": [
+      [
+        "remaining counts",
+        ""
+      ]
+    ],
+    "footer": "\"aaabbcdd\" &nbsp;·&nbsp; a valid rearrangement exists",
+    "complexity": "**O(n log k)** with a real heap, **O(k)** space. Greedy works because taking the commonest available character keeps the remaining counts as balanced as possible."
   },
   {
     "topic": "Linked Lists",
@@ -2328,6 +3080,30 @@
   },
   {
     "topic": "Prefix Sum",
+    "title": "Maximum Size Subarray Sum Equals k",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 550,
+    "blurb": "A subarray sums to <code>k</code> exactly when two prefix sums differ by <code>k</code>. Store the <em>first</em> index at which each prefix sum occurred and the longest such subarray falls out of one pass.",
+    "legend": [
+      [
+        "current",
+        "current"
+      ],
+      [
+        "new prefix recorded",
+        "pointer-m"
+      ],
+      [
+        "longest so far",
+        "found"
+      ]
+    ],
+    "footer": "[1,−1,5,−2,3,2,−1], k = 3 &nbsp;·&nbsp; answer: 4",
+    "complexity": "**O(n)** time and space. Prefix 0 is seeded at index −1 so a subarray starting at 0 is found, and only the *first* occurrence of each prefix is stored — a later one can only give a shorter answer."
+  },
+  {
+    "topic": "Prefix Sum",
     "title": "Range Sum Query 2D",
     "difficulty": "Medium",
     "renderer": "table",
@@ -2468,6 +3244,26 @@
   },
   {
     "topic": "Queues",
+    "title": "Number of Recent Calls",
+    "difficulty": "Easy",
+    "renderer": "stack",
+    "speed": 700,
+    "blurb": "A queue of timestamps. Each ping arrives later than the last, so everything that has fallen out of the 3000 ms window is always at the <em>front</em> — drop from there and the answer is the queue's size.",
+    "legend": [
+      [
+        "arriving",
+        "found"
+      ],
+      [
+        "expired",
+        "dim"
+      ]
+    ],
+    "footer": "pings at 1, 100, 3001, 3002, 4000, 7000, 7001",
+    "complexity": "Amortised **O(1)** per ping — each timestamp is pushed once and popped at most once — and **O(pings in the window)** space. The window is inclusive, so the eviction test is `< t − 3000`, not `≤`."
+  },
+  {
+    "topic": "Queues",
     "title": "Sliding Window Maximum",
     "difficulty": "Hard",
     "renderer": "table",
@@ -2544,6 +3340,22 @@
   },
   {
     "topic": "Recursion",
+    "title": "K-th Symbol in Grammar",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 750,
+    "blurb": "Row <em>n</em> is row <em>n−1</em> with every <code>0</code> becoming <code>01</code> and every <code>1</code> becoming <code>10</code>. So a symbol depends only on its parent: the same when <code>k</code> is odd, the opposite when even. No row is ever built.",
+    "legend": [
+      [
+        "call chain",
+        ""
+      ]
+    ],
+    "footer": "row 5, symbol 6 &nbsp;·&nbsp; answer: 0 — found in 4 steps, not 16 characters",
+    "complexity": "**O(n)** time — one step per row — and **O(n)** recursion depth. The parent of position k is `(k+1)/2` with 1-based positions; that off-by-one is the only real hazard."
+  },
+  {
+    "topic": "Recursion",
     "title": "Letter Combinations of a Phone Number",
     "difficulty": "Medium",
     "renderer": "tree",
@@ -2593,6 +3405,58 @@
     ],
     "footer": "2ⁿ - 1 moves, which is provably the minimum.",
     "complexity": "**O(2ⁿ)** moves, and that is optimal - each of the 2ⁿ-1 moves is forced. **O(n)** stack depth."
+  },
+  {
+    "topic": "Segment Trees",
+    "title": "Lazy Propagation",
+    "difficulty": "Hard",
+    "renderer": "tree",
+    "speed": 650,
+    "blurb": "Adding to a whole range would be O(n) if every leaf were touched. Instead a fully covered node records a pending \"+v for everyone below me\" and stops; the debt is pushed down only when a later query needs to look inside.",
+    "legend": [
+      [
+        "descending",
+        "current"
+      ],
+      [
+        "fully covered",
+        "found"
+      ],
+      [
+        "pushing debt down",
+        "pointer-m"
+      ],
+      [
+        "outside the range",
+        "dim"
+      ]
+    ],
+    "footer": "[3,1,4,1,5,9,2,6] &nbsp;·&nbsp; +10 over 2..6, then sum(4..7) = 52",
+    "complexity": "**O(log n)** per range update and per range query, **O(n)** space. A node's own sum is updated immediately — only its *children's* updates are deferred; forgetting that makes queries read stale sums."
+  },
+  {
+    "topic": "Segment Trees",
+    "title": "Range Max Query",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 650,
+    "blurb": "The same tree shape as a sum tree with <code>max</code> as the combining operation — which is the point: a segment tree works for any associative operation and only the merge function changes.",
+    "legend": [
+      [
+        "descending",
+        "current"
+      ],
+      [
+        "fully covered",
+        "found"
+      ],
+      [
+        "no overlap",
+        "dim"
+      ]
+    ],
+    "footer": "[3,7,2,9,4,1,8,5] &nbsp;·&nbsp; max over 2..6 = 9",
+    "complexity": "**O(log n)** per query — a range decomposes into at most 2·log n nodes — and **O(n)** space. The identity for max is `INT_MIN`, not 0; returning 0 silently breaks any query over negative values."
   },
   {
     "topic": "Segment Trees",
@@ -2737,6 +3601,34 @@
     ],
     "footer": "O(n) time - both edges only move forward.",
     "complexity": "**O(n)** time, **O(k)** space for the alphabet. Re-checking every substring would be O(n³)."
+  },
+  {
+    "topic": "Sliding Window",
+    "title": "Longest Substring with At Most K Distinct",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 600,
+    "blurb": "Grow the right edge freely; when the window holds more than <code>k</code> distinct characters, walk the left edge in until one character is gone entirely.",
+    "legend": [
+      [
+        "window",
+        "pointer-m"
+      ],
+      [
+        "best so far",
+        "found"
+      ],
+      [
+        "character eliminated",
+        "pointer-r"
+      ],
+      [
+        "still inside",
+        "dim"
+      ]
+    ],
+    "footer": "\"eceballoon\", k = 3 &nbsp;·&nbsp; answer: 5",
+    "complexity": "**O(n)** time — the left edge only moves forward — and **O(k)** space. Erasing the map entry at count 0 is what keeps the distinct count honest."
   },
   {
     "topic": "Sliding Window",
@@ -3027,6 +3919,22 @@
     "complexity": "**O(n)** time in a single pass, **O(1)** space. Counting sort also works but needs two passes."
   },
   {
+    "topic": "Sorting",
+    "title": "Wiggle Sort",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 700,
+    "blurb": "Want <code>a0 ≤ a1 ≥ a2 ≤ a3 …</code>. One pass does it: wherever the local rule breaks, swapping the pair repairs it — and that swap can never break the pair before it.",
+    "legend": [
+      [
+        "pair being tested",
+        "pointer-m"
+      ]
+    ],
+    "footer": "[3,5,2,1,6,4,7] &nbsp;·&nbsp; no sorting required",
+    "complexity": "**O(n)** time, **O(1)** space — no sort at all. The swap is safe because a value that must move right is too big for a valley (or too small for a peak), which makes it exactly what the previous comparison wanted on its other side."
+  },
+  {
     "topic": "Stacks",
     "title": "Asteroid Collision",
     "difficulty": "Medium",
@@ -3245,6 +4153,26 @@
   },
   {
     "topic": "Stacks",
+    "title": "Remove K Digits",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 650,
+    "blurb": "To make the smallest number, drop a digit whenever it is larger than the one after it — that peak is exactly what inflates the value. A monotonic stack does it in one pass.",
+    "legend": [
+      [
+        "kept",
+        "found"
+      ],
+      [
+        "dropped",
+        "pointer-r"
+      ]
+    ],
+    "footer": "\"1432219\", k = 3 &nbsp;·&nbsp; answer: 1219",
+    "complexity": "**O(n)** time — each digit is pushed once and popped at most once — and **O(n)** space. If removals remain at the end the kept digits are already ascending, so the leftovers come off the *back*."
+  },
+  {
+    "topic": "Stacks",
     "title": "Simplify Path",
     "difficulty": "Medium",
     "renderer": "stack",
@@ -3306,6 +4234,26 @@
     ],
     "footer": "needle \"ababd\" in \"ababcabcabababd\" &nbsp;·&nbsp; answer: 10",
     "complexity": "**O(|h| + |p|)** time, **O(|p|)** space. The haystack pointer only moves forward, and total fallback is bounded by total advance — that is the whole gain over the naïve O(|h|·|p|) scan."
+  },
+  {
+    "topic": "Strings",
+    "title": "Group Shifted Strings",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 650,
+    "blurb": "Two strings belong together when one is a rotation of the other through the alphabet. Shifting each word so it starts at <code>'a'</code> turns that into plain string equality, which a map groups directly.",
+    "legend": [
+      [
+        "joins an existing group",
+        "found"
+      ],
+      [
+        "starts a new group",
+        "current"
+      ]
+    ],
+    "footer": "abc, bcd, acef, xyz, az, ba, a, z &nbsp;·&nbsp; 4 families",
+    "complexity": "**O(total characters)** time and space. The `+26` before the modulo matters — without it a letter before the first produces a negative index and a garbage character."
   },
   {
     "topic": "Strings",
@@ -3573,6 +4521,26 @@
   },
   {
     "topic": "Trees",
+    "title": "Construct Binary Tree from Preorder and Inorder",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 650,
+    "blurb": "Preorder hands you the root first; inorder tells you how many nodes sit to its left. That split is enough to recurse — the next preorder values build the left subtree, then the right.",
+    "legend": [
+      [
+        "node being placed",
+        "current"
+      ],
+      [
+        "placed",
+        "found"
+      ]
+    ],
+    "footer": "preorder 3 9 1 2 20 15 7, inorder 1 9 2 3 15 20 7 &nbsp;·&nbsp; one 7-node tree",
+    "complexity": "**O(n)** with an inorder index map (**O(n²)** if the split point is searched), **O(n)** space. The preorder cursor is shared across the whole recursion and only moves forward."
+  },
+  {
+    "topic": "Trees",
     "title": "Diameter of Binary Tree",
     "difficulty": "Easy",
     "renderer": "tree",
@@ -3785,6 +4753,26 @@
   },
   {
     "topic": "Trees",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "renderer": "tree",
+    "speed": 600,
+    "blurb": "A preorder walk that writes an explicit marker for every <em>missing</em> child is enough to rebuild the tree uniquely — which is why one traversal suffices here when normally it would not.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "written / rebuilt",
+        "found"
+      ]
+    ],
+    "footer": "1 / (2, 3) / (4, 5) &nbsp;·&nbsp; encodes as 1,2,#,#,3,4,#,#,5,#,#",
+    "complexity": "**O(n)** to serialize and **O(n)** to rebuild, **O(n)** space. Without the null markers, preorder alone cannot distinguish a left-only chain from a right-only one."
+  },
+  {
+    "topic": "Trees",
     "title": "Symmetric Tree",
     "difficulty": "Easy",
     "renderer": "tree",
@@ -3833,6 +4821,26 @@
   },
   {
     "topic": "Tries",
+    "title": "Design Add and Search Words",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 600,
+    "blurb": "A trie where <code>.</code> matches any single letter. That turns a lookup into a small search: at a dot every child must be tried, and the first branch reaching the end wins.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "path tried",
+        "found"
+      ]
+    ],
+    "footer": "bad, dad, mad, bat &nbsp;·&nbsp; search \"pad\" fails, \".ad\" matches",
+    "complexity": "**O(L)** for a literal word, **O(26^d · L)** worst case with d wildcards, **O(total characters)** space. A query with no dots costs exactly as much as an ordinary trie lookup."
+  },
+  {
+    "topic": "Tries",
     "title": "Insert and Search",
     "difficulty": "Medium",
     "renderer": "tree",
@@ -3854,6 +4862,46 @@
     ],
     "footer": "O(L) insert and search, where L is the word length.",
     "complexity": "**O(L)** time per insert or search, independent of the number of stored words. **O(total characters)** space, reduced by shared prefixes."
+  },
+  {
+    "topic": "Tries",
+    "title": "Longest Word in Dictionary",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "A word qualifies only if <em>every one of its prefixes</em> is also a word — which in a trie is \"a root path where every node is marked\". A DFS that refuses to pass an unmarked node answers it directly.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "qualifying path",
+        "found"
+      ]
+    ],
+    "footer": "w, wo, wor, worl, world, a, ap, appl, banana &nbsp;·&nbsp; answer: \"world\"",
+    "complexity": "**O(total characters)** time and space. Ties go to the lexicographically smaller word, which is why the comparison is length first, then the string."
+  },
+  {
+    "topic": "Tries",
+    "title": "Word Search II",
+    "difficulty": "Hard",
+    "renderer": "tree",
+    "speed": 450,
+    "blurb": "Backtracking over the board guided by a trie of all the words at once. The moment the current prefix leaves the trie, that whole branch of the board search is abandoned.",
+    "legend": [
+      [
+        "current trie node",
+        "current"
+      ],
+      [
+        "prefix path",
+        "found"
+      ]
+    ],
+    "footer": "3×3 board, 4 candidate words &nbsp;·&nbsp; found: oath, oat, tan",
+    "complexity": "**O(R·C·4^L)** worst case, but the trie prunes nearly all of it; **O(total characters)** space. Clearing a word's flag after a hit stops it being reported from two starting cells."
   },
   {
     "topic": "Two Pointers",
@@ -4006,6 +5054,26 @@
   },
   {
     "topic": "Two Pointers",
+    "title": "Remove Duplicates from Sorted Array II",
+    "difficulty": "Medium",
+    "renderer": "array",
+    "speed": 650,
+    "blurb": "At most two copies of each value. Because the array is sorted the test is purely local: keep <code>a[i]</code> when the slot two places back <em>in the output</em> differs from it.",
+    "legend": [
+      [
+        "compared",
+        "pointer-m"
+      ],
+      [
+        "written",
+        "current"
+      ]
+    ],
+    "footer": "[1,1,1,2,2,3,3,3,3,4] &nbsp;·&nbsp; k = 7",
+    "complexity": "**O(n)** time, **O(1)** space. The comparison is against the *output* `a[k-2]`, not the input `a[i-2]` — using the input breaks as soon as anything has been dropped."
+  },
+  {
+    "topic": "Two Pointers",
     "title": "Sort Array By Parity",
     "difficulty": "Easy",
     "renderer": "array",
@@ -4079,6 +5147,30 @@
   },
   {
     "topic": "Union Find",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 700,
+    "blurb": "Two accounts belong to the same person when they share any email, so union each account with the ones it overlaps. The groups that come out are the merged identities.",
+    "legend": [
+      [
+        "merged",
+        "found"
+      ],
+      [
+        "being examined",
+        "current"
+      ],
+      [
+        "already together",
+        "pointer-r"
+      ]
+    ],
+    "footer": "6 accounts, labels are name:emails &nbsp;·&nbsp; 2 real people",
+    "complexity": "**O(A·L)** to find the shared addresses, then near-linear unions. A shared *name* merges nothing — only a shared email does, and two different people may share a name. That is the trap."
+  },
+  {
+    "topic": "Union Find",
     "title": "Connected Components",
     "difficulty": "Medium",
     "renderer": "graph",
@@ -4103,6 +5195,30 @@
   },
   {
     "topic": "Union Find",
+    "title": "Number of Provinces",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 650,
+    "blurb": "Union every connected pair; the number of provinces is the number of roots left. Union by size keeps the trees shallow, so <code>find</code> is effectively constant time.",
+    "legend": [
+      [
+        "merged",
+        "found"
+      ],
+      [
+        "being examined",
+        "current"
+      ],
+      [
+        "already joined",
+        "pointer-r"
+      ]
+    ],
+    "footer": "7 nodes, 6 edges &nbsp;·&nbsp; 3 provinces (labels are node→root)",
+    "complexity": "Near **O(M)** with union by size — the inverse-Ackermann factor never exceeds 5 for any realistic input — and **O(N)** space. Attaching the *smaller* tree under the larger is what bounds the depth."
+  },
+  {
+    "topic": "Union Find",
     "title": "Redundant Connection",
     "difficulty": "Medium",
     "renderer": "graph",
@@ -4120,5 +5236,29 @@
     ],
     "footer": "Near O(1) amortised per edge.",
     "complexity": "**O(n·α(n))** overall - effectively linear. **O(n)** space for the parent array."
+  },
+  {
+    "topic": "Union Find",
+    "title": "Satisfiability of Equality Equations",
+    "difficulty": "Medium",
+    "renderer": "graph",
+    "speed": 700,
+    "blurb": "Process every <code>==</code> first, merging variables into groups. Then each <code>!=</code> is a one-line check: if its two sides landed in the same group, the system contradicts itself.",
+    "legend": [
+      [
+        "merged",
+        "found"
+      ],
+      [
+        "being examined",
+        "current"
+      ],
+      [
+        "contradiction",
+        "pointer-r"
+      ]
+    ],
+    "footer": "a=b, b=c, d=e, a≠d, c=f, f≠a &nbsp;·&nbsp; unsatisfiable",
+    "complexity": "Near-linear in the number of equations, **O(variables)** space. The two passes cannot be interleaved — checking a `!=` before all the `==` are merged can pass something a later merge contradicts."
   }
 ]

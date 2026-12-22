@@ -1,0 +1,15 @@
+{
+  "init": {"nodes":[{"id":0,"label":"*","parent":-1},{"id":1,"label":"b","parent":0},{"id":2,"label":"a","parent":1},{"id":3,"label":"d.","parent":2},{"id":4,"label":"d","parent":0},{"id":5,"label":"a","parent":4},{"id":6,"label":"d.","parent":5},{"id":7,"label":"m","parent":0},{"id":8,"label":"a","parent":7},{"id":9,"label":"d.","parent":8},{"id":10,"label":"t.","parent":2}]},
+  "steps": [
+    {"marks":{"is-visited":[],"is-current":[0]},"panels":{"query":"pad","result":"searching"},"note":"added bad, dad, mad, bat - now search \"pad\""},
+    {"marks":{"is-visited":[],"is-current":[0]},"panels":{"query":"pad","result":"searching"},"note":"no child 'p' here - this branch is dead"},
+    {"marks":{"is-visited":[],"is-current":[0]},"panels":{"query":"pad","result":"searching"},"note":"\"pad\" is not in the structure"},
+    {"marks":{"is-visited":[],"is-current":[0]},"panels":{"query":".ad","result":"searching"},"note":"now search \".ad\" - the dot matches any one letter"},
+    {"marks":{"is-visited":[],"is-current":[0]},"panels":{"query":".ad","result":"searching"},"note":"'.' is a wildcard - every child has to be tried"},
+    {"marks":{"is-visited":[1],"is-current":[1]},"panels":{"query":".ad","result":"searching"},"note":"try 'b' for the wildcard"},
+    {"marks":{"is-visited":[1,2],"is-current":[2]},"panels":{"query":".ad","result":"searching"},"note":"'a' matches exactly - descend"},
+    {"marks":{"is-visited":[1,2,3],"is-current":[3]},"panels":{"query":".ad","result":"searching"},"note":"'d' matches exactly - descend"},
+    {"marks":{"is-visited":[1,2,3],"is-current":[3]},"panels":{"query":".ad","result":"found"},"note":"end of the query and this node is a complete word - match"},
+    {"marks":{"is-visited":[1,2,3],"is-current":[0]},"panels":{"query":".ad","result":"found"},"note":"\".ad\" matched"}
+  ]
+}

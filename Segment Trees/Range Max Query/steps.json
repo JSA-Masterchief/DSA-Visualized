@@ -1,0 +1,17 @@
+{
+  "init": {"nodes":[{"id":0,"label":"9","parent":-1,"side":""},{"id":1,"label":"9","parent":0,"side":"L"},{"id":2,"label":"7","parent":1,"side":"L"},{"id":3,"label":"3","parent":2,"side":"L"},{"id":4,"label":"7","parent":2,"side":"R"},{"id":5,"label":"9","parent":1,"side":"R"},{"id":6,"label":"2","parent":5,"side":"L"},{"id":7,"label":"9","parent":5,"side":"R"},{"id":8,"label":"8","parent":0,"side":"R"},{"id":9,"label":"4","parent":8,"side":"L"},{"id":10,"label":"4","parent":9,"side":"L"},{"id":11,"label":"1","parent":9,"side":"R"},{"id":12,"label":"8","parent":8,"side":"R"},{"id":13,"label":"8","parent":12,"side":"L"},{"id":14,"label":"5","parent":12,"side":"R"}]},
+  "answer": 9,
+  "steps": [
+    {"marks":{"is-found":[],"is-current":[]},"panels":{"status":"built"},"note":"array 3 7 2 9 4 1 8 5 - each node holds the maximum of its own range"},
+    {"marks":{"is-found":[],"is-current":[0]},"panels":{"status":"descending"},"note":"[0,7] is only partly inside - split and ask both children"},
+    {"marks":{"is-found":[],"is-current":[1]},"panels":{"status":"descending"},"note":"[0,3] is only partly inside - split and ask both children"},
+    {"marks":{"is-found":[],"is-dim":[2]},"panels":{"status":"skipping"},"note":"[0,1] does not overlap the query - skip it and everything under it"},
+    {"marks":{"is-found":[5],"is-found":[5]},"panels":{"status":"covered"},"note":"[2,3] lies entirely inside the query - take its max, 9, without descending"},
+    {"marks":{"is-found":[5],"is-current":[8]},"panels":{"status":"descending"},"note":"[4,7] is only partly inside - split and ask both children"},
+    {"marks":{"is-found":[5,9],"is-found":[9]},"panels":{"status":"covered"},"note":"[4,5] lies entirely inside the query - take its max, 4, without descending"},
+    {"marks":{"is-found":[5,9],"is-current":[12]},"panels":{"status":"descending"},"note":"[6,7] is only partly inside - split and ask both children"},
+    {"marks":{"is-found":[5,9,13],"is-found":[13]},"panels":{"status":"covered"},"note":"[6,6] lies entirely inside the query - take its max, 8, without descending"},
+    {"marks":{"is-found":[5,9,13],"is-dim":[14]},"panels":{"status":"skipping"},"note":"[7,7] does not overlap the query - skip it and everything under it"},
+    {"marks":{"is-found":[5,9,13],"is-current":[]},"panels":{"status":"done"},"note":"max over indices 2..6 = 9, from 3 fully covered node(s)"}
+  ]
+}

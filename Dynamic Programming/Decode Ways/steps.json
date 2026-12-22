@@ -1,0 +1,12 @@
+{
+  "init": {"rows":1,"cols":5,"colLabels":["empty","2","2","6","1"]},
+  "answer": 3,
+  "steps": [
+    {"cells":[1,null,null,null,null],"marks":{"is-compare":[],"is-current":[0]},"panels":{"string":"2261","rule":"A=1 ... Z=26, and '0' alone decodes to nothing"},"note":"dp[0] = 1 - the empty prefix has exactly one decoding, the empty one"},
+    {"cells":[1,1,null,null,null],"marks":{"is-compare":[0],"is-current":[1]},"panels":{"string":"2261","rule":"A=1 ... Z=26, and '0' alone decodes to nothing"},"note":"'2' stands alone, so every decoding of the first 0 extends: +1 - dp[1] = 1"},
+    {"cells":[1,1,2,null,null],"marks":{"is-compare":[1,0],"is-current":[2]},"panels":{"string":"2261","rule":"A=1 ... Z=26, and '0' alone decodes to nothing"},"note":"'2' stands alone, so every decoding of the first 1 extends: +1; \"22\" = 22 is a valid letter, so +1 more - dp[2] = 2"},
+    {"cells":[1,1,2,3,null],"marks":{"is-compare":[2,1],"is-current":[3]},"panels":{"string":"2261","rule":"A=1 ... Z=26, and '0' alone decodes to nothing"},"note":"'6' stands alone, so every decoding of the first 2 extends: +2; \"26\" = 26 is a valid letter, so +1 more - dp[3] = 3"},
+    {"cells":[1,1,2,3,3],"marks":{"is-compare":[3],"is-current":[4]},"panels":{"string":"2261","rule":"A=1 ... Z=26, and '0' alone decodes to nothing"},"note":"'1' stands alone, so every decoding of the first 3 extends: +3; \"61\" = 61 is outside 10..26, so it cannot pair - dp[4] = 3"},
+    {"cells":[1,1,2,3,3],"marks":{"is-compare":[],"is-current":[4]},"panels":{"string":"2261","rule":"A=1 ... Z=26, and '0' alone decodes to nothing"},"note":"dp[4] = 3 ways to decode \"2261\""}
+  ]
+}

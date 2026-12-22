@@ -1,0 +1,17 @@
+{
+  "init": {"array":[7,1,5,3,6,4,8]},
+  "answer": 11,
+  "steps": [
+    {"action":"visit","index":0,"note":"unlimited trades allowed - so every rise can be taken on its own"},
+    {"action":"compare","indices":[0,1],"note":"day 0 = 7, day 1 = 1 - no rise, sit this one out"},
+    {"action":"compare","indices":[1,2],"note":"day 1 = 1, day 2 = 5 - a rise of 4, take it"},
+    {"action":"lock","indices":[1,2],"note":"profit so far: 4"},
+    {"action":"compare","indices":[2,3],"note":"day 2 = 5, day 3 = 3 - no rise, sit this one out"},
+    {"action":"compare","indices":[3,4],"note":"day 3 = 3, day 4 = 6 - a rise of 3, take it"},
+    {"action":"lock","indices":[3,4],"note":"profit so far: 7"},
+    {"action":"compare","indices":[4,5],"note":"day 4 = 6, day 5 = 4 - no rise, sit this one out"},
+    {"action":"compare","indices":[5,6],"note":"day 5 = 4, day 6 = 8 - a rise of 4, take it"},
+    {"action":"lock","indices":[5,6],"note":"profit so far: 11"},
+    {"action":"lock","indices":[],"note":"total profit 11 - buying and selling on consecutive days gives the same total as holding through a longer climb"}
+  ]
+}

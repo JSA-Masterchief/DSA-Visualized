@@ -1,0 +1,18 @@
+{
+  "init": {"width":8},
+  "steps": [
+    {"rows":[{"label":"n","bits":"00010000","value":16}],"marks":{},"panels":{"verdict":"testing"},"note":"test 16: a power of two has exactly one bit set"},
+    {"rows":[{"label":"n","bits":"00010000","value":16},{"label":"n - 1","bits":"00001111","value":15}],"marks":{},"panels":{"verdict":"testing"},"note":"16 - 1 = 15 - subtracting 1 clears the lowest set bit and sets everything below it"},
+    {"rows":[{"label":"n","bits":"00010000","value":16},{"label":"n - 1","bits":"00001111","value":15},{"label":"n & (n-1)","bits":"00000000","value":0,"cls":"is-result"}],"marks":{},"panels":{"verdict":"yes"},"note":"n & (n-1) = 0 - nothing left, so there was only one bit: 16 is a power of two"},
+    {"rows":[{"label":"n","bits":"00011000","value":24}],"marks":{},"panels":{"verdict":"testing"},"note":"test 24: a power of two has exactly one bit set"},
+    {"rows":[{"label":"n","bits":"00011000","value":24},{"label":"n - 1","bits":"00010111","value":23}],"marks":{},"panels":{"verdict":"testing"},"note":"24 - 1 = 23 - subtracting 1 clears the lowest set bit and sets everything below it"},
+    {"rows":[{"label":"n","bits":"00011000","value":24},{"label":"n - 1","bits":"00010111","value":23},{"label":"n & (n-1)","bits":"00010000","value":16,"cls":"is-result"}],"marks":{},"panels":{"verdict":"no"},"note":"n & (n-1) = 16 - bits remain, so there was more than one: 24 is not a power of two"},
+    {"rows":[{"label":"n","bits":"00000001","value":1}],"marks":{},"panels":{"verdict":"testing"},"note":"test 1: a power of two has exactly one bit set"},
+    {"rows":[{"label":"n","bits":"00000001","value":1},{"label":"n - 1","bits":"00000000","value":0}],"marks":{},"panels":{"verdict":"testing"},"note":"1 - 1 = 0 - subtracting 1 clears the lowest set bit and sets everything below it"},
+    {"rows":[{"label":"n","bits":"00000001","value":1},{"label":"n - 1","bits":"00000000","value":0},{"label":"n & (n-1)","bits":"00000000","value":0,"cls":"is-result"}],"marks":{},"panels":{"verdict":"yes"},"note":"n & (n-1) = 0 - nothing left, so there was only one bit: 1 is a power of two"},
+    {"rows":[{"label":"n","bits":"00000000","value":0}],"marks":{},"panels":{"verdict":"no"},"note":"0 is not positive - no power of two is, so reject it before the bit trick"},
+    {"rows":[{"label":"n","bits":"01000000","value":64}],"marks":{},"panels":{"verdict":"testing"},"note":"test 64: a power of two has exactly one bit set"},
+    {"rows":[{"label":"n","bits":"01000000","value":64},{"label":"n - 1","bits":"00111111","value":63}],"marks":{},"panels":{"verdict":"testing"},"note":"64 - 1 = 63 - subtracting 1 clears the lowest set bit and sets everything below it"},
+    {"rows":[{"label":"n","bits":"01000000","value":64},{"label":"n - 1","bits":"00111111","value":63},{"label":"n & (n-1)","bits":"00000000","value":0,"cls":"is-result"}],"marks":{},"panels":{"verdict":"yes"},"note":"n & (n-1) = 0 - nothing left, so there was only one bit: 64 is a power of two"}
+  ]
+}

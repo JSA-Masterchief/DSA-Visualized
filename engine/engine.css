@@ -459,6 +459,8 @@ input[type="range"] { flex: 1; accent-color: var(--pointer-m); background: trans
   transition: background .2s, border-color .2s;
 }
 .iv-bar.is-current { border-color: var(--current); background: rgba(167,139,250,0.18); }
+.iv-bar.is-done    { border-color: var(--found); background: rgba(107,230,117,0.16); }
+.iv-bar.is-bad     { border-color: var(--pointer-r); background: rgba(244,91,105,0.16); }
 .iv-bar.is-merged  { border-color: var(--found); background: rgba(107,230,117,0.16); }
 .iv-bar.is-dropped { border-color: var(--pointer-r); background: rgba(244,91,105,0.12); opacity: .55; }
 .iv-axis { position: relative; height: 18px; margin-top: 8px; border-top: 1px solid var(--line); }

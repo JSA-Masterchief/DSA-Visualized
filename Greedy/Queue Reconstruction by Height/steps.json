@@ -1,0 +1,13 @@
+{
+  "init": {"input":["7,0","7,1","6,1","5,0","5,2","4,4"],"stackLabel":"queue so far"},
+  "steps": [
+    {"stack":[],"marks":{"is-current":[]},"panels":{"queue":[],"placed":0},"note":"sorted tallest first; for the tallest placed so far, k is simply the index to insert at"},
+    {"stack":["[7,0]"],"marks":{"is-ok":[0]},"panels":{"queue":["[7,0]"],"placed":1},"note":"person of height 7 needs 0 taller-or-equal people in front - everyone already in the queue is at least that tall, so insert at index 0"},
+    {"stack":["[7,0]","[7,1]"],"marks":{"is-ok":[1]},"panels":{"queue":["[7,0]","[7,1]"],"placed":2},"note":"person of height 7 needs 1 taller-or-equal people in front - everyone already in the queue is at least that tall, so insert at index 1"},
+    {"stack":["[7,0]","[6,1]","[7,1]"],"marks":{"is-ok":[2]},"panels":{"queue":["[7,0]","[6,1]","[7,1]"],"placed":3},"note":"person of height 6 needs 1 taller-or-equal people in front - everyone already in the queue is at least that tall, so insert at index 1"},
+    {"stack":["[5,0]","[7,0]","[6,1]","[7,1]"],"marks":{"is-ok":[3]},"panels":{"queue":["[5,0]","[7,0]","[6,1]","[7,1]"],"placed":4},"note":"person of height 5 needs 0 taller-or-equal people in front - everyone already in the queue is at least that tall, so insert at index 0"},
+    {"stack":["[5,0]","[7,0]","[5,2]","[6,1]","[7,1]"],"marks":{"is-ok":[4]},"panels":{"queue":["[5,0]","[7,0]","[5,2]","[6,1]","[7,1]"],"placed":5},"note":"person of height 5 needs 2 taller-or-equal people in front - everyone already in the queue is at least that tall, so insert at index 2"},
+    {"stack":["[5,0]","[7,0]","[5,2]","[6,1]","[4,4]","[7,1]"],"marks":{"is-ok":[5]},"panels":{"queue":["[5,0]","[7,0]","[5,2]","[6,1]","[4,4]","[7,1]"],"placed":6},"note":"person of height 4 needs 4 taller-or-equal people in front - everyone already in the queue is at least that tall, so insert at index 4"},
+    {"stack":["[5,0]","[7,0]","[5,2]","[6,1]","[4,4]","[7,1]"],"marks":{"is-current":[]},"panels":{"queue":["[5,0]","[7,0]","[5,2]","[6,1]","[4,4]","[7,1]"],"placed":6},"note":"every later insert is strictly shorter, so it never changes an earlier person's count"}
+  ]
+}

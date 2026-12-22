@@ -1,0 +1,18 @@
+{
+  "init": {"input":["1","4","3","2","2","1","9"],"stackLabel":"digits kept"},
+  "answer": "1219",
+  "steps": [
+    {"stack":[],"marks":{"is-current":[]},"panels":{"kept":"(empty)","removals left":3},"note":"remove 3 digits to make the smallest number - a digit bigger than the one after it is what inflates the value"},
+    {"stack":["1"],"marks":{"is-ok":[0]},"panels":{"kept":"1","removals left":3},"note":"keep '1' - current prefix \"1\""},
+    {"stack":["1","4"],"marks":{"is-ok":[1]},"panels":{"kept":"14","removals left":3},"note":"keep '4' - current prefix \"14\""},
+    {"stack":["1"],"marks":{"is-bad":[2]},"panels":{"kept":"1","removals left":2},"note":"'4' is bigger than the next digit '3' - dropping it makes the number smaller, 2 removals left"},
+    {"stack":["1","3"],"marks":{"is-ok":[2]},"panels":{"kept":"13","removals left":2},"note":"keep '3' - current prefix \"13\""},
+    {"stack":["1"],"marks":{"is-bad":[3]},"panels":{"kept":"1","removals left":1},"note":"'3' is bigger than the next digit '2' - dropping it makes the number smaller, 1 removals left"},
+    {"stack":["1","2"],"marks":{"is-ok":[3]},"panels":{"kept":"12","removals left":1},"note":"keep '2' - current prefix \"12\""},
+    {"stack":["1","2","2"],"marks":{"is-ok":[4]},"panels":{"kept":"122","removals left":1},"note":"keep '2' - current prefix \"122\""},
+    {"stack":["1","2"],"marks":{"is-bad":[5]},"panels":{"kept":"12","removals left":0},"note":"'2' is bigger than the next digit '1' - dropping it makes the number smaller, 0 removals left"},
+    {"stack":["1","2","1"],"marks":{"is-ok":[5]},"panels":{"kept":"121","removals left":0},"note":"keep '1' - current prefix \"121\""},
+    {"stack":["1","2","1","9"],"marks":{"is-ok":[6]},"panels":{"kept":"1219","removals left":0},"note":"keep '9' - current prefix \"1219\""},
+    {"stack":["1","2","1","9"],"marks":{"is-current":[]},"panels":{"kept":"1219","removals left":0},"note":"smallest result: 1219"}
+  ]
+}

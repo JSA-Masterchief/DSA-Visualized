@@ -14,6 +14,11 @@
           "thumb": "binarysearch"
         },
         {
+          "id": "Find All Numbers Disappeared in an Array",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Find Minimum in Rotated Sorted Array",
           "difficulty": "Medium",
           "thumb": "default"
@@ -26,6 +31,16 @@
         {
           "id": "First Missing Positive",
           "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Game of Life",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Insert Delete GetRandom O(1)",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {
@@ -141,6 +156,11 @@
         {
           "id": "Find the Index of the First Occurrence",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Group Shifted Strings",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {
@@ -329,6 +349,11 @@
           "thumb": "default"
         },
         {
+          "id": "Remove K Digits",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Simplify Path",
           "difficulty": "Medium",
           "thumb": "default"
@@ -364,6 +389,11 @@
           "thumb": "default"
         },
         {
+          "id": "Number of Recent Calls",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Sliding Window Maximum",
           "difficulty": "Hard",
           "thumb": "default"
@@ -378,6 +408,11 @@
     {
       "id": "Hash Maps",
       "problems": [
+        {
+          "id": "4Sum II",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Contains Duplicate",
           "difficulty": "Easy",
@@ -417,6 +452,11 @@
           "id": "Valid Sudoku",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Word Pattern",
+          "difficulty": "Easy",
+          "thumb": "default"
         }
       ]
     },
@@ -440,6 +480,11 @@
         },
         {
           "id": "Longest Substring Without Repeating Characters",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Longest Substring with At Most K Distinct",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -504,6 +549,11 @@
           "thumb": "default"
         },
         {
+          "id": "Remove Duplicates from Sorted Array II",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Sort Array By Parity",
           "difficulty": "Easy",
           "thumb": "default"
@@ -536,6 +586,11 @@
         {
           "id": "Find Pivot Index",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Maximum Size Subarray Sum Equals k",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {
@@ -607,6 +662,11 @@
           "id": "Sort Colors",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Wiggle Sort",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
@@ -621,6 +681,11 @@
         {
           "id": "Fibonacci Call Tree",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "K-th Symbol in Grammar",
+          "difficulty": "Medium",
           "thumb": "default"
         },
         {
@@ -699,6 +764,11 @@
           "thumb": "default"
         },
         {
+          "id": "Construct Binary Tree from Preorder and Inorder",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Diameter of Binary Tree",
           "difficulty": "Easy",
           "thumb": "default"
@@ -744,6 +814,11 @@
           "thumb": "default"
         },
         {
+          "id": "Serialize and Deserialize Binary Tree",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
           "id": "Symmetric Tree",
           "difficulty": "Easy",
           "thumb": "default"
@@ -776,6 +851,11 @@
         {
           "id": "Lowest Common Ancestor",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Range Sum of BST",
+          "difficulty": "Easy",
           "thumb": "default"
         },
         {
@@ -822,12 +902,22 @@
           "id": "Merge K Sorted Lists",
           "difficulty": "Hard",
           "thumb": "default"
+        },
+        {
+          "id": "Reorganize String",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
     {
       "id": "Graphs",
       "problems": [
+        {
+          "id": "Bellman-Ford",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
         {
           "id": "Breadth-First Search",
           "difficulty": "Medium",
@@ -854,13 +944,38 @@
           "thumb": "default"
         },
         {
+          "id": "Flood Fill",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Number of Islands",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Pacific Atlantic Water Flow",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
           "id": "Rotting Oranges",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Surrounded Regions",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Topological Sort",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Word Ladder",
+          "difficulty": "Hard",
           "thumb": "default"
         }
       ]
@@ -874,8 +989,23 @@
           "thumb": "default"
         },
         {
+          "id": "Design Add and Search Words",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Insert and Search",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Longest Word in Dictionary",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Word Search II",
+          "difficulty": "Hard",
           "thumb": "default"
         }
       ]
@@ -885,6 +1015,11 @@
       "problems": [
         {
           "id": "0-1 Knapsack",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Best Time to Buy and Sell Stock II",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -899,12 +1034,22 @@
           "thumb": "default"
         },
         {
+          "id": "Decode Ways",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Edit Distance",
           "difficulty": "Hard",
           "thumb": "default"
         },
         {
           "id": "House Robber",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Jump Game II",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -919,6 +1064,16 @@
           "thumb": "default"
         },
         {
+          "id": "Longest Palindromic Subsequence",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Longest Palindromic Substring DP",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Maximum Product Subarray",
           "difficulty": "Medium",
           "thumb": "default"
@@ -929,12 +1084,37 @@
           "thumb": "default"
         },
         {
+          "id": "Minimum Path Sum",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Partition Equal Subset Sum",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
+          "id": "Perfect Squares",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Target Sum",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Triangle",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Unique Paths",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Unique Paths II",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -948,6 +1128,21 @@
     {
       "id": "Greedy",
       "problems": [
+        {
+          "id": "Boats to Save People",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Candy",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Car Pooling",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Gas Station",
           "difficulty": "Medium",
@@ -969,7 +1164,17 @@
           "thumb": "default"
         },
         {
+          "id": "Minimum Number of Arrows",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Non-overlapping Intervals",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Queue Reconstruction by Height",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -979,12 +1184,27 @@
       "id": "Bit Manipulation",
       "problems": [
         {
+          "id": "Bitwise AND of Numbers Range",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Counting Bits",
           "difficulty": "Easy",
           "thumb": "default"
         },
         {
+          "id": "Missing Number",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Number of 1 Bits",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Power of Two",
           "difficulty": "Easy",
           "thumb": "default"
         },
@@ -997,12 +1217,27 @@
           "id": "Single Number",
           "difficulty": "Easy",
           "thumb": "default"
+        },
+        {
+          "id": "Sum of Two Integers",
+          "difficulty": "Medium",
+          "thumb": "default"
         }
       ]
     },
     {
       "id": "Segment Trees",
       "problems": [
+        {
+          "id": "Lazy Propagation",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Range Max Query",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Range Minimum Query",
           "difficulty": "Hard",
@@ -1024,8 +1259,18 @@
           "thumb": "default"
         },
         {
+          "id": "Count of Smaller Numbers After Self",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
           "id": "Prefix Sums",
           "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Range Update Point Query",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -1034,12 +1279,27 @@
       "id": "Union Find",
       "problems": [
         {
+          "id": "Accounts Merge",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Connected Components",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
+          "id": "Number of Provinces",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Redundant Connection",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Satisfiability of Equality Equations",
           "difficulty": "Medium",
           "thumb": "default"
         }
@@ -1050,6 +1310,16 @@
       "problems": [
         {
           "id": "Convex Hull",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
+          "id": "Line Segment Intersection",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Max Points on a Line",
           "difficulty": "Hard",
           "thumb": "default"
         },

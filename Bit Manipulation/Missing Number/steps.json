@@ -1,0 +1,20 @@
+{
+  "init": {"width":4},
+  "answer": 4,
+  "steps": [
+    {"rows":[{"label":"n = 6","bits":"0110","value":6},{"label":"running xor","bits":"0110","value":6,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"seed with n = 6, the one index the array does not have"},
+    {"rows":[{"label":"index 0","bits":"0000","value":0},{"label":"running xor","bits":"0110","value":6,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in index 0"},
+    {"rows":[{"label":"value 3","bits":"0011","value":3},{"label":"running xor","bits":"0101","value":5,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in value 3 - anything that appears as both an index and a value now cancels out"},
+    {"rows":[{"label":"index 1","bits":"0001","value":1},{"label":"running xor","bits":"0100","value":4,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in index 1"},
+    {"rows":[{"label":"value 0","bits":"0000","value":0},{"label":"running xor","bits":"0100","value":4,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in value 0 - anything that appears as both an index and a value now cancels out"},
+    {"rows":[{"label":"index 2","bits":"0010","value":2},{"label":"running xor","bits":"0110","value":6,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in index 2"},
+    {"rows":[{"label":"value 1","bits":"0001","value":1},{"label":"running xor","bits":"0111","value":7,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in value 1 - anything that appears as both an index and a value now cancels out"},
+    {"rows":[{"label":"index 3","bits":"0011","value":3},{"label":"running xor","bits":"0100","value":4,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in index 3"},
+    {"rows":[{"label":"value 5","bits":"0101","value":5},{"label":"running xor","bits":"0001","value":1,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in value 5 - anything that appears as both an index and a value now cancels out"},
+    {"rows":[{"label":"index 4","bits":"0100","value":4},{"label":"running xor","bits":"0101","value":5,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in index 4"},
+    {"rows":[{"label":"value 2","bits":"0010","value":2},{"label":"running xor","bits":"0111","value":7,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in value 2 - anything that appears as both an index and a value now cancels out"},
+    {"rows":[{"label":"index 5","bits":"0101","value":5},{"label":"running xor","bits":"0010","value":2,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in index 5"},
+    {"rows":[{"label":"value 6","bits":"0110","value":6},{"label":"running xor","bits":"0100","value":4,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"fold in value 6 - anything that appears as both an index and a value now cancels out"},
+    {"rows":[{"label":"running xor","bits":"0100","value":4,"cls":"is-result"}],"marks":{},"panels":{"array":"3 0 1 5 2 6","range":"0..6"},"note":"everything paired off except 4 - that is the missing number"}
+  ]
+}

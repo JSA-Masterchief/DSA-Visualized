@@ -1,0 +1,25 @@
+{
+  "init": {"array":[1,1,1,2,2,3,3,3,3,4]},
+  "k": 7,
+  "steps": [
+    {"action":"visit","index":0,"note":"keep at most two of each value; k counts what has been written"},
+    {"action":"compare","indices":[0],"note":"fewer than two values written so far - 1 is always safe to keep"},
+    {"action":"setValue","index":0,"value":1,"note":"write 1 at index 0"},
+    {"action":"compare","indices":[1],"note":"fewer than two values written so far - 1 is always safe to keep"},
+    {"action":"setValue","index":1,"value":1,"note":"write 1 at index 1"},
+    {"action":"compare","indices":[0,2],"note":"compare a[2] = 1 with the output slot two back, which holds 1 - the same, so this would be a third copy"},
+    {"action":"compare","indices":[0,3],"note":"compare a[3] = 2 with the output slot two back, which holds 1 - different, so keep it"},
+    {"action":"setValue","index":2,"value":2,"note":"write 2 at index 2"},
+    {"action":"compare","indices":[1,4],"note":"compare a[4] = 2 with the output slot two back, which holds 1 - different, so keep it"},
+    {"action":"setValue","index":3,"value":2,"note":"write 2 at index 3"},
+    {"action":"compare","indices":[2,5],"note":"compare a[5] = 3 with the output slot two back, which holds 2 - different, so keep it"},
+    {"action":"setValue","index":4,"value":3,"note":"write 3 at index 4"},
+    {"action":"compare","indices":[3,6],"note":"compare a[6] = 3 with the output slot two back, which holds 2 - different, so keep it"},
+    {"action":"setValue","index":5,"value":3,"note":"write 3 at index 5"},
+    {"action":"compare","indices":[4,7],"note":"compare a[7] = 3 with the output slot two back, which holds 3 - the same, so this would be a third copy"},
+    {"action":"compare","indices":[4,8],"note":"compare a[8] = 3 with the output slot two back, which holds 3 - the same, so this would be a third copy"},
+    {"action":"compare","indices":[4,9],"note":"compare a[9] = 4 with the output slot two back, which holds 3 - different, so keep it"},
+    {"action":"setValue","index":6,"value":4,"note":"write 4 at index 6"},
+    {"action":"lock","indices":[],"note":"k = 7 - the first 7 slots hold at most two of each value"}
+  ]
+}
