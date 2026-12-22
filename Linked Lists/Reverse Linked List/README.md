@@ -2,7 +2,7 @@
 
 **Linked Lists · Easy**
 
-Three pointers — `prev`, `curr`, `next` — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows between them turn around, and the ∅ follows the real tail.
+Three pointers — `prev`, `curr`, `next` — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows turn around, and the ∅ follows the real tail.
 
 ## How the animation is produced
 

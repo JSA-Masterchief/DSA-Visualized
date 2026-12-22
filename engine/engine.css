@@ -224,6 +224,14 @@ footer code { color: var(--text); }
 .char.is-current { border-color: var(--current); box-shadow: 0 0 0 1px var(--current) inset; }
 .char.is-ok { border-color: var(--found); background: rgba(107,230,117,0.10); }
 .char.is-bad { border-color: var(--pointer-r); background: rgba(244,91,105,0.12); }
+/* The same mark vocabulary the array boxes use, so a string problem can be
+   re-rendered with a different renderer without renaming its marks. */
+.char.is-compare { border-color: var(--pointer-m); }
+.char.is-window  { border-color: var(--pointer-m); background: rgba(245,165,36,0.10); }
+.char.is-left    { border-color: var(--pointer-l); box-shadow: 0 0 0 1px var(--pointer-l) inset; }
+.char.is-right   { border-color: var(--pointer-r); box-shadow: 0 0 0 1px var(--pointer-r) inset; }
+.char.is-done    { border-color: var(--found); background: rgba(107,230,117,0.07); }
+.char.is-dim     { opacity: .38; }
 
 /* vertical stack */
 .stack-wrap { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; min-height: 180px; justify-content: flex-start; }
@@ -313,10 +321,25 @@ footer code { color: var(--text); }
 .chip-empty { color: var(--dim); font-size: 12px; font-style: italic; align-self: center; }
 
 /* linked list */
-.ll-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.ll-arrow.fwd { color: var(--dim); transform: none; }
-.ll-arrow.rev { color: var(--found); transform: none; }
-.ll-arrow.none { color: #2a3350; }
+.ll-wrap {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  /* headroom for the arcs the SVG layer draws above and below the nodes */
+  padding: 46px 20px 30px; flex-wrap: nowrap;
+  /* scroll sideways for a long list; the arcs fit inside the padding, so
+     clipping vertically costs nothing and keeps a stray scrollbar away */
+  overflow-x: auto; overflow-y: hidden; max-width: 100%;
+}
+.ll-arcs { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.ll-gap { width: 44px; flex: 0 0 44px; }
+.ll-arc { stroke: #6b7694; stroke-width: 1.6; fill: none; transition: stroke .2s; }
+.ll-head { fill: #6b7694; transition: fill .2s; }
+.ll-arc.is-active, .ll-arc.is-new { stroke: var(--current); stroke-width: 2.2; }
+.ll-head.is-active, .ll-head.is-new { fill: var(--current); }
+.ll-arc.is-done { stroke: var(--found); }
+.ll-head.is-done { fill: var(--found); }
+.ll-arc.back { stroke-dasharray: 4 3; }
+.ll-nullmark { fill: var(--dim); font-size: 15px; font-family: inherit; }
+.ll-headlabel { fill: var(--dim); font-size: 11px; letter-spacing: .08em; font-family: inherit; }
 .ll-node.is-prev { border-color: var(--pointer-r); box-shadow: 0 0 0 1px var(--pointer-r) inset; }
 .ll-node.is-next { border-color: var(--pointer-l); box-shadow: 0 0 0 1px var(--pointer-l) inset; }
 .ll-node.is-slow { border-color: var(--pointer-m); box-shadow: 0 0 0 1px var(--pointer-m) inset; }
@@ -363,6 +386,11 @@ footer code { color: var(--text); }
 .tbl-cell.is-done    { border-color: var(--found); background: rgba(107,230,117,0.07); }
 .tbl-cell.is-answer  { border-color: var(--found); background: rgba(107,230,117,0.18); }
 .tbl-cell.is-block   { background: #1b2136; border-color: #2a3350; color: var(--dim); }
+/* Same meanings as on an array box, so a problem can use one vocabulary of
+   mark names whichever renderer it happens to draw with. */
+.tbl-cell.is-compare { border-color: var(--pointer-m); box-shadow: 0 0 0 1px var(--pointer-m) inset; }
+.tbl-cell.is-window  { border-color: var(--pointer-m); background: rgba(245,165,36,0.10); }
+.tbl-cell.is-bad     { border-color: #f2566a; background: rgba(242,86,106,0.12); }
 
 /* bit rows */
 .bits-host { display: flex; flex-direction: column; gap: 10px; }

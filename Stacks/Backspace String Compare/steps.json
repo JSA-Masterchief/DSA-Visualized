@@ -1,0 +1,24 @@
+{
+  "init": {"input":["a","b","#","c","d","#","#","c","|","a","d","#","#","a","b","c","#"],"stackLabel":"typed so far"},
+  "answer": false,
+  "steps": [
+    {"stack":["A: (empty)","B: (empty)"],"marks":{"is-current":[]},"panels":{"A":"(empty)","B":"(empty)"},"note":"'#' is a backspace; | separates the two strings"},
+    {"stack":["A: a","B: (empty)"],"marks":{"is-ok":[0]},"panels":{"A":"a","B":"(empty)"},"note":"A: type 'a' -> \"a\""},
+    {"stack":["A: ab","B: (empty)"],"marks":{"is-ok":[1]},"panels":{"A":"ab","B":"(empty)"},"note":"A: type 'b' -> \"ab\""},
+    {"stack":["A: a","B: (empty)"],"marks":{"is-bad":[2]},"panels":{"A":"a","B":"(empty)"},"note":"A: backspace deletes 'b'"},
+    {"stack":["A: ac","B: (empty)"],"marks":{"is-ok":[3]},"panels":{"A":"ac","B":"(empty)"},"note":"A: type 'c' -> \"ac\""},
+    {"stack":["A: acd","B: (empty)"],"marks":{"is-ok":[4]},"panels":{"A":"acd","B":"(empty)"},"note":"A: type 'd' -> \"acd\""},
+    {"stack":["A: ac","B: (empty)"],"marks":{"is-bad":[5]},"panels":{"A":"ac","B":"(empty)"},"note":"A: backspace deletes 'd'"},
+    {"stack":["A: a","B: (empty)"],"marks":{"is-bad":[6]},"panels":{"A":"a","B":"(empty)"},"note":"A: backspace deletes 'c'"},
+    {"stack":["A: ac","B: (empty)"],"marks":{"is-ok":[7]},"panels":{"A":"ac","B":"(empty)"},"note":"A: type 'c' -> \"ac\""},
+    {"stack":["A: ac","B: a"],"marks":{"is-ok":[9]},"panels":{"A":"ac","B":"a"},"note":"B: type 'a' -> \"a\""},
+    {"stack":["A: ac","B: ad"],"marks":{"is-ok":[10]},"panels":{"A":"ac","B":"ad"},"note":"B: type 'd' -> \"ad\""},
+    {"stack":["A: ac","B: a"],"marks":{"is-bad":[11]},"panels":{"A":"ac","B":"a"},"note":"B: backspace deletes 'd'"},
+    {"stack":["A: ac","B: (empty)"],"marks":{"is-bad":[12]},"panels":{"A":"ac","B":"(empty)"},"note":"B: backspace deletes 'a'"},
+    {"stack":["A: ac","B: a"],"marks":{"is-ok":[13]},"panels":{"A":"ac","B":"a"},"note":"B: type 'a' -> \"a\""},
+    {"stack":["A: ac","B: ab"],"marks":{"is-ok":[14]},"panels":{"A":"ac","B":"ab"},"note":"B: type 'b' -> \"ab\""},
+    {"stack":["A: ac","B: abc"],"marks":{"is-ok":[15]},"panels":{"A":"ac","B":"abc"},"note":"B: type 'c' -> \"abc\""},
+    {"stack":["A: ac","B: ab"],"marks":{"is-bad":[16]},"panels":{"A":"ac","B":"ab"},"note":"B: backspace deletes 'c'"},
+    {"stack":["A: ac","B: ab"],"marks":{"is-current":[]},"panels":{"A":"ac","B":"ab"},"note":"\"ac\" vs \"ab\" - different, false"}
+  ]
+}

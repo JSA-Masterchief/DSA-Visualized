@@ -1,0 +1,10 @@
+{
+  "init": {"vals":[2,4,3,5,6,4,7,0,8,0]},
+  "steps": [
+    {"next":[1,2,-1,4,5,-1,-1,-1,-1,-1],"head":0,"marks":{"is-current":[],"is-done":[],"is-dim":[6,7,8,9]},"panels":{"carry":0,"digits written":0},"note":"digits are stored least significant first - add column by column, left to right"},
+    {"next":[1,2,-1,4,5,-1,-1,-1,-1,-1],"head":0,"marks":{"is-current":[0,3],"is-done":[6],"is-dim":[7,8,9]},"panels":{"carry":0,"digits written":1},"note":"2 + 5 + carry 0 = 7 - write 7, carry 0"},
+    {"next":[1,2,-1,4,5,-1,7,-1,-1,-1],"head":0,"marks":{"is-current":[1,4],"is-done":[7],"is-dim":[8,9]},"panels":{"carry":0,"digits written":2},"note":"4 + 6 + carry 0 = 10 - write 0, carry 1"},
+    {"next":[1,2,-1,4,5,-1,7,8,-1,-1],"head":0,"marks":{"is-current":[2,5],"is-done":[8],"is-dim":[9]},"panels":{"carry":1,"digits written":3},"note":"3 + 4 + carry 1 = 8 - write 8, carry 0"},
+    {"next":[1,2,-1,4,5,-1,7,8,-1,-1],"head":0,"marks":{"is-current":[],"is-done":[],"is-dim":[9]},"panels":{"carry":0,"digits written":3},"note":"no digits and no carry left - the sum list is complete"}
+  ]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Swap Nodes in Pairs — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Relink, don&#x27;t move values. A dummy in front removes the special case for the first pair: prev→b, a→b&#x27;s old next, b→a." />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Linked Lists</a> / Swap Nodes in Pairs
+</div>
+
+<header>
+  <div class="eyebrow">Linked Lists &nbsp;·&nbsp; Medium</div>
+  <h1>Swap Nodes in Pairs</h1>
+  <p class="sub">Relink, don't move values. A dummy in front removes the special case for the first pair: <code>prev→b</code>, <code>a→b</code>'s old next, <code>b→a</code>.</p>
+</header>
+
+<div id="stage" class="free"></div>
+<div id="narration"></div>
+
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--pointer-r)"></span> prev</span>
+  <span><span class="dot" style="background:var(--current)"></span> a</span>
+  <span><span class="dot" style="background:var(--found)"></span> b</span>
+  <span>link being rewritten</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
+</div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  1 → 2 → 3 → 4 → 5 → 6 &nbsp;·&nbsp; becomes 2 → 1 → 4 → 3 → 6 → 5<br/>
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const r = Renderers.list(stage, DATA.init);
+    const engine = new DSAEngine(null, [], {
+      speed: 800,
+      render: r.render,
+      clear: r.clear,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
+  });
+</script>
+
+</body>
+</html>

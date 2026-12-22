@@ -1,0 +1,21 @@
+{
+  "init": {"input":["+5","+10","-5","-12","+8","-8"],"stackLabel":"survivors"},
+  "steps": [
+    {"stack":[],"marks":{"is-current":[]},"panels":{"survivors":0},"note":"positive moves right, negative moves left - only a right-mover already on the stack can be hit"},
+    {"stack":[],"marks":{"is-current":[0]},"panels":{"survivors":0},"note":"5 arrives, heading right"},
+    {"stack":["5"],"marks":{"is-ok":[0]},"panels":{"survivors":1},"note":"5 survives - push it"},
+    {"stack":["5"],"marks":{"is-current":[1]},"panels":{"survivors":1},"note":"10 arrives, heading right"},
+    {"stack":["5","10"],"marks":{"is-ok":[1]},"panels":{"survivors":2},"note":"10 survives - push it"},
+    {"stack":["5","10"],"marks":{"is-current":[2]},"panels":{"survivors":2},"note":"-5 arrives, heading left"},
+    {"stack":["5","10"],"marks":{"is-bad":[2]},"panels":{"survivors":2},"note":"10 is bigger - -5 is destroyed"},
+    {"stack":["5","10"],"marks":{"is-current":[3]},"panels":{"survivors":2},"note":"-12 arrives, heading left"},
+    {"stack":["5"],"marks":{"is-current":[3]},"panels":{"survivors":1},"note":"|-12| beats 10 - the stack top is destroyed"},
+    {"stack":[],"marks":{"is-current":[3]},"panels":{"survivors":0},"note":"|-12| beats 5 - the stack top is destroyed"},
+    {"stack":["-12"],"marks":{"is-ok":[3]},"panels":{"survivors":1},"note":"-12 survives - push it"},
+    {"stack":["-12"],"marks":{"is-current":[4]},"panels":{"survivors":1},"note":"8 arrives, heading right"},
+    {"stack":["-12","8"],"marks":{"is-ok":[4]},"panels":{"survivors":2},"note":"8 survives - push it"},
+    {"stack":["-12","8"],"marks":{"is-current":[5]},"panels":{"survivors":2},"note":"-8 arrives, heading left"},
+    {"stack":["-12"],"marks":{"is-bad":[5]},"panels":{"survivors":1},"note":"equal size - both 8 and -8 are destroyed"},
+    {"stack":["-12"],"marks":{"is-current":[]},"panels":{"survivors":1},"note":"1 asteroid(s) left standing"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "init": {"rows":1,"cols":6,"colLabels":["-7","-3","-1","2","4","8"]},
+  "steps": [
+    {"cells":[null,null,null,null,null,null],"marks":{},"panels":{"left":0,"right":5},"note":"input is sorted but has negatives, so the largest square sits at one end"},
+    {"cells":[null,null,null,null,null,64],"marks":{"is-current":[5]},"panels":{"left":0,"right":4},"note":"|8| >= |-7| - take the right end; write 64 into slot 5"},
+    {"cells":[null,null,null,null,49,64],"marks":{"is-current":[4]},"panels":{"left":1,"right":4},"note":"|-7| > |4| - take the left end; write 49 into slot 4"},
+    {"cells":[null,null,null,16,49,64],"marks":{"is-current":[3]},"panels":{"left":1,"right":3},"note":"|4| >= |-3| - take the right end; write 16 into slot 3"},
+    {"cells":[null,null,9,16,49,64],"marks":{"is-current":[2]},"panels":{"left":2,"right":3},"note":"|-3| > |2| - take the left end; write 9 into slot 2"},
+    {"cells":[null,4,9,16,49,64],"marks":{"is-current":[1]},"panels":{"left":2,"right":2},"note":"|2| >= |-1| - take the right end; write 4 into slot 1"},
+    {"cells":[1,4,9,16,49,64],"marks":{"is-current":[0]},"panels":{"left":2,"right":1},"note":"|-1| >= |-1| - take the right end; write 1 into slot 0"},
+    {"cells":[1,4,9,16,49,64],"marks":{},"panels":{"left":"done","right":"done"},"note":"filled back to front, so the result comes out sorted"}
+  ]
+}

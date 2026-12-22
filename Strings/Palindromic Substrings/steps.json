@@ -1,0 +1,30 @@
+{
+  "init": {"input":["a","a","b","a","a"],"stackLabel":"palindromes"},
+  "answer": 9,
+  "steps": [
+    {"stack":[],"marks":{},"panels":{"count":0,"centre":"-"},"note":"every palindrome has a centre - try all 9 of them"},
+    {"stack":[],"marks":{"is-current":[0]},"panels":{"count":0,"centre":"odd (on a character)"},"note":"centre 0: odd (on a character)"},
+    {"stack":["a"],"marks":{"is-ok":[0]},"panels":{"count":1,"centre":"odd (on a character)"},"note":"\"a\" reads the same both ways - count it (1)"},
+    {"stack":["a"],"marks":{"is-current":[0,1]},"panels":{"count":1,"centre":"even (between two)"},"note":"centre 1: even (between two)"},
+    {"stack":["a","aa"],"marks":{"is-ok":[0,1]},"panels":{"count":2,"centre":"even (between two)"},"note":"\"aa\" reads the same both ways - count it (2)"},
+    {"stack":["a","aa"],"marks":{"is-current":[1]},"panels":{"count":2,"centre":"odd (on a character)"},"note":"centre 2: odd (on a character)"},
+    {"stack":["a","aa","a"],"marks":{"is-ok":[1]},"panels":{"count":3,"centre":"odd (on a character)"},"note":"\"a\" reads the same both ways - count it (3)"},
+    {"stack":["a","aa","a"],"marks":{"is-bad":[0,2]},"panels":{"count":3,"centre":"odd (on a character)"},"note":"'a' != 'b' - this centre cannot grow any further"},
+    {"stack":["a","aa","a"],"marks":{"is-current":[1,2]},"panels":{"count":3,"centre":"even (between two)"},"note":"centre 3: even (between two)"},
+    {"stack":["a","aa","a"],"marks":{"is-bad":[1,2]},"panels":{"count":3,"centre":"even (between two)"},"note":"'a' != 'b' - this centre cannot grow any further"},
+    {"stack":["a","aa","a"],"marks":{"is-current":[2]},"panels":{"count":3,"centre":"odd (on a character)"},"note":"centre 4: odd (on a character)"},
+    {"stack":["a","aa","a","b"],"marks":{"is-ok":[2]},"panels":{"count":4,"centre":"odd (on a character)"},"note":"\"b\" reads the same both ways - count it (4)"},
+    {"stack":["a","aa","a","b","aba"],"marks":{"is-ok":[1,2,3]},"panels":{"count":5,"centre":"odd (on a character)"},"note":"\"aba\" reads the same both ways - count it (5)"},
+    {"stack":["a","aa","a","b","aba","aabaa"],"marks":{"is-ok":[0,1,2,3,4]},"panels":{"count":6,"centre":"odd (on a character)"},"note":"\"aabaa\" reads the same both ways - count it (6)"},
+    {"stack":["a","aa","a","b","aba","aabaa"],"marks":{"is-current":[2,3]},"panels":{"count":6,"centre":"even (between two)"},"note":"centre 5: even (between two)"},
+    {"stack":["a","aa","a","b","aba","aabaa"],"marks":{"is-bad":[2,3]},"panels":{"count":6,"centre":"even (between two)"},"note":"'b' != 'a' - this centre cannot grow any further"},
+    {"stack":["a","aa","a","b","aba","aabaa"],"marks":{"is-current":[3]},"panels":{"count":6,"centre":"odd (on a character)"},"note":"centre 6: odd (on a character)"},
+    {"stack":["a","aa","a","b","aba","aabaa","a"],"marks":{"is-ok":[3]},"panels":{"count":7,"centre":"odd (on a character)"},"note":"\"a\" reads the same both ways - count it (7)"},
+    {"stack":["a","aa","a","b","aba","aabaa","a"],"marks":{"is-bad":[2,4]},"panels":{"count":7,"centre":"odd (on a character)"},"note":"'b' != 'a' - this centre cannot grow any further"},
+    {"stack":["a","aa","a","b","aba","aabaa","a"],"marks":{"is-current":[3,4]},"panels":{"count":7,"centre":"even (between two)"},"note":"centre 7: even (between two)"},
+    {"stack":["a","aa","a","b","aba","aabaa","a","aa"],"marks":{"is-ok":[3,4]},"panels":{"count":8,"centre":"even (between two)"},"note":"\"aa\" reads the same both ways - count it (8)"},
+    {"stack":["a","aa","a","b","aba","aabaa","a","aa"],"marks":{"is-current":[4]},"panels":{"count":8,"centre":"odd (on a character)"},"note":"centre 8: odd (on a character)"},
+    {"stack":["a","aa","a","b","aba","aabaa","a","aa","a"],"marks":{"is-ok":[4]},"panels":{"count":9,"centre":"odd (on a character)"},"note":"\"a\" reads the same both ways - count it (9)"},
+    {"stack":["a","aa","a","b","aba","aabaa","a","aa","a"],"marks":{},"panels":{"count":9,"centre":"done"},"note":"9 palindromic substrings in \"aabaa\""}
+  ]
+}

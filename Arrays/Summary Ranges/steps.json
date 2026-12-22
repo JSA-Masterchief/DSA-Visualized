@@ -1,0 +1,23 @@
+{
+  "init": {"rows":1,"cols":9,"colLabels":["0","1","2","3","4","5","6","7","8"]},
+  "steps": [
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{},"panels":{"ranges":[]},"note":"group the sorted values into runs of consecutive numbers"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-current":[0]},"panels":{"ranges":[]},"note":"start a new run at 0"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-window":[0,1],"is-current":[1]},"panels":{"ranges":[]},"note":"1 continues the run"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-window":[0,1,2],"is-current":[2]},"panels":{"ranges":[]},"note":"2 continues the run"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-block":[3]},"panels":{"ranges":[]},"note":"4 is not 3 - the run ends here"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-done":[0,1,2]},"panels":{"ranges":["0->2"]},"note":"emit 0->2"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-current":[3]},"panels":{"ranges":["0->2"]},"note":"start a new run at 4"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-window":[3,4],"is-current":[4]},"panels":{"ranges":["0->2"]},"note":"5 continues the run"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-block":[5]},"panels":{"ranges":["0->2"]},"note":"7 is not 6 - the run ends here"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-done":[3,4]},"panels":{"ranges":["0->2","4->5"]},"note":"emit 4->5"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-current":[5]},"panels":{"ranges":["0->2","4->5"]},"note":"start a new run at 7"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-block":[6]},"panels":{"ranges":["0->2","4->5"]},"note":"9 is not 8 - the run ends here"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-done":[5]},"panels":{"ranges":["0->2","4->5","7"]},"note":"emit 7"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-current":[6]},"panels":{"ranges":["0->2","4->5","7"]},"note":"start a new run at 9"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-window":[6,7],"is-current":[7]},"panels":{"ranges":["0->2","4->5","7"]},"note":"10 continues the run"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-window":[6,7,8],"is-current":[8]},"panels":{"ranges":["0->2","4->5","7"]},"note":"11 continues the run"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{"is-done":[6,7,8]},"panels":{"ranges":["0->2","4->5","7","9->11"]},"note":"emit 9->11"},
+    {"cells":[0,1,2,4,5,7,9,10,11],"marks":{},"panels":{"ranges":["0->2","4->5","7","9->11"]},"note":"4 ranges cover the whole array"}
+  ]
+}

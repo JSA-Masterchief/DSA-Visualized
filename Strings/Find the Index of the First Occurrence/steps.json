@@ -1,0 +1,27 @@
+{
+  "init": {"input":["a","b","a","b","c","a","b","c","a","b","a","b","a","b","d"],"stackLabel":"notes"},
+  "answer": 10,
+  "steps": [
+    {"stack":[],"marks":{},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":0},"note":"search for \"ababd\"; the failure table says how far to fall back"},
+    {"stack":[],"marks":{"is-ok":[0],"is-current":[0]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":1},"note":"'a' matches - 1 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[0,1],"is-current":[1]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":2},"note":"'b' matches - 2 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[0,1,2],"is-current":[2]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":3},"note":"'a' matches - 3 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[0,1,2,3],"is-current":[3]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":4},"note":"'b' matches - 4 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-bad":[4]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":4},"note":"'c' breaks the match at needle position 4 - fall back to 2, the haystack pointer does not move"},
+    {"stack":[],"marks":{"is-bad":[4]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":2},"note":"'c' breaks the match at needle position 2 - fall back to 0, the haystack pointer does not move"},
+    {"stack":[],"marks":{"is-dim":[4]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":0},"note":"'c' does not start a match - move on"},
+    {"stack":[],"marks":{"is-ok":[5],"is-current":[5]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":1},"note":"'a' matches - 1 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[5,6],"is-current":[6]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":2},"note":"'b' matches - 2 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-bad":[7]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":2},"note":"'c' breaks the match at needle position 2 - fall back to 0, the haystack pointer does not move"},
+    {"stack":[],"marks":{"is-dim":[7]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":0},"note":"'c' does not start a match - move on"},
+    {"stack":[],"marks":{"is-ok":[8],"is-current":[8]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":1},"note":"'a' matches - 1 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[8,9],"is-current":[9]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":2},"note":"'b' matches - 2 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[8,9,10],"is-current":[10]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":3},"note":"'a' matches - 3 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[8,9,10,11],"is-current":[11]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":4},"note":"'b' matches - 4 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-bad":[12]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":4},"note":"'a' breaks the match at needle position 4 - fall back to 2, the haystack pointer does not move"},
+    {"stack":[],"marks":{"is-ok":[10,11,12],"is-current":[12]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":3},"note":"'a' matches - 3 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[10,11,12,13],"is-current":[13]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":4},"note":"'b' matches - 4 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[10,11,12,13,14],"is-current":[14]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":5},"note":"'d' matches - 5 of 5 characters aligned"},
+    {"stack":[],"marks":{"is-ok":[10,11,12,13,14]},"panels":{"needle":"ababd","failure":"a:0 b:0 a:1 b:2 d:0","matched":5},"note":"whole needle matched - it starts at index 10"}
+  ]
+}

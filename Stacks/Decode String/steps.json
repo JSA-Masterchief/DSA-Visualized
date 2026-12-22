@@ -1,0 +1,18 @@
+{
+  "init": {"input":["3","[","a","2","[","b","c","]","]","d"],"stackLabel":"saved outer state"},
+  "answer": "abcbcabcbcabcbcd",
+  "steps": [
+    {"stack":[],"marks":{"is-current":[]},"panels":{"building":"(empty)","pending count":0,"depth":0},"note":"decode \"3[a2[bc]]d\" - brackets can nest, so the stack holds the outer state"},
+    {"stack":[],"marks":{"is-current":[0]},"panels":{"building":"(empty)","pending count":3,"depth":0},"note":"digit '3' - the pending repeat count is now 3"},
+    {"stack":["3 x [...]"],"marks":{"is-current":[1]},"panels":{"building":"(empty)","pending count":3,"depth":1},"note":"'[' - push what was built so far (\"empty\") and the count 3, then start fresh inside"},
+    {"stack":["3 x [...]"],"marks":{"is-ok":[2]},"panels":{"building":"a","pending count":0,"depth":1},"note":"letter 'a' - append it: \"a\""},
+    {"stack":["3 x [...]"],"marks":{"is-current":[3]},"panels":{"building":"a","pending count":2,"depth":1},"note":"digit '2' - the pending repeat count is now 2"},
+    {"stack":["3 x [...]","2 x [a...]"],"marks":{"is-current":[4]},"panels":{"building":"a","pending count":2,"depth":2},"note":"'[' - push what was built so far (\"a\") and the count 2, then start fresh inside"},
+    {"stack":["3 x [...]","2 x [a...]"],"marks":{"is-ok":[5]},"panels":{"building":"b","pending count":0,"depth":2},"note":"letter 'b' - append it: \"b\""},
+    {"stack":["3 x [...]","2 x [a...]"],"marks":{"is-ok":[6]},"panels":{"building":"bc","pending count":0,"depth":2},"note":"letter 'c' - append it: \"bc\""},
+    {"stack":["3 x [...]"],"marks":{"is-ok":[7]},"panels":{"building":"abcbc","pending count":0,"depth":1},"note":"']' - repeat \"bc\" 2 times and glue it back on: \"abcbc\""},
+    {"stack":[],"marks":{"is-ok":[8]},"panels":{"building":"abcbcabcbcabcbc","pending count":0,"depth":0},"note":"']' - repeat \"abcbc\" 3 times and glue it back on: \"abcbcabcbcabcbc\""},
+    {"stack":[],"marks":{"is-ok":[9]},"panels":{"building":"abcbcabcbcabcbcd","pending count":0,"depth":0},"note":"letter 'd' - append it: \"abcbcabcbcabcbcd\""},
+    {"stack":[],"marks":{"is-current":[]},"panels":{"building":"abcbcabcbcabcbcd","pending count":0,"depth":0},"note":"decoded: \"abcbcabcbcabcbcd\""}
+  ]
+}

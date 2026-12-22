@@ -1,0 +1,14 @@
+{
+  "init": {"vals":[1,2,3,4,5]},
+  "steps": [
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-current":[]},"linkMarks":{"is-active":[]},"panels":{"step":"start","head":"1"},"note":"rotate right by k = 7 on a list of 5 nodes"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-current":[4]},"linkMarks":{"is-active":[]},"panels":{"step":"measure","head":"1"},"note":"walk to the tail: 5, length 5"},
+    {"next":[1,2,3,4,-1],"head":0,"marks":{"is-current":[]},"linkMarks":{"is-active":[]},"panels":{"step":"reduce","head":"1"},"note":"7 mod 5 = 2 - a full turn changes nothing"},
+    {"next":[1,2,3,4,0],"head":0,"marks":{"is-current":[4,0]},"linkMarks":{"is-active":[4]},"panels":{"step":"close the ring","head":"1"},"note":"link the tail 5 back to the head 1 - now it is a ring"},
+    {"next":[1,2,3,4,0],"head":0,"marks":{"is-current":[0]},"linkMarks":{"is-active":[]},"panels":{"step":"walk","head":"1"},"note":"the new tail is 3 step(s) along from the old head"},
+    {"next":[1,2,3,4,0],"head":0,"marks":{"is-current":[1]},"linkMarks":{"is-active":[]},"panels":{"step":"walk","head":"1"},"note":"step 1: at 2"},
+    {"next":[1,2,3,4,0],"head":0,"marks":{"is-current":[2]},"linkMarks":{"is-active":[]},"panels":{"step":"walk","head":"1"},"note":"step 2: at 3"},
+    {"next":[1,2,-1,4,0],"head":3,"marks":{"is-current":[2,3]},"linkMarks":{"is-active":[2]},"panels":{"step":"cut","head":"4"},"note":"cut after 3 - 4 is the new head"},
+    {"next":[1,2,-1,4,0],"head":3,"marks":{"is-current":[]},"linkMarks":{"is-active":[]},"panels":{"step":"done","head":"4"},"note":"rotated right by 2"}
+  ]
+}

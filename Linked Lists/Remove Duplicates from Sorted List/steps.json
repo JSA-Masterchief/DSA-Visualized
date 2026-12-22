@@ -1,0 +1,16 @@
+{
+  "init": {"vals":[1,1,2,3,3,3,4]},
+  "steps": [
+    {"next":[1,2,3,4,5,6,-1],"head":0,"marks":{"is-current":[0],"is-next":[1],"is-dim":[]},"linkMarks":{"is-active":[]},"panels":{"keeping":"1","inspecting":"1","removed":0},"note":"the list is sorted, so equal values sit next to each other"},
+    {"next":[1,2,3,4,5,6,-1],"head":0,"marks":{"is-current":[0],"is-next":[1],"is-dim":[]},"linkMarks":{"is-active":[0]},"panels":{"keeping":"1","inspecting":"1","removed":0},"note":"1 is the same as 1 - unlink it"},
+    {"next":[2,2,3,4,5,6,-1],"head":0,"marks":{"is-current":[0],"is-next":[2],"is-dim":[1]},"linkMarks":{"is-active":[0]},"panels":{"keeping":"1","inspecting":"2","removed":1},"note":"1 now points at 2, skipping the duplicate"},
+    {"next":[2,2,3,4,5,6,-1],"head":0,"marks":{"is-current":[0],"is-next":[2],"is-dim":[1]},"linkMarks":{"is-active":[0]},"panels":{"keeping":"1","inspecting":"2","removed":1},"note":"2 differs from 1 - keep it"},
+    {"next":[2,2,3,4,5,6,-1],"head":0,"marks":{"is-current":[2],"is-next":[3],"is-dim":[1]},"linkMarks":{"is-active":[2]},"panels":{"keeping":"2","inspecting":"3","removed":1},"note":"3 differs from 2 - keep it"},
+    {"next":[2,2,3,4,5,6,-1],"head":0,"marks":{"is-current":[3],"is-next":[4],"is-dim":[1]},"linkMarks":{"is-active":[3]},"panels":{"keeping":"3","inspecting":"3","removed":1},"note":"3 is the same as 3 - unlink it"},
+    {"next":[2,2,3,5,5,6,-1],"head":0,"marks":{"is-current":[3],"is-next":[5],"is-dim":[1,4]},"linkMarks":{"is-active":[3]},"panels":{"keeping":"3","inspecting":"3","removed":2},"note":"3 now points at 3, skipping the duplicate"},
+    {"next":[2,2,3,5,5,6,-1],"head":0,"marks":{"is-current":[3],"is-next":[5],"is-dim":[1,4]},"linkMarks":{"is-active":[3]},"panels":{"keeping":"3","inspecting":"3","removed":2},"note":"3 is the same as 3 - unlink it"},
+    {"next":[2,2,3,6,5,6,-1],"head":0,"marks":{"is-current":[3],"is-next":[6],"is-dim":[1,4,5]},"linkMarks":{"is-active":[3]},"panels":{"keeping":"3","inspecting":"4","removed":3},"note":"3 now points at 4, skipping the duplicate"},
+    {"next":[2,2,3,6,5,6,-1],"head":0,"marks":{"is-current":[3],"is-next":[6],"is-dim":[1,4,5]},"linkMarks":{"is-active":[3]},"panels":{"keeping":"3","inspecting":"4","removed":3},"note":"4 differs from 3 - keep it"},
+    {"next":[2,2,3,6,5,6,-1],"head":0,"marks":{"is-current":[],"is-next":[],"is-dim":[1,4,5]},"linkMarks":{"is-active":[]},"panels":{"keeping":"null","inspecting":"null","removed":3},"note":"3 duplicate node(s) unlinked; one of each value remains"}
+  ]
+}

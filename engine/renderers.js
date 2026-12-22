@@ -80,36 +80,112 @@ const Renderers = (() => {
     const n = data.vals.length;
     stage.innerHTML = '';
     const wrap = h('div', 'll-wrap');
-    const nullL = h('span', 'll-null ll-null-l', '∅');
     const row = h('div', 'll-row');
-    const nullR = h('span', 'll-null ll-null-r', '∅');
-    wrap.append(nullL, row, nullR);
+    // The arrow layer sits on top of the node row and is redrawn from
+    // scratch every frame, so a link from node 0 to node 3, a link pointing
+    // backwards, and a cycle all draw correctly. The old gap-glyph version
+    // could only express "i points at its neighbour", which quietly drew a
+    // different list than the algorithm was holding.
+    const svg = svgEl('svg', { class: 'll-arcs' });
+    wrap.append(svg, row);
     const panels = h('div', 'll-panels row');
     stage.append(wrap, panels);
 
-    const nodes = [], gaps = [];
+    const nodes = [];
     for (let i = 0; i < n; i++) {
       const node = h('div', 'll-node', String(data.vals[i]));
       row.appendChild(node); nodes.push(node);
-      if (i < n - 1) { const g = h('div', 'll-arrow'); row.appendChild(g); gaps.push(g); }
+      if (i < n - 1) row.appendChild(h('div', 'll-gap'));
+    }
+
+    const ARC_PAD = 46;   // headroom above the row for the bowed arcs
+    const BELOW = 30;     // headroom below for backward arcs
+
+    function geom() {
+      const wr = wrap.getBoundingClientRect();
+      return nodes.map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          left: r.left - wr.left, right: r.right - wr.left,
+          midX: r.left - wr.left + r.width / 2,
+          top: r.top - wr.top, bottom: r.bottom - wr.top,
+          midY: r.top - wr.top + r.height / 2,
+        };
+      });
+    }
+
+    function arrowHead(x, y, dir) {
+      const k = 5;
+      const p = svgEl('path', {
+        class: 'll-head',
+        d: `M ${x} ${y} l ${-dir * k} ${-k} l 0 ${2 * k} z`,
+      });
+      return p;
     }
 
     function draw(step) {
       const next = (step && step.next) || data.vals.map((_, i) => (i < n - 1 ? i + 1 : -1));
       applyMarks(nodes, step && step.marks, 'll-node');
-      // Arrow in gap i shows whichever adjacent link exists.
-      for (let i = 0; i < n - 1; i++) {
-        const g = gaps[i];
-        if (next[i] === i + 1) { g.textContent = '→'; g.className = 'll-arrow fwd'; }
-        else if (next[i + 1] === i) { g.textContent = '←'; g.className = 'll-arrow rev'; }
-        else { g.textContent = '·'; g.className = 'll-arrow none'; }
+      const g = geom();
+      const wr = wrap.getBoundingClientRect();
+      svg.setAttribute('width', wr.width);
+      svg.setAttribute('height', wr.height);
+      svg.setAttribute('viewBox', `0 0 ${wr.width} ${wr.height}`);
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (!g.length) { renderPanels(panels, step && step.panels); return; }
+
+      const linkCls = (step && step.linkMarks) || {};
+      const classFor = (i) => {
+        for (const cls in linkCls) if ((linkCls[cls] || []).includes(i)) return ' ' + cls;
+        return '';
+      };
+
+      for (let i = 0; i < n; i++) {
+        const j = next[i];
+        const a = g[i];
+        if (j == null || j < 0) {
+          // Null terminator, drawn beside whichever node is actually the
+          // tail — which is not always the last one on screen.
+          const t = svgEl('text', { x: a.right + 9, y: a.midY + 4, class: 'll-nullmark' });
+          t.textContent = '⌀';
+          svg.appendChild(t);
+          const l = svgEl('line', { x1: a.right + 1, y1: a.midY, x2: a.right + 6, y2: a.midY, class: 'll-arc' });
+          svg.appendChild(l);
+          continue;
+        }
+        const b = g[j];
+        const cls = 'll-arc' + classFor(i);
+        if (j === i + 1) {
+          const y = a.midY;
+          svg.appendChild(svgEl('line', { x1: a.right + 2, y1: y, x2: b.left - 7, y2: y, class: cls }));
+          const hd = arrowHead(b.left - 2, y, 1); hd.setAttribute('class', 'll-head' + classFor(i));
+          svg.appendChild(hd);
+        } else if (j > i) {
+          // forward skip: bow over the top
+          const y0 = a.top, lift = Math.min(ARC_PAD - 6, 14 + (j - i) * 7);
+          const d = `M ${a.midX} ${y0} C ${a.midX} ${y0 - lift}, ${b.midX} ${y0 - lift}, ${b.midX} ${b.top - 2}`;
+          svg.appendChild(svgEl('path', { d, class: cls, fill: 'none' }));
+          const hd = svgEl('path', { class: 'll-head' + classFor(i),
+            d: `M ${b.midX} ${b.top - 1} l -5 -6 l 10 0 z` });
+          svg.appendChild(hd);
+        } else {
+          // backwards: bow under the row
+          const y0 = a.bottom, drop = Math.min(BELOW - 6, 12 + (i - j) * 5);
+          const d = `M ${a.midX} ${y0} C ${a.midX} ${y0 + drop}, ${b.midX} ${y0 + drop}, ${b.midX} ${b.bottom + 2}`;
+          svg.appendChild(svgEl('path', { d, class: cls + ' back', fill: 'none' }));
+          const hd = svgEl('path', { class: 'll-head back' + classFor(i),
+            d: `M ${b.midX} ${b.bottom + 1} l -5 6 l 10 0 z` });
+          svg.appendChild(hd);
+        }
       }
-      // A ∅ sits beside whichever end node actually points at null, with the
-      // arrow drawn so the list reads correctly in either direction.
-      nullL.textContent = '∅ ←';
-      nullR.textContent = '→ ∅';
-      nullL.style.visibility = next[0] === -1 ? 'visible' : 'hidden';
-      nullR.style.visibility = next[n - 1] === -1 ? 'visible' : 'hidden';
+
+      // "head" label above whichever node the algorithm says is the head.
+      const head = step && step.head != null ? step.head : 0;
+      if (head >= 0 && g[head]) {
+        const t = svgEl('text', { x: g[head].midX, y: 12, class: 'll-headlabel', 'text-anchor': 'middle' });
+        t.textContent = 'head';
+        svg.appendChild(t);
+      }
       renderPanels(panels, step && step.panels);
     }
     return {

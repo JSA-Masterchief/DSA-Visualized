@@ -1,0 +1,26 @@
+{
+  "init": {"rows":1,"cols":7,"colLabels":["100","80","60","70","60","75","85"]},
+  "steps": [
+    {"cells":[null,null,null,null,null,null,null],"marks":{"is-current":[]},"panels":{"stack":[]},"note":"span = how many days back, counting today, the price stayed at or below today's"},
+    {"cells":[null,null,null,null,null,null,null],"marks":{"is-current":[0]},"panels":{"stack":[]},"note":"day 0, price 100 - start the span at 1 (today)"},
+    {"cells":[1,null,null,null,null,null,null],"marks":{"is-done":[0]},"panels":{"stack":["100 (span 1)"]},"note":"nothing bigger left to absorb - day 0 has span 1"},
+    {"cells":[1,null,null,null,null,null,null],"marks":{"is-current":[1]},"panels":{"stack":["100 (span 1)"]},"note":"day 1, price 80 - start the span at 1 (today)"},
+    {"cells":[1,1,null,null,null,null,null],"marks":{"is-done":[1]},"panels":{"stack":["100 (span 1)","80 (span 1)"]},"note":"nothing bigger left to absorb - day 1 has span 1"},
+    {"cells":[1,1,null,null,null,null,null],"marks":{"is-current":[2]},"panels":{"stack":["100 (span 1)","80 (span 1)"]},"note":"day 2, price 60 - start the span at 1 (today)"},
+    {"cells":[1,1,1,null,null,null,null],"marks":{"is-done":[2]},"panels":{"stack":["100 (span 1)","80 (span 1)","60 (span 1)"]},"note":"nothing bigger left to absorb - day 2 has span 1"},
+    {"cells":[1,1,1,null,null,null,null],"marks":{"is-current":[3]},"panels":{"stack":["100 (span 1)","80 (span 1)","60 (span 1)"]},"note":"day 3, price 70 - start the span at 1 (today)"},
+    {"cells":[1,1,1,null,null,null,null],"marks":{"is-window":[3]},"panels":{"stack":["100 (span 1)","80 (span 1)","60 (span 1)"]},"note":"60 <= 70 - absorb its span of 1, span is now 2"},
+    {"cells":[1,1,1,2,null,null,null],"marks":{"is-done":[3]},"panels":{"stack":["100 (span 1)","80 (span 1)","70 (span 2)"]},"note":"nothing bigger left to absorb - day 3 has span 2"},
+    {"cells":[1,1,1,2,null,null,null],"marks":{"is-current":[4]},"panels":{"stack":["100 (span 1)","80 (span 1)","70 (span 2)"]},"note":"day 4, price 60 - start the span at 1 (today)"},
+    {"cells":[1,1,1,2,1,null,null],"marks":{"is-done":[4]},"panels":{"stack":["100 (span 1)","80 (span 1)","70 (span 2)","60 (span 1)"]},"note":"nothing bigger left to absorb - day 4 has span 1"},
+    {"cells":[1,1,1,2,1,null,null],"marks":{"is-current":[5]},"panels":{"stack":["100 (span 1)","80 (span 1)","70 (span 2)","60 (span 1)"]},"note":"day 5, price 75 - start the span at 1 (today)"},
+    {"cells":[1,1,1,2,1,null,null],"marks":{"is-window":[5]},"panels":{"stack":["100 (span 1)","80 (span 1)","70 (span 2)","60 (span 1)"]},"note":"60 <= 75 - absorb its span of 1, span is now 2"},
+    {"cells":[1,1,1,2,1,null,null],"marks":{"is-window":[5]},"panels":{"stack":["100 (span 1)","80 (span 1)","70 (span 2)"]},"note":"70 <= 75 - absorb its span of 2, span is now 4"},
+    {"cells":[1,1,1,2,1,4,null],"marks":{"is-done":[5]},"panels":{"stack":["100 (span 1)","80 (span 1)","75 (span 4)"]},"note":"nothing bigger left to absorb - day 5 has span 4"},
+    {"cells":[1,1,1,2,1,4,null],"marks":{"is-current":[6]},"panels":{"stack":["100 (span 1)","80 (span 1)","75 (span 4)"]},"note":"day 6, price 85 - start the span at 1 (today)"},
+    {"cells":[1,1,1,2,1,4,null],"marks":{"is-window":[6]},"panels":{"stack":["100 (span 1)","80 (span 1)","75 (span 4)"]},"note":"75 <= 85 - absorb its span of 4, span is now 5"},
+    {"cells":[1,1,1,2,1,4,null],"marks":{"is-window":[6]},"panels":{"stack":["100 (span 1)","80 (span 1)"]},"note":"80 <= 85 - absorb its span of 1, span is now 6"},
+    {"cells":[1,1,1,2,1,4,6],"marks":{"is-done":[6]},"panels":{"stack":["100 (span 1)","85 (span 6)"]},"note":"nothing bigger left to absorb - day 6 has span 6"},
+    {"cells":[1,1,1,2,1,4,6],"marks":{"is-current":[]},"panels":{"stack":["100 (span 1)","85 (span 6)"]},"note":"every day answered; each price was pushed once and popped at most once"}
+  ]
+}

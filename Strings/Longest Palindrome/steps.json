@@ -1,0 +1,21 @@
+{
+  "init": {"input":["a","b","c","c","c","c","d","d"],"stackLabel":"counts"},
+  "answer": 7,
+  "steps": [
+    {"stack":[],"marks":{},"panels":{"length":0,"phase":"counting"},"note":"count how many times each character appears"},
+    {"stack":["a x1"],"marks":{"is-current":[0]},"panels":{"length":0,"phase":"counting"},"note":"'a' now seen 1 time(s)"},
+    {"stack":["a x1","b x1"],"marks":{"is-current":[1]},"panels":{"length":0,"phase":"counting"},"note":"'b' now seen 1 time(s)"},
+    {"stack":["a x1","b x1","c x1"],"marks":{"is-current":[2]},"panels":{"length":0,"phase":"counting"},"note":"'c' now seen 1 time(s)"},
+    {"stack":["a x1","b x1","c x2"],"marks":{"is-current":[3]},"panels":{"length":0,"phase":"counting"},"note":"'c' now seen 2 time(s)"},
+    {"stack":["a x1","b x1","c x3"],"marks":{"is-current":[4]},"panels":{"length":0,"phase":"counting"},"note":"'c' now seen 3 time(s)"},
+    {"stack":["a x1","b x1","c x4"],"marks":{"is-current":[5]},"panels":{"length":0,"phase":"counting"},"note":"'c' now seen 4 time(s)"},
+    {"stack":["a x1","b x1","c x4","d x1"],"marks":{"is-current":[6]},"panels":{"length":0,"phase":"counting"},"note":"'d' now seen 1 time(s)"},
+    {"stack":["a x1","b x1","c x4","d x2"],"marks":{"is-current":[7]},"panels":{"length":0,"phase":"counting"},"note":"'d' now seen 2 time(s)"},
+    {"stack":["a x1","b x1","c x4","d x2"],"marks":{"is-bad":[0]},"panels":{"length":0,"phase":"pairing up"},"note":"'a' appears 1 times - that is 0 mirror pair(s), 0 characters, with one left over"},
+    {"stack":["a x1","b x1","c x4","d x2"],"marks":{"is-bad":[1]},"panels":{"length":0,"phase":"pairing up"},"note":"'b' appears 1 times - that is 0 mirror pair(s), 0 characters, with one left over"},
+    {"stack":["a x1","b x1","c x4","d x2"],"marks":{"is-ok":[2,3,4,5]},"panels":{"length":4,"phase":"pairing up"},"note":"'c' appears 4 times - that is 2 mirror pair(s), 4 characters"},
+    {"stack":["a x1","b x1","c x4","d x2"],"marks":{"is-ok":[6,7]},"panels":{"length":6,"phase":"pairing up"},"note":"'d' appears 2 times - that is 1 mirror pair(s), 2 characters"},
+    {"stack":["a x1","b x1","c x4","d x2"],"marks":{},"panels":{"length":7,"phase":"centre"},"note":"at least one leftover exists, so one of them can sit alone in the middle: +1"},
+    {"stack":["a x1","b x1","c x4","d x2"],"marks":{},"panels":{"length":7,"phase":"done"},"note":"longest palindrome buildable from \"abccccdd\" has length 7"}
+  ]
+}

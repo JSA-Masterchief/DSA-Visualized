@@ -1,0 +1,14 @@
+{
+  "init": {"vals":[1,4,3,2,5,2]},
+  "steps": [
+    {"next":[1,2,3,4,5,-1],"head":0,"marks":{"is-current":[]},"linkMarks":{"is-active":[]},"panels":{"below 3":[],"at least 3":[]},"note":"split around x = 3, keeping the original order inside each group"},
+    {"next":[-1,2,3,4,5,-1],"head":0,"marks":{"is-current":[0]},"linkMarks":{"is-active":[0]},"panels":{"below 3":["1"],"at least 3":[]},"note":"1 < 3 - append it to the first chain"},
+    {"next":[-1,-1,3,4,5,-1],"head":0,"marks":{"is-current":[1]},"linkMarks":{"is-active":[1]},"panels":{"below 3":["1"],"at least 3":["4"]},"note":"4 >= 3 - append it to the second chain"},
+    {"next":[-1,2,-1,4,5,-1],"head":0,"marks":{"is-current":[2]},"linkMarks":{"is-active":[2]},"panels":{"below 3":["1"],"at least 3":["4","3"]},"note":"3 >= 3 - append it to the second chain"},
+    {"next":[3,2,-1,-1,5,-1],"head":0,"marks":{"is-current":[3]},"linkMarks":{"is-active":[3]},"panels":{"below 3":["1","2"],"at least 3":["4","3"]},"note":"2 < 3 - append it to the first chain"},
+    {"next":[3,2,4,-1,-1,-1],"head":0,"marks":{"is-current":[4]},"linkMarks":{"is-active":[4]},"panels":{"below 3":["1","2"],"at least 3":["4","3","5"]},"note":"5 >= 3 - append it to the second chain"},
+    {"next":[3,2,4,5,-1,-1],"head":0,"marks":{"is-current":[5]},"linkMarks":{"is-active":[5]},"panels":{"below 3":["1","2","2"],"at least 3":["4","3","5"]},"note":"2 < 3 - append it to the first chain"},
+    {"next":[3,2,4,5,-1,1],"head":0,"marks":{"is-current":[]},"linkMarks":{"is-active":[5]},"panels":{"below 3":["1","2","2","4","3","5"],"at least 3":["4","3","5"]},"note":"join the two chains: 2 -> 4"},
+    {"next":[3,2,4,5,-1,1],"head":0,"marks":{"is-current":[]},"linkMarks":{"is-active":[]},"panels":{"below 3":["1","2","2","4","3","5"],"at least 3":["4","3","5"]},"note":"everything below 3 comes first, and the relative order inside each group is untouched"}
+  ]
+}

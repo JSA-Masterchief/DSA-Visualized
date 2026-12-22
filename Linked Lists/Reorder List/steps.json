@@ -1,0 +1,19 @@
+{
+  "init": {"vals":[1,2,3,4,5,6]},
+  "steps": [
+    {"next":[1,2,3,4,5,-1],"head":0,"marks":{"is-current":[],"is-slow":[0],"is-fast":[0]},"linkMarks":{"is-active":[]},"panels":{"phase":"split"},"note":"slow and fast pointers find where to cut the list in two"},
+    {"next":[1,2,3,4,5,-1],"head":0,"marks":{"is-current":[],"is-slow":[1],"is-fast":[2]},"linkMarks":{"is-active":[]},"panels":{"phase":"split"},"note":"slow at 2, fast at 3"},
+    {"next":[1,2,3,4,5,-1],"head":0,"marks":{"is-current":[],"is-slow":[2],"is-fast":[4]},"linkMarks":{"is-active":[]},"panels":{"phase":"split"},"note":"slow at 3, fast at 5"},
+    {"next":[1,2,-1,4,5,-1],"head":0,"marks":{"is-current":[],"is-slow":[2],"is-fast":[3]},"linkMarks":{"is-active":[2]},"panels":{"phase":"split"},"note":"cut after 3 - the back half starts at 4"},
+    {"next":[1,2,-1,-1,5,-1],"head":0,"marks":{"is-current":[3],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[3]},"panels":{"phase":"reverse back half"},"note":"flip 4 to point at null"},
+    {"next":[1,2,-1,-1,3,-1],"head":0,"marks":{"is-current":[4],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[4]},"panels":{"phase":"reverse back half"},"note":"flip 5 to point at 4"},
+    {"next":[1,2,-1,-1,3,4],"head":0,"marks":{"is-current":[5],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[5]},"panels":{"phase":"reverse back half"},"note":"flip 6 to point at 5"},
+    {"next":[1,2,-1,-1,3,4],"head":0,"marks":{"is-current":[5],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[]},"panels":{"phase":"reverse back half"},"note":"back half now runs 6 first"},
+    {"next":[5,2,-1,-1,3,4],"head":0,"marks":{"is-current":[0,5],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[0]},"panels":{"phase":"zip"},"note":"1 -> 6 (front node, then back node)"},
+    {"next":[5,2,-1,-1,3,1],"head":0,"marks":{"is-current":[0,5],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[5]},"panels":{"phase":"zip"},"note":"6 -> 2 (back to the front half)"},
+    {"next":[5,4,-1,-1,3,1],"head":0,"marks":{"is-current":[1,4],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[1]},"panels":{"phase":"zip"},"note":"2 -> 5 (front node, then back node)"},
+    {"next":[5,4,-1,-1,2,1],"head":0,"marks":{"is-current":[1,4],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[4]},"panels":{"phase":"zip"},"note":"5 -> 3 (back to the front half)"},
+    {"next":[5,4,3,-1,2,1],"head":0,"marks":{"is-current":[2,3],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[2]},"panels":{"phase":"zip"},"note":"3 -> 4 (front node, then back node)"},
+    {"next":[5,4,3,-1,2,1],"head":0,"marks":{"is-current":[],"is-slow":[],"is-fast":[]},"linkMarks":{"is-active":[]},"panels":{"phase":"done"},"note":"the halves are interleaved: first, last, second, second-last ..."}
+  ]
+}

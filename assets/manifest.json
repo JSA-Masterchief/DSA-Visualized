@@ -19,6 +19,16 @@
           "thumb": "default"
         },
         {
+          "id": "Find Peak Element",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "First Missing Positive",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
           "id": "Koko Eating Bananas",
           "difficulty": "Medium",
           "thumb": "default"
@@ -39,12 +49,42 @@
           "thumb": "default"
         },
         {
+          "id": "Move Zeroes",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Next Permutation",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Pascal's Triangle",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Plus One",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Product of Array Except Self",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
+          "id": "Remove Element",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Rotate Array",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Rotate Image",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -69,9 +109,24 @@
           "thumb": "default"
         },
         {
+          "id": "Squares of a Sorted Array",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Summary Ranges",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Two Sum",
           "difficulty": "Easy",
           "thumb": "hashmap"
+        },
+        {
+          "id": "Valid Mountain Array",
+          "difficulty": "Easy",
+          "thumb": "default"
         }
       ]
     },
@@ -79,7 +134,37 @@
       "id": "Strings",
       "problems": [
         {
+          "id": "Add Binary",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Find the Index of the First Occurrence",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Is Subsequence",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Longest Common Prefix",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Longest Palindrome",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Longest Palindromic Substring",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Palindromic Substrings",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -89,8 +174,28 @@
           "thumb": "default"
         },
         {
+          "id": "Reverse Words in a String",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Roman to Integer",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "String Compression",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Valid Anagram",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Zigzag Conversion",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -98,6 +203,16 @@
     {
       "id": "Linked Lists",
       "problems": [
+        {
+          "id": "Add Two Numbers",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Intersection of Two Linked Lists",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
         {
           "id": "Linked List Cycle",
           "difficulty": "Easy",
@@ -114,13 +229,48 @@
           "thumb": "default"
         },
         {
+          "id": "Odd Even Linked List",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Palindrome Linked List",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Partition List",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Remove Duplicates from Sorted List",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
           "id": "Remove Nth Node From End",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Reorder List",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
           "id": "Reverse Linked List",
           "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Rotate List",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Swap Nodes in Pairs",
+          "difficulty": "Medium",
           "thumb": "default"
         }
       ]
@@ -129,7 +279,27 @@
       "id": "Stacks",
       "problems": [
         {
+          "id": "Asteroid Collision",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Backspace String Compare",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Basic Calculator II",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Daily Temperatures",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Decode String",
           "difficulty": "Medium",
           "thumb": "default"
         },
@@ -145,6 +315,21 @@
         },
         {
           "id": "Min Stack",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Next Greater Element",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Online Stock Span",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Simplify Path",
           "difficulty": "Medium",
           "thumb": "default"
         },

@@ -1,0 +1,14 @@
+{
+  "init": {"input":["a","a","b","b","b","b","b","b","b","b","b","b","b","b","c"],"stackLabel":"output buffer"},
+  "answer": 6,
+  "steps": [
+    {"stack":[],"marks":{},"panels":{"write":0,"output":"(empty)"},"note":"run-length encode \"aabbbbbbbbbbbbc\" in place"},
+    {"stack":[],"marks":{"is-window":[0,1]},"panels":{"write":0,"output":"(empty)"},"note":"'a' runs 2 time(s), indices 0..1"},
+    {"stack":["a","2"],"marks":{"is-done":[0,1]},"panels":{"write":2,"output":"..."},"note":"write 'a' then the digits of 2 - 1 character(s), not one"},
+    {"stack":["a","2"],"marks":{"is-window":[2,3,4,5,6,7,8,9,10,11,12,13]},"panels":{"write":2,"output":"..."},"note":"'b' runs 12 time(s), indices 2..13"},
+    {"stack":["a","2","b","1","2"],"marks":{"is-done":[2,3,4,5,6,7,8,9,10,11,12,13]},"panels":{"write":5,"output":"..."},"note":"write 'b' then the digits of 12 - 2 character(s), not one"},
+    {"stack":["a","2","b","1","2"],"marks":{"is-window":[14]},"panels":{"write":5,"output":"..."},"note":"'c' runs 1 time(s), indices 14..14"},
+    {"stack":["a","2","b","1","2","c"],"marks":{"is-done":[14]},"panels":{"write":6,"output":"..."},"note":"a run of 1 writes just 'c' - no count, or it would get longer"},
+    {"stack":["a","2","b","1","2","c"],"marks":{},"panels":{"write":6,"output":"a2b12c"},"note":"compressed length 6: \"a2b12c\""}
+  ]
+}

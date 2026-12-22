@@ -5,6 +5,8 @@
 set -u
 CHROME="${CHROME:-/c/Program Files/Google/Chrome/Application/chrome.exe}"
 BASE="${BASE:-http://127.0.0.1:8777}"
+# FILTER is a -path glob limiting the sweep, e.g. FILTER='./Arrays/*' - useful
+# while a batch is being added. Unset, it checks every page.
 pass=0; fail=0; failed_pages=()
 while IFS= read -r -d '' page; do
   rel="${page#./}"
@@ -23,7 +25,7 @@ print(html.unescape(m.group(1)) if m else 'NO OUTPUT')")
     sed 's/^/        /' <<<"$out" | grep -vE 'page:|DONE|steps reported' 
     fail=$((fail+1)); failed_pages+=("$rel")
   fi
-done < <(find . -mindepth 3 -name index.html -not -path './tests/*' -print0 | sort -z)
+done < <(find . -mindepth 3 -name index.html -not -path './tests/*' -path "${FILTER:-*}" -print0 | sort -z)
 echo "-----------------------------------------"
 echo "  $pass passed, $fail failed"
 exit $(( fail > 0 ))

@@ -1,0 +1,22 @@
+{
+  "init": {"input":["M","C","M","X","C","I","V"],"stackLabel":"terms"},
+  "answer": 1994,
+  "steps": [
+    {"stack":[],"marks":{},"panels":{"total":0,"rule":"smaller before bigger means subtract"},"note":"read MCMXCIV left to right"},
+    {"stack":[],"marks":{"is-current":[0,1]},"panels":{"total":0,"rule":"plain addition"},"note":"M = 1000, nothing bigger follows - so add"},
+    {"stack":["+1000"],"marks":{"is-ok":[0]},"panels":{"total":1000,"rule":"running total"},"note":"total is now 1000"},
+    {"stack":["+1000"],"marks":{"is-bad":[1,2]},"panels":{"total":1000,"rule":"subtractive pair"},"note":"C = 100, and the next numeral M = 1000 is bigger - so subtract"},
+    {"stack":["+1000","-100"],"marks":{"is-ok":[1]},"panels":{"total":900,"rule":"running total"},"note":"total is now 900"},
+    {"stack":["+1000","-100"],"marks":{"is-current":[2,3]},"panels":{"total":900,"rule":"plain addition"},"note":"M = 1000, nothing bigger follows - so add"},
+    {"stack":["+1000","-100","+1000"],"marks":{"is-ok":[2]},"panels":{"total":1900,"rule":"running total"},"note":"total is now 1900"},
+    {"stack":["+1000","-100","+1000"],"marks":{"is-bad":[3,4]},"panels":{"total":1900,"rule":"subtractive pair"},"note":"X = 10, and the next numeral C = 100 is bigger - so subtract"},
+    {"stack":["+1000","-100","+1000","-10"],"marks":{"is-ok":[3]},"panels":{"total":1890,"rule":"running total"},"note":"total is now 1890"},
+    {"stack":["+1000","-100","+1000","-10"],"marks":{"is-current":[4,5]},"panels":{"total":1890,"rule":"plain addition"},"note":"C = 100, nothing bigger follows - so add"},
+    {"stack":["+1000","-100","+1000","-10","+100"],"marks":{"is-ok":[4]},"panels":{"total":1990,"rule":"running total"},"note":"total is now 1990"},
+    {"stack":["+1000","-100","+1000","-10","+100"],"marks":{"is-bad":[5,6]},"panels":{"total":1990,"rule":"subtractive pair"},"note":"I = 1, and the next numeral V = 5 is bigger - so subtract"},
+    {"stack":["+1000","-100","+1000","-10","+100","-1"],"marks":{"is-ok":[5]},"panels":{"total":1989,"rule":"running total"},"note":"total is now 1989"},
+    {"stack":["+1000","-100","+1000","-10","+100","-1"],"marks":{"is-current":[6]},"panels":{"total":1989,"rule":"plain addition"},"note":"V = 5, nothing bigger follows - so add"},
+    {"stack":["+1000","-100","+1000","-10","+100","-1","+5"],"marks":{"is-ok":[6]},"panels":{"total":1994,"rule":"running total"},"note":"total is now 1994"},
+    {"stack":["+1000","-100","+1000","-10","+100","-1","+5"],"marks":{},"panels":{"total":1994,"rule":"done"},"note":"MCMXCIV = 1994"}
+  ]
+}

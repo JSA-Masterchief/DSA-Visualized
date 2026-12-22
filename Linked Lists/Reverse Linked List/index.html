@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <title>Reverse Linked List — DSA Visualized</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Three pointers — prev, curr, next — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows between them turn around, and the ∅ follows the real tail." />
+<meta name="description" content="Three pointers — prev, curr, next — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows turn around, and the ∅ follows the real tail." />
 <link rel="stylesheet" href="../../engine/engine.css" />
 </head>
 <body>
@@ -16,7 +16,7 @@
 <header>
   <div class="eyebrow">Linked Lists &nbsp;·&nbsp; Easy</div>
   <h1>Reverse Linked List</h1>
-  <p class="sub">Three pointers — <code>prev</code>, <code>curr</code>, <code>next</code> — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows between them turn around, and the ∅ follows the real tail.</p>
+  <p class="sub">Three pointers — <code>prev</code>, <code>curr</code>, <code>next</code> — walk the list once, flipping each link to point backwards. The nodes never move; only the arrows turn around, and the ∅ follows the real tail.</p>
 </header>
 
 <div id="stage" class="free"></div>
@@ -26,8 +26,8 @@
 <div class="legend">
   <span><span class="dot" style="background:var(--pointer-r)"></span> prev</span>
   <span><span class="dot" style="background:var(--current)"></span> curr</span>
-  <span><span class="dot" style="background:var(--pointer-l)"></span> next</span>
-  <span>→ original link &nbsp; ← flipped link</span>
+  <span><span class="dot" style="background:var(--found)"></span> next</span>
+  <span>link (dashed = flipped)</span>
 </div>
 
 <div class="controls">

@@ -1,0 +1,30 @@
+{
+  "init": {"rows":1,"cols":6,"colLabels":["3","8","4","1","9","7"]},
+  "steps": [
+    {"cells":[null,null,null,null,null,null],"marks":{"is-current":[]},"panels":{"waiting":[],"pass":"first lap"},"note":"the stack holds indices still waiting for a bigger value to their right"},
+    {"cells":[null,null,null,null,null,null],"marks":{"is-current":[0]},"panels":{"waiting":[],"pass":"first lap"},"note":"look at a[0] = 3"},
+    {"cells":[null,null,null,null,null,null],"marks":{"is-window":[0]},"panels":{"waiting":["i0 = 3"],"pass":"first lap"},"note":"index 0 has no answer yet - push it and wait"},
+    {"cells":[null,null,null,null,null,null],"marks":{"is-current":[1]},"panels":{"waiting":["i0 = 3"],"pass":"first lap"},"note":"look at a[1] = 8"},
+    {"cells":[8,null,null,null,null,null],"marks":{"is-done":[0]},"panels":{"waiting":[],"pass":"first lap"},"note":"8 is the first bigger value right of index 0 (3) - answer resolved"},
+    {"cells":[8,null,null,null,null,null],"marks":{"is-window":[1]},"panels":{"waiting":["i1 = 8"],"pass":"first lap"},"note":"index 1 has no answer yet - push it and wait"},
+    {"cells":[8,null,null,null,null,null],"marks":{"is-current":[2]},"panels":{"waiting":["i1 = 8"],"pass":"first lap"},"note":"look at a[2] = 4"},
+    {"cells":[8,null,null,null,null,null],"marks":{"is-window":[2]},"panels":{"waiting":["i1 = 8","i2 = 4"],"pass":"first lap"},"note":"index 2 has no answer yet - push it and wait"},
+    {"cells":[8,null,null,null,null,null],"marks":{"is-current":[3]},"panels":{"waiting":["i1 = 8","i2 = 4"],"pass":"first lap"},"note":"look at a[3] = 1"},
+    {"cells":[8,null,null,null,null,null],"marks":{"is-window":[3]},"panels":{"waiting":["i1 = 8","i2 = 4","i3 = 1"],"pass":"first lap"},"note":"index 3 has no answer yet - push it and wait"},
+    {"cells":[8,null,null,null,null,null],"marks":{"is-current":[4]},"panels":{"waiting":["i1 = 8","i2 = 4","i3 = 1"],"pass":"first lap"},"note":"look at a[4] = 9"},
+    {"cells":[8,null,null,9,null,null],"marks":{"is-done":[3]},"panels":{"waiting":["i1 = 8","i2 = 4"],"pass":"first lap"},"note":"9 is the first bigger value right of index 3 (1) - answer resolved"},
+    {"cells":[8,null,9,9,null,null],"marks":{"is-done":[2]},"panels":{"waiting":["i1 = 8"],"pass":"first lap"},"note":"9 is the first bigger value right of index 2 (4) - answer resolved"},
+    {"cells":[8,9,9,9,null,null],"marks":{"is-done":[1]},"panels":{"waiting":[],"pass":"first lap"},"note":"9 is the first bigger value right of index 1 (8) - answer resolved"},
+    {"cells":[8,9,9,9,null,null],"marks":{"is-window":[4]},"panels":{"waiting":["i4 = 9"],"pass":"first lap"},"note":"index 4 has no answer yet - push it and wait"},
+    {"cells":[8,9,9,9,null,null],"marks":{"is-current":[5]},"panels":{"waiting":["i4 = 9"],"pass":"first lap"},"note":"look at a[5] = 7"},
+    {"cells":[8,9,9,9,null,null],"marks":{"is-window":[5]},"panels":{"waiting":["i4 = 9","i5 = 7"],"pass":"first lap"},"note":"index 5 has no answer yet - push it and wait"},
+    {"cells":[8,9,9,9,null,null],"marks":{"is-current":[0]},"panels":{"waiting":["i4 = 9","i5 = 7"],"pass":"wraparound lap"},"note":"look at a[0] = 3 again, for the circular wrap"},
+    {"cells":[8,9,9,9,null,null],"marks":{"is-current":[1]},"panels":{"waiting":["i4 = 9","i5 = 7"],"pass":"wraparound lap"},"note":"look at a[1] = 8 again, for the circular wrap"},
+    {"cells":[8,9,9,9,null,8],"marks":{"is-done":[5]},"panels":{"waiting":["i4 = 9"],"pass":"wraparound lap"},"note":"8 is the first bigger value right of index 5 (7) - answer resolved"},
+    {"cells":[8,9,9,9,null,8],"marks":{"is-current":[2]},"panels":{"waiting":["i4 = 9"],"pass":"wraparound lap"},"note":"look at a[2] = 4 again, for the circular wrap"},
+    {"cells":[8,9,9,9,null,8],"marks":{"is-current":[3]},"panels":{"waiting":["i4 = 9"],"pass":"wraparound lap"},"note":"look at a[3] = 1 again, for the circular wrap"},
+    {"cells":[8,9,9,9,null,8],"marks":{"is-current":[4]},"panels":{"waiting":["i4 = 9"],"pass":"wraparound lap"},"note":"look at a[4] = 9 again, for the circular wrap"},
+    {"cells":[8,9,9,9,null,8],"marks":{"is-current":[5]},"panels":{"waiting":["i4 = 9"],"pass":"wraparound lap"},"note":"look at a[5] = 7 again, for the circular wrap"},
+    {"cells":[8,9,9,9,null,8],"marks":{"is-current":[]},"panels":{"waiting":["i4 = 9"],"pass":"done"},"note":"anything still on the stack never found a bigger value - those stay -1"}
+  ]
+}
