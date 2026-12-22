@@ -1,0 +1,18 @@
+{
+  "init": {"nodes":[{"id":0,"label":"1","parent":-1,"side":""},{"id":1,"label":"2","parent":0,"side":"L"},{"id":2,"label":"2","parent":0,"side":"R"},{"id":3,"label":"3","parent":1,"side":"L"},{"id":4,"label":"4","parent":1,"side":"R"},{"id":5,"label":"4","parent":2,"side":"L"},{"id":6,"label":"3","parent":2,"side":"R"}]},
+  "answer": true,
+  "steps": [
+    {"marks":{"is-current":[0,0]},"panels":{"mirror checks":0,"verdict":"symmetric so far"},"note":"compare the two halves as mirrors: left-left against right-right, left-right against right-left"},
+    {"marks":{"is-current":[1,2]},"panels":{"mirror checks":1,"verdict":"symmetric so far"},"note":"2 mirrors 2 - now cross the children over"},
+    {"marks":{"is-current":[3,6]},"panels":{"mirror checks":2,"verdict":"symmetric so far"},"note":"3 mirrors 3 - now cross the children over"},
+    {"marks":{"is-visited":[]},"panels":{"mirror checks":3,"verdict":"symmetric so far"},"note":"both sides are empty - still mirrored"},
+    {"marks":{"is-visited":[]},"panels":{"mirror checks":4,"verdict":"symmetric so far"},"note":"both sides are empty - still mirrored"},
+    {"marks":{"is-visited":[3,6]},"panels":{"mirror checks":4,"verdict":"symmetric so far"},"note":"everything under 3 and 3 mirrors too"},
+    {"marks":{"is-current":[4,5]},"panels":{"mirror checks":5,"verdict":"symmetric so far"},"note":"4 mirrors 4 - now cross the children over"},
+    {"marks":{"is-visited":[]},"panels":{"mirror checks":6,"verdict":"symmetric so far"},"note":"both sides are empty - still mirrored"},
+    {"marks":{"is-visited":[]},"panels":{"mirror checks":7,"verdict":"symmetric so far"},"note":"both sides are empty - still mirrored"},
+    {"marks":{"is-visited":[4,5]},"panels":{"mirror checks":7,"verdict":"symmetric so far"},"note":"everything under 4 and 4 mirrors too"},
+    {"marks":{"is-visited":[1,2]},"panels":{"mirror checks":7,"verdict":"symmetric so far"},"note":"everything under 2 and 2 mirrors too"},
+    {"marks":{"is-visited":[]},"panels":{"mirror checks":7,"verdict":"symmetric so far"},"note":"every mirrored pair matched - the tree is symmetric"}
+  ]
+}

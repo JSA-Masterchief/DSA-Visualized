@@ -1,0 +1,32 @@
+{
+  "init": {"stackLabel":"the two heaps"},
+  "steps": [
+    {"stack":["lower half: (empty)","upper half: (empty)"],"marks":{},"panels":{"median":"-","sizes":"0 / 0","history":[]},"note":"a max-heap for the lower half and a min-heap for the upper half, kept balanced"},
+    {"stack":["lower half: 41","upper half: (empty)"],"marks":{},"panels":{"median":"41.0","sizes":"1 / 0","history":[]},"note":"41 arrives - add it to the lower half for now"},
+    {"stack":["lower half: (empty)","upper half: 41"],"marks":{},"panels":{"median":"201386066.0","sizes":"0 / 1","history":[]},"note":"move the lower half's largest (41) across, so everything in the upper half really is larger"},
+    {"stack":["lower half: 41","upper half: (empty)"],"marks":{},"panels":{"median":"41.0","sizes":"1 / 0","history":[]},"note":"the upper half is now bigger - send its smallest (41) back, keeping the sizes within one"},
+    {"stack":["lower half: 41","upper half: (empty)"],"marks":{},"panels":{"median":"41.0","sizes":"1 / 0","history":["41.0"]},"note":"odd count - the lower half holds the extra element, so its top is the median: 41.0"},
+    {"stack":["lower half: 35 41","upper half: (empty)"],"marks":{},"panels":{"median":"41.0","sizes":"2 / 0","history":["41.0"]},"note":"35 arrives - add it to the lower half for now"},
+    {"stack":["lower half: 35","upper half: 41"],"marks":{},"panels":{"median":"38.0","sizes":"1 / 1","history":["41.0"]},"note":"move the lower half's largest (41) across, so everything in the upper half really is larger"},
+    {"stack":["lower half: 35","upper half: 41"],"marks":{},"panels":{"median":"38.0","sizes":"1 / 1","history":["41.0","38.0"]},"note":"even count - the median is the average of the two tops: 38.0"},
+    {"stack":["lower half: 35 62","upper half: 41"],"marks":{},"panels":{"median":"62.0","sizes":"2 / 1","history":["41.0","38.0"]},"note":"62 arrives - add it to the lower half for now"},
+    {"stack":["lower half: 35","upper half: 41 62"],"marks":{},"panels":{"median":"35.0","sizes":"1 / 2","history":["41.0","38.0"]},"note":"move the lower half's largest (62) across, so everything in the upper half really is larger"},
+    {"stack":["lower half: 35 41","upper half: 62"],"marks":{},"panels":{"median":"41.0","sizes":"2 / 1","history":["41.0","38.0"]},"note":"the upper half is now bigger - send its smallest (41) back, keeping the sizes within one"},
+    {"stack":["lower half: 35 41","upper half: 62"],"marks":{},"panels":{"median":"41.0","sizes":"2 / 1","history":["41.0","38.0","41.0"]},"note":"odd count - the lower half holds the extra element, so its top is the median: 41.0"},
+    {"stack":["lower half: 5 35 41","upper half: 62"],"marks":{},"panels":{"median":"41.0","sizes":"3 / 1","history":["41.0","38.0","41.0"]},"note":"5 arrives - add it to the lower half for now"},
+    {"stack":["lower half: 5 35","upper half: 41 62"],"marks":{},"panels":{"median":"38.0","sizes":"2 / 2","history":["41.0","38.0","41.0"]},"note":"move the lower half's largest (41) across, so everything in the upper half really is larger"},
+    {"stack":["lower half: 5 35","upper half: 41 62"],"marks":{},"panels":{"median":"38.0","sizes":"2 / 2","history":["41.0","38.0","41.0","38.0"]},"note":"even count - the median is the average of the two tops: 38.0"},
+    {"stack":["lower half: 5 35 97","upper half: 41 62"],"marks":{},"panels":{"median":"97.0","sizes":"3 / 2","history":["41.0","38.0","41.0","38.0"]},"note":"97 arrives - add it to the lower half for now"},
+    {"stack":["lower half: 5 35","upper half: 41 62 97"],"marks":{},"panels":{"median":"35.0","sizes":"2 / 3","history":["41.0","38.0","41.0","38.0"]},"note":"move the lower half's largest (97) across, so everything in the upper half really is larger"},
+    {"stack":["lower half: 5 35 41","upper half: 62 97"],"marks":{},"panels":{"median":"41.0","sizes":"3 / 2","history":["41.0","38.0","41.0","38.0"]},"note":"the upper half is now bigger - send its smallest (41) back, keeping the sizes within one"},
+    {"stack":["lower half: 5 35 41","upper half: 62 97"],"marks":{},"panels":{"median":"41.0","sizes":"3 / 2","history":["41.0","38.0","41.0","38.0","41.0"]},"note":"odd count - the lower half holds the extra element, so its top is the median: 41.0"},
+    {"stack":["lower half: 5 35 41 108","upper half: 62 97"],"marks":{},"panels":{"median":"108.0","sizes":"4 / 2","history":["41.0","38.0","41.0","38.0","41.0"]},"note":"108 arrives - add it to the lower half for now"},
+    {"stack":["lower half: 5 35 41","upper half: 62 97 108"],"marks":{},"panels":{"median":"51.5","sizes":"3 / 3","history":["41.0","38.0","41.0","38.0","41.0"]},"note":"move the lower half's largest (108) across, so everything in the upper half really is larger"},
+    {"stack":["lower half: 5 35 41","upper half: 62 97 108"],"marks":{},"panels":{"median":"51.5","sizes":"3 / 3","history":["41.0","38.0","41.0","38.0","41.0","51.5"]},"note":"even count - the median is the average of the two tops: 51.5"},
+    {"stack":["lower half: 5 15 35 41","upper half: 62 97 108"],"marks":{},"panels":{"median":"41.0","sizes":"4 / 3","history":["41.0","38.0","41.0","38.0","41.0","51.5"]},"note":"15 arrives - add it to the lower half for now"},
+    {"stack":["lower half: 5 15 35","upper half: 41 62 97 108"],"marks":{},"panels":{"median":"35.0","sizes":"3 / 4","history":["41.0","38.0","41.0","38.0","41.0","51.5"]},"note":"move the lower half's largest (41) across, so everything in the upper half really is larger"},
+    {"stack":["lower half: 5 15 35 41","upper half: 62 97 108"],"marks":{},"panels":{"median":"41.0","sizes":"4 / 3","history":["41.0","38.0","41.0","38.0","41.0","51.5"]},"note":"the upper half is now bigger - send its smallest (41) back, keeping the sizes within one"},
+    {"stack":["lower half: 5 15 35 41","upper half: 62 97 108"],"marks":{},"panels":{"median":"41.0","sizes":"4 / 3","history":["41.0","38.0","41.0","38.0","41.0","51.5","41.0"]},"note":"odd count - the lower half holds the extra element, so its top is the median: 41.0"},
+    {"stack":["lower half: 5 15 35 41","upper half: 62 97 108"],"marks":{},"panels":{"median":"41.0","sizes":"4 / 3","history":["41.0","38.0","41.0","38.0","41.0","51.5","41.0"]},"note":"every insertion cost O(log n) and every median query cost O(1)"}
+  ]
+}

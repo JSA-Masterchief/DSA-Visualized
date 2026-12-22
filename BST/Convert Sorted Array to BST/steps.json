@@ -1,0 +1,29 @@
+{
+  "init": {"nodes":[{"id":0,"label":"5","parent":-1,"side":""},{"id":1,"label":"-3","parent":0,"side":"L"},{"id":2,"label":"-10","parent":1,"side":"L"},{"id":3,"label":"0","parent":1,"side":"R"},{"id":4,"label":"12","parent":0,"side":"R"},{"id":5,"label":"9","parent":4,"side":"L"},{"id":6,"label":"20","parent":4,"side":"R"}]},
+  "steps": [
+    {"marks":{"is-visited":[],"is-current":[]},"panels":{"range":"0..6","nodes placed":0},"note":"the array is sorted, so the middle element has exactly half the values on each side"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"range":"0..6","nodes placed":1},"note":"range 0..6: the middle value 5 becomes this subtree's root"},
+    {"marks":{"is-visited":[0,1],"is-current":[1]},"panels":{"range":"0..2","nodes placed":2},"note":"range 0..2: the middle value -3 becomes this subtree's root"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"range":"0..0","nodes placed":3},"note":"range 0..0: the middle value -10 becomes this subtree's root"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"range":"empty","nodes placed":3},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"range":"empty","nodes placed":3},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2],"is-current":[2]},"panels":{"range":"0..0","nodes placed":3},"note":"both sides of -10 are built"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"range":"2..2","nodes placed":4},"note":"range 2..2: the middle value 0 becomes this subtree's root"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"range":"empty","nodes placed":4},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"range":"empty","nodes placed":4},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[3]},"panels":{"range":"2..2","nodes placed":4},"note":"both sides of 0 are built"},
+    {"marks":{"is-visited":[0,1,2,3],"is-current":[1]},"panels":{"range":"0..2","nodes placed":4},"note":"both sides of -3 are built"},
+    {"marks":{"is-visited":[0,1,2,3,4],"is-current":[4]},"panels":{"range":"4..6","nodes placed":5},"note":"range 4..6: the middle value 12 becomes this subtree's root"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"range":"4..4","nodes placed":6},"note":"range 4..4: the middle value 9 becomes this subtree's root"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"range":"empty","nodes placed":6},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"range":"empty","nodes placed":6},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5],"is-current":[5]},"panels":{"range":"4..4","nodes placed":6},"note":"both sides of 9 are built"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"range":"6..6","nodes placed":7},"note":"range 6..6: the middle value 20 becomes this subtree's root"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"range":"empty","nodes placed":7},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"range":"empty","nodes placed":7},"note":"the range is empty - nothing to attach on this side"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[6]},"panels":{"range":"6..6","nodes placed":7},"note":"both sides of 20 are built"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[4]},"panels":{"range":"4..6","nodes placed":7},"note":"both sides of 12 are built"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[0]},"panels":{"range":"0..6","nodes placed":7},"note":"both sides of 5 are built"},
+    {"marks":{"is-visited":[0,1,2,3,4,5,6],"is-current":[]},"panels":{"range":"0..6","nodes placed":7},"note":"7 nodes, height 3 - balanced by construction"}
+  ]
+}

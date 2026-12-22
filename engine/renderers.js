@@ -243,9 +243,13 @@ const Renderers = (() => {
     const nodes = data.nodes;
     const byId = new Map(nodes.map((d) => [d.id, d]));
     const kids = new Map(nodes.map((d) => [d.id, []]));
-    let root = null;
+    // A forest, not just a tree: "Same Tree" and friends draw two trees in
+    // one picture, so every parentless node is a root and they are laid out
+    // left to right. Taking only the last one left the other tree's nodes
+    // with no coordinates at all.
+    const roots = [];
     for (const d of nodes) {
-      if (d.parent == null || d.parent < 0) root = d.id;
+      if (d.parent == null || d.parent < 0) roots.push(d.id);
       else kids.get(d.parent).push(d.id);
     }
     for (const [, arr] of kids) {
@@ -259,7 +263,7 @@ const Renderers = (() => {
     const isBinary = nodes.some((d) => d.side === 'R');
     const depth = new Map(), xi = new Map();
     let counter = 0, maxDepth = 0;
-    (function walk(id, d) {
+    const walk = (function () { return function walk(id, d) {
       if (id == null) return;
       depth.set(id, d); maxDepth = Math.max(maxDepth, d);
       const ch = kids.get(id) || [];
@@ -275,13 +279,14 @@ const Renderers = (() => {
       left.forEach((c) => walk(c, d + 1));
       xi.set(id, counter++);
       right.forEach((c) => walk(c, d + 1));
-    })(root, 0);
+    }; })();
+    roots.forEach((r, i) => { if (i) counter += 1; walk(r, 0); });
 
     const R = 20, gapX = 62, gapY = 74, pad = 34;
     const W = Math.max(320, Math.max(...[...xi.values()]) * gapX + pad * 2);
     const H = maxDepth * gapY + pad * 2;
     const svg = svgEl('svg', { class: 'tree-svg', width: W, height: H, viewBox: `0 0 ${W} ${H}` });
-    const pos = (id) => ({ x: pad + xi.get(id) * gapX, y: pad + depth.get(id) * gapY });
+    const pos = (id) => ({ x: pad + (xi.get(id) || 0) * gapX, y: pad + (depth.get(id) || 0) * gapY });
     const edgeEls = new Map(), nodeEls = new Map(), textEls = new Map();
     for (const d of nodes) {
       if (d.parent == null || d.parent < 0) continue;

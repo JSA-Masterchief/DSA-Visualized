@@ -604,6 +604,74 @@
   },
   {
     "topic": "BST",
+    "title": "Convert Sorted Array to BST",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Take the middle element as the root; everything left of it becomes the left subtree and everything right becomes the right. Splitting in the middle is what makes the result height-balanced.",
+    "legend": [
+      [
+        "subtree root being placed",
+        "current"
+      ],
+      [
+        "placed",
+        "found"
+      ]
+    ],
+    "footer": "[−10, −3, 0, 5, 9, 12, 20] &nbsp;·&nbsp; a perfectly balanced 7-node tree",
+    "complexity": "**O(n)** time — each element becomes exactly one node — and **O(log n)** recursion. Any middle choice works; a consistent one just makes the output deterministic, which is what lets this trace be checked against the C++."
+  },
+  {
+    "topic": "BST",
+    "title": "Delete Node in a BST",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Three cases. A leaf simply goes. A node with one child is replaced by it. A node with <em>two</em> children is overwritten with its in-order successor, which is then deleted from the right subtree instead.",
+    "legend": [
+      [
+        "current",
+        "current"
+      ],
+      [
+        "found / successor",
+        "found"
+      ],
+      [
+        "removed",
+        "dim"
+      ],
+      [
+        "walking to the successor",
+        "pointer-m"
+      ]
+    ],
+    "footer": "delete 3 from 5/(3,6) &nbsp;·&nbsp; 4 takes its place",
+    "complexity": "**O(height)** time, **O(1)** space iteratively. The successor is \"right once, then left all the way\" — never just the right child — and it always has no left child, which is why deleting *it* is the easy case."
+  },
+  {
+    "topic": "BST",
+    "title": "Insert into a BST",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 750,
+    "blurb": "Walk down comparing and hang the new node off the first missing child slot. Nothing is rearranged — the BST property alone decides where the value belongs.",
+    "legend": [
+      [
+        "node being compared",
+        "current"
+      ],
+      [
+        "path walked",
+        "found"
+      ]
+    ],
+    "footer": "insert 5 into 8/(3,10) &nbsp;·&nbsp; it lands right of 4",
+    "complexity": "**O(height)** — O(log n) balanced, O(n) in a degenerate chain — and **O(1)** space iteratively. No rebalancing happens, which is exactly why AVL and red-black trees exist."
+  },
+  {
+    "topic": "BST",
     "title": "Kth Smallest Element",
     "difficulty": "Medium",
     "renderer": "tree",
@@ -724,6 +792,34 @@
   },
   {
     "topic": "Backtracking",
+    "title": "Combination Sum II",
+    "difficulty": "Medium",
+    "renderer": "table",
+    "speed": 520,
+    "blurb": "Each candidate may be used once, and the input has duplicates. Sorting makes both rules enforceable: advance the start index to use each element once, and skip a value equal to its predecessor <em>at the same depth</em>.",
+    "legend": [
+      [
+        "taken",
+        "current"
+      ],
+      [
+        "pruned / skipped",
+        "dim"
+      ],
+      [
+        "complete",
+        "found"
+      ],
+      [
+        "undone",
+        "pointer-m"
+      ]
+    ],
+    "footer": "[10,1,2,7,6,1,5], target 8 &nbsp;·&nbsp; 1+1+6, 1+2+5, 1+7, 2+6",
+    "complexity": "**O(2ⁿ)** worst case, **O(n)** recursion depth. The duplicate guard is `i > start`, not `i > 0` — with `i > 0` a legitimate repeat at a deeper level (two 1s in one combination) gets suppressed."
+  },
+  {
+    "topic": "Backtracking",
     "title": "Generate Parentheses",
     "difficulty": "Medium",
     "renderer": "tree",
@@ -768,6 +864,34 @@
   },
   {
     "topic": "Backtracking",
+    "title": "Palindrome Partitioning",
+    "difficulty": "Medium",
+    "renderer": "stack",
+    "speed": 550,
+    "blurb": "At each position try every prefix that is a palindrome, cut there, and recurse on the rest. A prefix that is <em>not</em> a palindrome prunes the entire subtree below it.",
+    "legend": [
+      [
+        "prefix being tested",
+        "current"
+      ],
+      [
+        "pruned",
+        "pointer-r"
+      ],
+      [
+        "already cut",
+        "found"
+      ],
+      [
+        "undone",
+        "pointer-m"
+      ]
+    ],
+    "footer": "\"aabca\" &nbsp;·&nbsp; 2 valid partitions: a|a|b|c|a and aa|b|c|a",
+    "complexity": "**O(n·2ⁿ)** worst case — there can be that many partitions — with **O(n)** recursion depth. The palindrome test can be memoised into an n×n table, dropping each check from O(n) to O(1)."
+  },
+  {
+    "topic": "Backtracking",
     "title": "Permutations",
     "difficulty": "Medium",
     "renderer": "tree",
@@ -805,6 +929,34 @@
     ],
     "footer": "O(2ⁿ) subsets, each built in O(n).",
     "complexity": "**O(n·2ⁿ)** time and space - there are 2ⁿ subsets and each takes O(n) to write out."
+  },
+  {
+    "topic": "Backtracking",
+    "title": "Sudoku Solver",
+    "difficulty": "Hard",
+    "renderer": "table",
+    "speed": 420,
+    "blurb": "Find the first empty cell, try each digit that does not already conflict, and recurse. A dead end rewinds the cell to empty and tries the next digit — the undo is what makes the search exhaustive rather than greedy.",
+    "legend": [
+      [
+        "cell being filled",
+        "current"
+      ],
+      [
+        "placed",
+        "found"
+      ],
+      [
+        "rejected / taken back",
+        "pointer-r"
+      ],
+      [
+        "empty",
+        "dim"
+      ]
+    ],
+    "footer": "six blanks &nbsp;·&nbsp; 43 digit tests and 2 genuine backtracks",
+    "complexity": "Exponential in the worst case, fast in practice because the legality test prunes nearly everything. **O(81)** recursion depth. Returning `false` when no digit fits is what propagates failure upward."
   },
   {
     "topic": "Backtracking",
@@ -1700,6 +1852,22 @@
   },
   {
     "topic": "Heaps",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "renderer": "stack",
+    "speed": 600,
+    "blurb": "Two heaps facing each other: a max-heap of the lower half and a min-heap of the upper half, kept within one element of the same size. The median is then always at one or both tops.",
+    "legend": [
+      [
+        "the two halves",
+        ""
+      ]
+    ],
+    "footer": "stream 41, 35, 62, 5, 97, 108, 15 &nbsp;·&nbsp; running median after each",
+    "complexity": "**O(log n)** per insertion, **O(1)** per median, **O(n)** space. Always pushing into the lower half and then shifting across is what guarantees the ordering between the halves."
+  },
+  {
+    "topic": "Heaps",
     "title": "Heap Sort",
     "difficulty": "Medium",
     "renderer": "tree",
@@ -1724,6 +1892,30 @@
   },
   {
     "topic": "Heaps",
+    "title": "K Closest Points to Origin",
+    "difficulty": "Medium",
+    "renderer": "points",
+    "speed": 700,
+    "blurb": "A max-heap capped at size <code>k</code>: push each point, and when the heap grows past <code>k</code> discard the farthest in it. Squared distance orders points identically, so no square roots are needed.",
+    "legend": [
+      [
+        "in the heap",
+        "found"
+      ],
+      [
+        "being considered",
+        "current"
+      ],
+      [
+        "evicted",
+        "pointer-r"
+      ]
+    ],
+    "footer": "6 points, k = 3 &nbsp;·&nbsp; closest: (1,1), (0,2), (3,3)",
+    "complexity": "**O(n log k)** time, **O(k)** space. A *max*-heap for the k *smallest* values: its top is the worst of the current best, which is exactly the one to evict."
+  },
+  {
+    "topic": "Heaps",
     "title": "Kth Largest Element",
     "difficulty": "Medium",
     "renderer": "array",
@@ -1745,6 +1937,22 @@
     ],
     "footer": "O(n log k) time, O(k) space.",
     "complexity": "**O(n log k)** time, **O(k)** space - better than sorting everything when k is small. Quickselect gets O(n) average."
+  },
+  {
+    "topic": "Heaps",
+    "title": "Merge K Sorted Lists",
+    "difficulty": "Hard",
+    "renderer": "stack",
+    "speed": 650,
+    "blurb": "A min-heap holding one candidate per list. The smallest head overall is always on top; take it and push that list's next value in its place.",
+    "legend": [
+      [
+        "heap contents",
+        ""
+      ]
+    ],
+    "footer": "3 lists, 10 values &nbsp;·&nbsp; the heap never exceeds 3 entries",
+    "complexity": "**O(n log k)** for n values across k lists, **O(k)** space. The heap holds k entries, not n — that is the whole saving over concatenate-then-sort at O(n log n)."
   },
   {
     "topic": "Linked Lists",
@@ -3457,6 +3665,30 @@
   },
   {
     "topic": "Trees",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "No BST ordering to exploit. Each node reports upward \"I found one of them\" if it <em>is</em> a target or either subtree found one. The first node where <strong>both</strong> sides report success is the answer.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "target found",
+        "found"
+      ],
+      [
+        "targets",
+        "pointer-m"
+      ]
+    ],
+    "footer": "LCA of 6 and 4 &nbsp;·&nbsp; answer: 5",
+    "complexity": "**O(n)** in one pass, **O(height)** recursion. A node that *is* p returns immediately without searching below — correct even when q is a descendant of p, since p is then the answer."
+  },
+  {
+    "topic": "Trees",
     "title": "Maximum Depth",
     "difficulty": "Easy",
     "renderer": "tree",
@@ -3474,6 +3706,34 @@
     ],
     "footer": "O(n) time, O(h) stack space.",
     "complexity": "**O(n)** time - every node is visited once. **O(h)** space for the call stack, which is O(log n) when balanced and O(n) for a chain."
+  },
+  {
+    "topic": "Trees",
+    "title": "Path Sum",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Subtract as you descend. At a leaf the path works exactly when the remaining target equals that leaf's value — no running total has to be carried back up.",
+    "legend": [
+      [
+        "current node",
+        "current"
+      ],
+      [
+        "path so far",
+        "found"
+      ],
+      [
+        "dead end",
+        "pointer-r"
+      ],
+      [
+        "backed out",
+        "pointer-m"
+      ]
+    ],
+    "footer": "target 22 &nbsp;·&nbsp; found via 5 → 4 → 11 → 2",
+    "complexity": "**O(n)** worst case, **O(height)** recursion. The leaf test is \"no children\" — a partial sum that hits the target mid-tree does not count."
   },
   {
     "topic": "Trees",
@@ -3498,6 +3758,54 @@
     ],
     "footer": "O(n) time, O(w) space.",
     "complexity": "**O(n)** time, **O(w)** space for the widest level. A right-first DFS recording the first node at each new depth also works."
+  },
+  {
+    "topic": "Trees",
+    "title": "Same Tree",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Walk both trees in lockstep. They are identical when both are empty, or both exist with the same value and identical subtrees. A <em>structural</em> mismatch is as fatal as a value mismatch.",
+    "legend": [
+      [
+        "pair being compared",
+        "current"
+      ],
+      [
+        "matched",
+        "found"
+      ],
+      [
+        "mismatch",
+        "pointer-r"
+      ]
+    ],
+    "footer": "two trees drawn side by side &nbsp;·&nbsp; they differ at the deepest left node",
+    "complexity": "**O(min(m, n))** — the walk stops at the first disagreement — with **O(height)** recursion. The null checks must precede the value check, or a missing node is dereferenced."
+  },
+  {
+    "topic": "Trees",
+    "title": "Symmetric Tree",
+    "difficulty": "Easy",
+    "renderer": "tree",
+    "speed": 700,
+    "blurb": "Not \"is the tree equal to itself\". Compare the two halves as <strong>mirrors</strong>: left's left against right's right, and left's right against right's left.",
+    "legend": [
+      [
+        "mirrored pair",
+        "current"
+      ],
+      [
+        "matched",
+        "found"
+      ],
+      [
+        "mismatch",
+        "pointer-r"
+      ]
+    ],
+    "footer": "1 / (2, 2) / (3, 4, 4, 3) &nbsp;·&nbsp; symmetric",
+    "complexity": "**O(n)** time, **O(height)** space. The crossed recursion is the whole problem — comparing left-left to right-left tests equality, not symmetry."
   },
   {
     "topic": "Tries",

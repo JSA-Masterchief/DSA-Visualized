@@ -649,6 +649,11 @@
           "thumb": "default"
         },
         {
+          "id": "Combination Sum II",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Generate Parentheses",
           "difficulty": "Medium",
           "thumb": "default"
@@ -659,6 +664,11 @@
           "thumb": "default"
         },
         {
+          "id": "Palindrome Partitioning",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Permutations",
           "difficulty": "Medium",
           "thumb": "default"
@@ -666,6 +676,11 @@
         {
           "id": "Subsets",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Sudoku Solver",
+          "difficulty": "Hard",
           "thumb": "default"
         },
         {
@@ -704,7 +719,17 @@
           "thumb": "default"
         },
         {
+          "id": "Lowest Common Ancestor of a Binary Tree",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
           "id": "Maximum Depth",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Path Sum",
           "difficulty": "Easy",
           "thumb": "default"
         },
@@ -712,12 +737,37 @@
           "id": "Right Side View",
           "difficulty": "Medium",
           "thumb": "default"
+        },
+        {
+          "id": "Same Tree",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Symmetric Tree",
+          "difficulty": "Easy",
+          "thumb": "default"
         }
       ]
     },
     {
       "id": "BST",
       "problems": [
+        {
+          "id": "Convert Sorted Array to BST",
+          "difficulty": "Easy",
+          "thumb": "default"
+        },
+        {
+          "id": "Delete Node in a BST",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Insert into a BST",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
         {
           "id": "Kth Smallest Element",
           "difficulty": "Medium",
@@ -749,13 +799,28 @@
           "thumb": "default"
         },
         {
+          "id": "Find Median from Data Stream",
+          "difficulty": "Hard",
+          "thumb": "default"
+        },
+        {
           "id": "Heap Sort",
+          "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "K Closest Points to Origin",
           "difficulty": "Medium",
           "thumb": "default"
         },
         {
           "id": "Kth Largest Element",
           "difficulty": "Medium",
+          "thumb": "default"
+        },
+        {
+          "id": "Merge K Sorted Lists",
+          "difficulty": "Hard",
           "thumb": "default"
         }
       ]

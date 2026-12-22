@@ -1,0 +1,13 @@
+{
+  "init": {"nodes":[{"id":0,"label":"5","parent":-1,"side":""},{"id":1,"label":"4","parent":0,"side":"L"},{"id":2,"label":"8","parent":0,"side":"R"},{"id":3,"label":"11","parent":1,"side":"L"},{"id":4,"label":"13","parent":2,"side":"L"},{"id":5,"label":"4","parent":2,"side":"R"},{"id":6,"label":"7","parent":3,"side":"L"},{"id":7,"label":"2","parent":3,"side":"R"},{"id":8,"label":"1","parent":5,"side":"R"}]},
+  "answer": true,
+  "steps": [
+    {"marks":{"is-visited":[],"is-current":[]},"panels":{"target":22,"remaining":22,"path":"(empty)"},"note":"is there a root-to-leaf path summing to 22?"},
+    {"marks":{"is-visited":[0],"is-current":[0]},"panels":{"target":22,"remaining":17,"path":"5"},"note":"subtract 5 - 17 still to find below"},
+    {"marks":{"is-visited":[0,1],"is-current":[1]},"panels":{"target":22,"remaining":13,"path":"5+4"},"note":"subtract 4 - 13 still to find below"},
+    {"marks":{"is-visited":[0,1,3],"is-current":[3]},"panels":{"target":22,"remaining":2,"path":"5+4+11"},"note":"subtract 11 - 2 still to find below"},
+    {"marks":{"is-visited":[0,1,3,6],"is-bad":[6]},"panels":{"target":22,"remaining":-5,"path":"5+4+11+7"},"note":"leaf 7 leaves -5 - this path misses the target"},
+    {"marks":{"is-visited":[0,1,3,7],"is-found":[7]},"panels":{"target":22,"remaining":0,"path":"5+4+11+2"},"note":"leaf 2 brings the remainder to exactly 0 - this path sums to 22"},
+    {"marks":{"is-visited":[0,1,3,7],"is-found":[]},"panels":{"target":22,"remaining":0,"path":"5+4+11+2"},"note":"yes - a path summing to 22 exists"}
+  ]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Palindrome Partitioning — DSA Visualized</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="At each position try every prefix that is a palindrome, cut there, and recurse on the rest. A prefix that is &lt;em&gt;not&lt;/em&gt; a palindrome prunes the entire subtree below it." />
+<link rel="stylesheet" href="../../engine/engine.css" />
+</head>
+<body>
+
+<div class="crumbs">
+  <a href="../../index.html">DSA Visualized</a> / <a href="../index.html">Backtracking</a> / Palindrome Partitioning
+</div>
+
+<header>
+  <div class="eyebrow">Backtracking &nbsp;·&nbsp; Medium</div>
+  <h1>Palindrome Partitioning</h1>
+  <p class="sub">At each position try every prefix that is a palindrome, cut there, and recurse on the rest. A prefix that is <em>not</em> a palindrome prunes the entire subtree below it.</p>
+</header>
+
+<div id="stage" class="free"></div>
+<div id="narration"></div>
+
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--current)"></span> prefix being tested</span>
+  <span><span class="dot" style="background:var(--pointer-r)"></span> pruned</span>
+  <span><span class="dot" style="background:var(--found)"></span> already cut</span>
+  <span><span class="dot" style="background:var(--pointer-m)"></span> undone</span>
+</div>
+
+<div class="controls">
+  <button id="btn-reset" title="reset (R)">⟲ reset</button>
+  <button id="btn-back" title="previous step (←)">◀ step</button>
+  <button id="btn-play" title="play / pause (space)">▶ play</button>
+  <button id="btn-fwd" title="next step (→)">step ▶</button>
+</div>
+<div class="scrub-wrap"><input type="range" id="scrub" min="0" max="1" value="0" aria-label="scrub steps" /></div>
+<div id="progress">step 0 / 0</div>
+
+<footer>
+  "aabca" &nbsp;·&nbsp; 2 valid partitions: a|a|b|c|a and aa|b|c|a<br/>
+  Every frame below is printed by <code>solution.cpp</code> into
+  <code>steps.json</code> — the picture can't drift from the algorithm.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="../../engine/animation-engine.js"></script>
+<script src="../../engine/renderers.js"></script>
+<script>
+  fetch('steps.json').then((r) => r.json()).then((DATA) => {
+    const stage = document.getElementById('stage');
+    const narration = document.getElementById('narration');
+    const r = Renderers.stack(stage, DATA.init);
+    const engine = new DSAEngine(null, [], {
+      speed: 550,
+      render: r.render,
+      clear: r.clear,
+      narrationEl: narration,
+    });
+    engine.load(DATA.steps);
+    wireControls(engine, {
+      play: document.getElementById('btn-play'),
+      fwd: document.getElementById('btn-fwd'),
+      back: document.getElementById('btn-back'),
+      reset: document.getElementById('btn-reset'),
+      progress: document.getElementById('progress'),
+      scrub: document.getElementById('scrub'),
+    });
+    window.__engine = engine; // handle for tests/geometry-check.html
+  });
+</script>
+
+</body>
+</html>

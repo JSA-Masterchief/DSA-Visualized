@@ -252,6 +252,7 @@ footer code { color: var(--text); }
 }
 .ll-node.is-current { border-color: var(--current); box-shadow: 0 0 0 1px var(--current) inset; }
 .ll-node.is-done { border-color: var(--found); background: rgba(107,230,117,0.08); }
+.ll-node.is-dim  { opacity: .38; }
 .ll-arrow { width: 40px; text-align: center; color: var(--dim); font-size: 20px; transition: color .25s, transform .25s; }
 .ll-arrow.rev { color: var(--found); transform: scaleX(-1); }
 .ll-null { color: var(--dim); font-size: 13px; padding: 0 8px; }
@@ -268,8 +269,21 @@ footer code { color: var(--text); }
 .gnode.is-queued circle { stroke: var(--pointer-m); }
 .gnode.is-current circle { stroke: var(--current); fill: rgba(167,139,250,0.14); }
 .gnode.is-visited circle { stroke: var(--found); fill: rgba(107,230,117,0.10); }
+.gnode.is-found   circle { stroke: var(--found); fill: rgba(107,230,117,0.18); }
+.gnode.is-done    circle { stroke: var(--found); fill: rgba(107,230,117,0.10); }
+.gnode.is-bad     circle { stroke: var(--pointer-r); fill: rgba(244,91,105,0.16); }
+.gnode.is-target  circle { stroke: var(--pointer-r); fill: rgba(244,91,105,0.14); }
+.gnode.is-dim     circle { opacity: .35; }
+.gnode.is-dim     text   { opacity: .35; }
 .gnode text { fill: var(--text); font-size: 14px; font-weight: 600; }
-.gedge { stroke: var(--line); stroke-width: 2; }
+.gedge { stroke: var(--line); stroke-width: 2; transition: stroke .2s; }
+/* Edge marks. Dijkstra, Course Schedule and the Union-Find problems were
+   all emitting these and getting no colour at all - the page looked like
+   the algorithm had not chosen any edges. */
+.gedge.is-active { stroke: var(--current); stroke-width: 3; }
+.gedge.is-path   { stroke: var(--found); stroke-width: 3; }
+.gedge.is-bad    { stroke: var(--pointer-r); stroke-width: 3; }
+.gedge.is-dim    { opacity: .3; }
 .queue-panel { min-width: 150px; }
 .queue-panel h3, .side-h { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
 .queue-row { display: flex; gap: 6px; flex-wrap: wrap; min-height: 34px; }
@@ -363,6 +377,14 @@ footer code { color: var(--text); }
 .tnode.is-target  circle { stroke: var(--pointer-r); fill: rgba(244,91,105,0.14); }
 .tnode.is-dim     circle { opacity: .35; }
 .tnode.is-dim     text   { opacity: .35; }
+/* The rest of the shared mark vocabulary, so a tree problem can use the
+   same class names as an array one. Without these a mark silently does
+   nothing, which is worse than a wrong colour - the page looks like the
+   algorithm never noticed anything. */
+.tnode.is-found   circle { stroke: var(--found); fill: rgba(107,230,117,0.18); }
+.tnode.is-done    circle { stroke: var(--found); fill: rgba(107,230,117,0.10); }
+.tnode.is-bad     circle { stroke: var(--pointer-r); fill: rgba(244,91,105,0.16); }
+.tnode.is-compare circle { stroke: var(--pointer-m); }
 
 /* generic table (dp, grids, fenwick, segment trees) */
 .tbl { display: inline-flex; flex-direction: column; gap: 6px; }
@@ -391,6 +413,7 @@ footer code { color: var(--text); }
 .tbl-cell.is-compare { border-color: var(--pointer-m); box-shadow: 0 0 0 1px var(--pointer-m) inset; }
 .tbl-cell.is-window  { border-color: var(--pointer-m); background: rgba(245,165,36,0.10); }
 .tbl-cell.is-bad     { border-color: #f2566a; background: rgba(242,86,106,0.12); }
+.tbl-cell.is-ok      { border-color: var(--found); background: rgba(107,230,117,0.12); }
 
 /* bit rows */
 .bits-host { display: flex; flex-direction: column; gap: 10px; }
@@ -406,6 +429,7 @@ footer code { color: var(--text); }
 .bit.is-current { border-color: var(--current); box-shadow: 0 0 0 1px var(--current) inset; }
 .bit-value { margin-left: 12px; font-size: 13px; color: var(--dim); }
 .bit-row.is-result .bit.on { border-color: var(--found); background: rgba(107,230,117,0.14); }
+.bit-row.is-ok .bit { border-color: rgba(107,230,117,0.45); }
 
 /* geometry points */
 .gnode.pt circle { fill: #11182b; stroke: var(--line); }
@@ -413,6 +437,8 @@ footer code { color: var(--text); }
 .gnode.pt.is-hull circle { stroke: var(--found); fill: rgba(107,230,117,0.18); }
 .gnode.pt.is-current circle { stroke: var(--current); fill: rgba(167,139,250,0.2); }
 .gnode.pt.is-reject circle { stroke: var(--pointer-r); }
+.gnode.pt.is-done circle { stroke: var(--found); fill: rgba(107,230,117,0.18); }
+.gnode.pt.is-bad  circle { stroke: var(--pointer-r); fill: rgba(244,91,105,0.18); }
 .hull-line { stroke: var(--found); stroke-width: 2; }
 
 /* scrubber */
