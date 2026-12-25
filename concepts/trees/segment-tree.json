@@ -1,0 +1,24 @@
+{
+  "title": "Segment Tree",
+  "summary": "A tree of range sums that answers any range query and absorbs a single change in logarithmic time, instead of adding up the whole range each time.",
+  "level": "Advanced",
+  "tags": ["<b>O(log n)</b> query and update", "range sums", "divide and conquer"],
+  "steps": [
+    "<b>Build</b>: each leaf holds one value. Every other node holds the sum of its range, which is the sum of its two children.",
+    "<b>Query</b> a range: walk down from the root. A node whose range lies completely inside the query already has its sum, so use it and stop there. A node that only partly overlaps passes the question to its two children. Nodes outside the range are skipped.",
+    "The range is covered by at most about <b>2 log n</b> nodes, so a query adds only a few stored sums.",
+    "<b>Update</b> one value: change its leaf, then recompute the sum of each ancestor on the way back up. Only the path to the root changes."
+  ],
+  "when": [
+    "Range sums or minimums over a list that changes, such as the scores in a time window.",
+    "Counting or summing inside a rectangle of a grid after many point changes.",
+    "The building block for range-minimum and lazy-update problems."
+  ],
+  "complexity": [["Build", "O(n)"], ["Query", "O(log n)"], ["Point update", "O(log n)"], ["Extra space", "O(n), about 4n nodes"]],
+  "pitfalls": [
+    "Sizing the array as 2n instead of 4n for a recursive tree, which overflows when n is not a power of two.",
+    "Forgetting to recompute the parents after a change, so the root stops matching the sum of the array.",
+    "Mixing up closed and half-open ranges: this tree uses both ends inclusive."
+  ],
+  "inputHelp": "The values, then | and the operations: sum 2-5 adds indices 2 to 5, set 3 10 changes index 3. Example: 2, 5, 1, 4, 9, 3, 6, 7 | sum 2-5, set 3 10, sum 2-5"
+}

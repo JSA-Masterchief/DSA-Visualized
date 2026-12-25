@@ -1,0 +1,24 @@
+{
+  "title": "Dutch National Flag",
+  "summary": "Sort an array that holds only 0s, 1s and 2s in one pass, by moving each value to the edge it belongs to.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> in one pass", "<b>O(1)</b> extra space", "three-way partition"],
+  "steps": [
+    "Use three pointers: <b>lo</b> marks the end of the 0s, <b>mid</b> is the value being checked, and <b>hi</b> marks the start of the 2s.",
+    "If the value at mid is <b>0</b>, swap it with the value at lo, then move both lo and mid right.",
+    "If it is <b>1</b>, it is already in the middle: just move mid right.",
+    "If it is <b>2</b>, swap it with the value at hi and move hi left. Do <b>not</b> move mid: the value that came from hi is not checked yet.",
+    "Stop when mid passes hi. The 0s are left, the 1s are in the middle, and the 2s are right."
+  ],
+  "when": [
+    "Partitioning around a pivot with three outcomes, as in the three-way quicksort used for data with many equal keys.",
+    "Sorting a few categories in place, such as red, white and blue, or three kinds of flags in a list."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1)"], ["Swaps", "at most n"]],
+  "pitfalls": [
+    "Moving mid after a swap with hi skips a value that was never checked, so the result is wrong.",
+    "Using a separate counting pass works too, but it reads the data twice. The three pointers do it in one.",
+    "Every value must be 0, 1 or 2: any other value breaks the three regions."
+  ],
+  "inputHelp": "Numbers separated by commas, using only 0, 1 and 2: 2, 0, 2, 1, 0, 1, 2, 0"
+}

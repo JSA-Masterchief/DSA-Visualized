@@ -1,0 +1,24 @@
+{
+  "title": "Level-Order Traversal",
+  "summary": "Visit a tree one level at a time, left to right, by keeping the nodes still waiting in a queue.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "breadth-first", "queue"],
+  "steps": [
+    "Put the <b>root</b> in a queue. A queue is first in, first out: the node that waited longest is served first.",
+    "Take the <b>front</b> node off the queue and record its value.",
+    "Add its <b>children</b>, left then right, to the back of the queue. They wait until everything ahead of them has been served.",
+    "Repeat until the queue is empty. Each pass of the loop handles one whole <b>level</b>, so the answer comes out level by level."
+  ],
+  "when": [
+    "Printing a tree one level at a time, such as an org chart by rank.",
+    "Finding the shortest number of steps in a grid or a graph, because each level is one more step away.",
+    "Serialising a tree so that it can be rebuilt from its levels."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the queue)", "O(w), where w is the widest level"], ["Widest possible level", "O(n) for a full bottom row"]],
+  "pitfalls": [
+    "Using a stack instead of a queue gives depth-first order, not levels.",
+    "Forgetting to skip empty children: a null child must not be queued.",
+    "Mixing levels in one answer row. The loop size is read once per level, before the children are added."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 4, 2, 6, 1, 3, null, 7"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Binary Search on the Answer",
+  "summary": "When you cannot list the answers but can check one guess quickly, binary search the range of possible answers instead of the data.",
+  "level": "Advanced",
+  "tags": ["<b>O(log range × check)</b>", "monotone check", "guess and verify"],
+  "steps": [
+    "Find the smallest and largest answer that could possibly work. Here: a speed from 1 up to the biggest pile.",
+    "Take the <b>middle</b> guess and <b>check</b> it: can Koko finish every pile in h hours at that speed?",
+    "If the guess works, the answer is this speed or lower: set <b>hi</b> to the guess. If it does not, go higher: set <b>lo</b> past it.",
+    "Repeat until lo meets hi. That is the smallest speed that works.",
+    "This only works when the check is <b>monotone</b>: once a speed works, every faster speed works too."
+  ],
+  "when": [
+    "Capacity to ship packages in d days: the smallest ship capacity that fits the schedule.",
+    "Minimum maximum sum when splitting an array, or the smallest time to finish a set of jobs."
+  ],
+  "complexity": [["Search", "O(log range × cost of one check)"], ["Koko check", "O(piles)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "The check must be monotone. If a faster speed can ever fail where a slower one works, the search can skip the answer.",
+    "Pick lo and hi so the answer is inside the range. For speeds, the top speed always works, so hi = biggest pile is safe."
+  ],
+  "inputHelp": "Pile sizes, then | and the hours, for example: 3, 6, 7, 11 | 8. The hours must be at least the number of piles."
+}

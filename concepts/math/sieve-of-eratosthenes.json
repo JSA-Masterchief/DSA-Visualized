@@ -1,0 +1,23 @@
+{
+  "title": "Sieve of Eratosthenes",
+  "summary": "Find every prime up to n by crossing out the multiples of each prime, so each composite is removed once by its smallest prime factor.",
+  "level": "Beginner",
+  "tags": ["<b>O(n log log n)</b>", "all primes up to n", "crossing out"],
+  "steps": [
+    "Write the numbers 2 to n. Nothing is crossed out yet.",
+    "Move up to the first number that is not crossed out. It is <b>prime</b>, because no smaller prime divides it.",
+    "<b>Cross out</b> its multiples, starting at its square: smaller multiples were already crossed out by smaller primes.",
+    "Repeat with the next number that is still open. Once the square of the current number is above n, every open number left is prime.",
+    "The numbers that were never crossed out are the primes."
+  ],
+  "when": [
+    "Listing primes for number theory exercises, or building a table of primes for a hash or random number generator.",
+    "Factoring many small numbers quickly: store each number's smallest prime factor while sieving."
+  ],
+  "complexity": [["Time", "O(n log log n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Start crossing out at p × p, not 2 × p: the smaller multiples are already gone, and the work is wasted.",
+    "Stop the outer loop at n, not at the square root: the inner loop does nothing once p × p is above n."
+  ],
+  "inputHelp": "A whole number from 2 to 150, for example 50. The primes up to 50 are 2, 3, 5, 7, 11 and so on."
+}

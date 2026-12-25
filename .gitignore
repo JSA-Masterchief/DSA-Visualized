@@ -1,13 +1,4 @@
-# Compiled binaries from `g++ -o solution solution.cpp`
-**/solution
-**/*.o
-**/*.out
-**/*.exe
-
 # OS / editor junk
 .DS_Store
 *.swp
-
-# scratch files from tools/verify_traces.py
-_verify.exe
-_v.json
+node_modules/

@@ -1,0 +1,23 @@
+{
+  "title": "Circular Queue",
+  "summary": "A fixed row of slots used as a queue: rear wraps round to the start, so the slots freed at the front are reused and nothing has to shift.",
+  "level": "Intermediate",
+  "tags": ["<b>O(1)</b> enqueue and dequeue", "fixed memory", "wrap-around", "ring buffer"],
+  "steps": [
+    "Keep a fixed array of <b>slots</b>, plus <b>front</b> (the oldest value) and <b>rear</b> (the newest).",
+    "To enqueue, move <b>rear</b> one slot on with <b>(rear + 1) % size</b>. The % makes it wrap from the last slot back to slot 0.",
+    "To dequeue, read the value at <b>front</b>, then move front on the same way. The slot it leaves is free to reuse.",
+    "When every slot is in use, the queue is <b>full</b> and enqueue must be refused."
+  ],
+  "when": [
+    "Audio and video buffers, where a fixed amount of memory must hold a stream.",
+    "Keyboard input or a network receive buffer, which is filled and emptied all the time without growing."
+  ],
+  "complexity": [["Enqueue", "O(1)"], ["Dequeue", "O(1)"], ["Extra space", "O(capacity), fixed"]],
+  "pitfalls": [
+    "Forgetting the % on rear or front, so the index runs off the end of the array.",
+    "Confusing empty and full: both can look like front == rear. Keep a size count to tell them apart.",
+    "Dequeuing or enqueuing without checking size first."
+  ],
+  "inputHelp": "The number of slots, then | and the operations: cap 4 | enqueue 1, enqueue 2, dequeue, enqueue 3."
+}

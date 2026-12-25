@@ -1,0 +1,23 @@
+{
+  "title": "Selection Sort",
+  "summary": "Find the smallest value left, put it at the front of the unsorted part, and repeat on the rest.",
+  "level": "Beginner",
+  "tags": ["<b>O(n²)</b>", "in place", "few swaps", "not stable"],
+  "steps": [
+    "Start with the whole array as the <b>unsorted</b> part. Position 0 is where the next smallest value belongs.",
+    "Scan the unsorted part and keep the index of the <b>smallest</b> value seen so far.",
+    "After the scan, <b>swap</b> that smallest value into the first unsorted position. The sorted part grows by one.",
+    "Repeat until one value is left. The array is then sorted.",
+    "The number of <b>swaps</b> is at most n − 1, which is why this sort is used when writes are expensive."
+  ],
+  "when": [
+    "Small lists, and places where moving data costs much more than comparing it (large records, flash memory).",
+    "Teaching the idea of a sorted prefix that grows one value at a time."
+  ],
+  "complexity": [["Best", "O(n²)"], ["Average", "O(n²)"], ["Worst", "O(n²)"], ["Swaps", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "It always scans the whole unsorted part, so an already sorted list is no faster than a reversed one.",
+    "It is not stable: swapping the smallest value forward can move an equal value past another one."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 1, 4, 2."
+}

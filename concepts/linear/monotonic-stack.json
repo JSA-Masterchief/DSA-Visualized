@@ -1,0 +1,24 @@
+{
+  "title": "Monotonic Stack",
+  "summary": "Find, for every value, the first bigger value to its right, in one pass, by keeping a stack of values that are still waiting for their answer.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "next greater element", "monotonic stack", "one pass"],
+  "steps": [
+    "Walk left to right. Keep a <b>stack of indices</b> whose answer is not known yet.",
+    "Before you push the new value, compare it with the <b>top</b> of the stack. While the top is <b>smaller</b>, the new value is its answer: write it down and pop.",
+    "Once the top is bigger than or equal to the new value, it has no answer yet. Push the new index.",
+    "The stack's values never increase from bottom to top. That is the monotonic property, and it is why a single pass is enough.",
+    "Whatever is still on the stack at the end has no bigger value to its right."
+  ],
+  "when": [
+    "Stock problems: the next day with a higher price, or how many days to wait for a warmer one.",
+    "Largest rectangle in a histogram, where each bar's left and right limits are the next smaller bars."
+  ],
+  "complexity": [["Time", "O(n): each index is pushed and popped once"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Comparing with the bottom of the stack instead of the top.",
+    "Using < where you need ≤ (or the other way round). Decide whether equal values count as bigger, and stay consistent.",
+    "Storing values instead of indices. You need the index to write the answer back into the right slot."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 2, 1, 5, 3, 6, 4. The answer is the first bigger value to the right, or - for none."
+}

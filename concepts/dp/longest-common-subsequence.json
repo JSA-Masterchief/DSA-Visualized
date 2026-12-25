@@ -1,0 +1,22 @@
+{
+  "title": "Longest Common Subsequence",
+  "summary": "Find the longest run of letters that appears in both strings in the same order, skipping letters where needed.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × m)</b>", "two strings", "diff tools"],
+  "steps": [
+    "Make a grid with the first string down the side and the second across the top. <b>dp[i][j]</b> is the LCS of the first i letters of one and the first j of the other.",
+    "If the letters match, the LCS grows by one: <b>dp[i][j] = dp[i-1][j-1] + 1</b>.",
+    "If they differ, drop one letter, either the last of the first string or the last of the second: <b>take the larger</b> of the cell above and the cell to the left.",
+    "Trace back from the bottom-right corner. Each match you pass is a letter of the answer."
+  ],
+  "when": [
+    "Diff tools that show what changed between two versions of a file.",
+    "Comparing DNA or other sequences, and measuring how similar two texts are."
+  ],
+  "complexity": [["Time", "O(n × m)"], ["Space (table)", "O(n × m)"], ["Space (two rows)", "O(m), if you only need the length"]],
+  "pitfalls": [
+    "A subsequence keeps the order but may skip letters. A substring must be one unbroken run, so the two are not the same.",
+    "Taking only the diagonal on a mismatch misses letters: the answer can come from the cell above or to the left."
+  ],
+  "inputHelp": "Two texts separated by |, for example ABCBDAB | BDCABA. Keep each under about 8 letters so the table stays readable."
+}

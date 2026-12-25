@@ -1,0 +1,23 @@
+{
+  "title": "Coin Change (Fewest Coins)",
+  "summary": "Find the smallest number of coins that adds up to an amount, when you have unlimited coins of each kind.",
+  "level": "Intermediate",
+  "tags": ["<b>O(amount × coins)</b>", "unbounded", "minimum"],
+  "steps": [
+    "Let <b>dp[a]</b> be the fewest coins that make the amount a. Start with <b>dp[0] = 0</b>, since no coins make zero.",
+    "For each amount a, try every coin c that fits. Paying with c leaves a - c, which is already solved: <b>dp[a - c] + 1</b> coins.",
+    "Take the <b>smallest</b> of those values as dp[a]. If no coin fits or every option is impossible, dp[a] stays ∞.",
+    "The answer is dp[amount], or -1 if it is still ∞."
+  ],
+  "when": [
+    "Making change with the fewest coins or notes, or any 'fewest items to reach a total' question.",
+    "Minimum cost to reach a target when each step has a fixed cost and you can repeat steps."
+  ],
+  "complexity": [["Time", "O(amount × number of coins)"], ["Space", "O(amount)"]],
+  "pitfalls": [
+    "Forgetting dp[0] = 0 makes every amount look impossible, so the whole table stays ∞.",
+    "Do not add 1 to ∞. Skip a coin when dp[a - c] is impossible, or the comparison breaks.",
+    "A greedy choice (always take the biggest coin) is not always optimal: with 1, 3, 4 and 6, greedy uses 3 coins, but 3 + 3 uses 2."
+  ],
+  "inputHelp": "Coins, then | and the amount, for example 1, 2, 5 | 11. The amount is from 0 to 20."
+}

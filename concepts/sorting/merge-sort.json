@@ -1,0 +1,23 @@
+{
+  "title": "Merge Sort",
+  "summary": "Split the array in half again and again, then merge the sorted halves back together two at a time.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b> always", "<b>stable</b>", "divide and conquer", "needs extra space"],
+  "steps": [
+    "<b>Split</b> the array into two halves. Keep splitting each half until every piece holds one value. One value is already sorted.",
+    "<b>Merge</b> two sorted halves: copy them into a buffer, then look at the two front values.",
+    "Take the <b>smaller</b> front value and write it back into the array, at the next free position.",
+    "When one half runs out, copy the rest of the other half across.",
+    "Merge pairs, then pairs of pairs, until the whole array is one sorted run. Each level of splitting costs about n steps."
+  ],
+  "when": [
+    "Sorting linked lists, and data too big for memory (external sorting merges sorted files).",
+    "Anywhere a stable sort is needed: equal keys must keep their original order."
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst", "O(n log n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "On a tie, taking the right value first makes the sort unstable. Take the left value when they are equal.",
+    "Forgetting to copy the rest of a half that is left over loses values."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 1, 4, 2."
+}

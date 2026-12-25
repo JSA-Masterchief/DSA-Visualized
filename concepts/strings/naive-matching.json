@@ -1,0 +1,23 @@
+{
+  "title": "Naive String Matching",
+  "summary": "Slide the pattern along the text one position at a time, and compare character by character until something differs.",
+  "level": "Beginner",
+  "tags": ["<b>O(n·m)</b> worst case", "no preprocessing", "brute force"],
+  "steps": [
+    "Put the pattern over the start of the text (<b>shift 0</b>).",
+    "Compare the characters from left to right and stop at the first <b>mismatch</b>.",
+    "On a mismatch, <b>slide the pattern one step right</b> and start the comparison again from its first character.",
+    "When every character matches, record the <b>start index</b> and keep sliding. Matches may overlap.",
+    "Stop when the pattern no longer fits in the rest of the text."
+  ],
+  "when": [
+    "Short patterns in short texts, where the simplest code is good enough.",
+    "A baseline to compare faster algorithms such as KMP against."
+  ],
+  "complexity": [["Best", "O(n)"], ["Average (random text)", "O(n + m)"], ["Worst", "O(n·m)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "The worst case comes from re-reading text characters after every shift: the same characters are compared again and again.",
+    "Off-by-one: the last start is n − m, so the loop must run while i + m ≤ n."
+  ],
+  "inputHelp": "A text, then | and the pattern, for example aabaacaadaabaaba | aaba."
+}

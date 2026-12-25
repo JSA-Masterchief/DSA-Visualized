@@ -1,0 +1,23 @@
+{
+  "title": "Floyd's Cycle Detection",
+  "summary": "Find out whether a linked list loops back on itself, and where the loop starts, using two pointers that move at different speeds.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "two pointers", "tortoise and hare"],
+  "steps": [
+    "Start a <b>slow</b> pointer and a <b>fast</b> pointer at the head. Slow moves one node a turn, fast moves two.",
+    "If fast reaches <b>null</b>, the list ends and has no cycle.",
+    "If slow and fast ever land on the <b>same node</b>, the list has a cycle. Fast must have lapped slow inside the loop.",
+    "To find where the loop starts, put slow back at the head and move both one node a turn. They meet at the <b>first node of the cycle</b>."
+  ],
+  "when": [
+    "Detecting a loop in linked data, such as a corrupted next pointer or a circular queue of jobs.",
+    "Finding the duplicate number in an array of n + 1 values (the same walk, on the array as a linked list)."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Checking fast.next before fast.next.next. Forgetting it crashes on a list with an even number of nodes and no cycle.",
+    "Resetting slow to the head and then moving both pointers at the same speed. Only that second phase meets at the start.",
+    "Comparing values instead of nodes. Two different nodes can hold the same value."
+  ],
+  "inputHelp": "The values, then | and the index the tail links back to, or -1 for no cycle: 3, 2, 0, -4 | 1"
+}

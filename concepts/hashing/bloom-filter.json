@@ -1,0 +1,24 @@
+{
+  "title": "Bloom Filter",
+  "summary": "A bit array that answers \"definitely not here\" or \"probably here\" for a word, using a few bits per word and no stored words.",
+  "level": "Intermediate",
+  "tags": ["<b>O(k)</b> per check", "no false negatives", "false positives possible"],
+  "steps": [
+    "Start with a row of <b>bits</b>, all 0. Pick a few <b>hash functions</b>; each gives a position in the row.",
+    "To add a word, compute its positions and set those bits to <b>1</b>. Bits are shared, so words can overlap.",
+    "To check a word, compute the same positions. If <b>any</b> bit is 0, the word was <b>certainly</b> never added.",
+    "If <b>all</b> bits are 1, the word was <b>probably</b> added. Other words may have set those bits: that is a <b>false positive</b>.",
+    "Bits cannot be cleared safely, so the filter cannot delete words. More words mean more 1s and more false positives."
+  ],
+  "when": [
+    "Skipping disk or network lookups: a database checks a Bloom filter first and reads the disk only on a maybe.",
+    "Spell checkers, web crawlers avoiding repeated URLs, and caches that ask \"have I seen this?\" cheaply."
+  ],
+  "complexity": [["Add and check", "O(k), with k hash functions"], ["Space", "O(m) bits, chosen to fit the expected words"], ["False positive rate", "about (1 - e^(-kn/m))^k"]],
+  "pitfalls": [
+    "A Bloom filter never says no to a word that was added. Treat only the \"no\" as certain.",
+    "A table of bits that is too small fills up, and almost every check says maybe.",
+    "Deleting a word by clearing its bits can clear bits that other words still need."
+  ],
+  "inputHelp": "Words to add, then | and the words to check: cat, dog, fish | cat, cow, bird. Lowercase letters only."
+}

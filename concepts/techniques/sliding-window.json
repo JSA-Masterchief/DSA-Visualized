@@ -1,0 +1,24 @@
+{
+  "title": "Sliding Window",
+  "summary": "Keep a window over the data that always meets the rule, and grow it on the right or shrink it on the left as needed.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> instead of O(n²)", "two pointers that only move forward", "substrings and subarrays"],
+  "steps": [
+    "Put a <b>left</b> and a <b>right</b> edge at the start. The window is the stretch between them.",
+    "Move <b>right</b> one step to add a character or value to the window.",
+    "If the window now breaks the rule (a repeated character), move <b>left</b> until it is fixed.",
+    "Whenever the window is valid, record its length if it is the <b>longest</b> so far.",
+    "Both edges only move forward, so each value enters and leaves the window once: one pass over the data."
+  ],
+  "when": [
+    "Longest substring without repeats, shortest substring that contains a pattern, and longest run with at most k changes.",
+    "Maximum sum of k consecutive values, and rate limits that count events in the last few seconds."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (a set of the window)", "O(min(n, alphabet))"], ["Extra space (a fixed-size window)", "O(1)"]],
+  "pitfalls": [
+    "Shrinking the window with an if instead of a while can leave a repeat in place.",
+    "Remove the character at the left edge before moving it, or the set keeps a letter that is no longer in the window.",
+    "Starting the length count at 0 instead of 1 gives the wrong answer for a window of one character."
+  ],
+  "inputHelp": "Any text, for example abcabcbb. The answer is the length of the longest stretch with no letter repeated."
+}

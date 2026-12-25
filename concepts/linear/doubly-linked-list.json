@@ -1,0 +1,23 @@
+{
+  "title": "Doubly Linked List",
+  "summary": "A chain of nodes that links both ways, so you can step backwards and remove a node knowing both of its neighbours.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> insert or delete once you have the node", "two links per node", "walks both ways"],
+  "steps": [
+    "Each <b>node</b> holds a value, a <b>next</b> pointer and a <b>prev</b> pointer. The head has prev = null.",
+    "To insert between two nodes, set the <b>new node's</b> prev and next first, then point the neighbours back at it.",
+    "To delete a node, point its <b>prev.next</b> past it and its <b>next.prev</b> back past it. Then nothing refers to it.",
+    "Both directions must agree. If A.next is B, then B.prev must be A."
+  ],
+  "when": [
+    "Browser history (back and forward), an editor's undo chain, or a music playlist that moves both ways.",
+    "Caches such as LRU, which must move an item to the front and drop one from the back in O(1)."
+  ],
+  "complexity": [["Insert or delete when you hold the node", "O(1)"], ["Search", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Updating only one direction. The forward walk looks fine while the backward walk breaks.",
+    "Forgetting the head case (no prev to fix) and the tail case (no next to fix).",
+    "Mixing up the order: set the new node's own links before you change its neighbours."
+  ],
+  "inputHelp": "Operations separated by commas: append 2, append 6, insert 4 after 2, delete 6, find 4."
+}

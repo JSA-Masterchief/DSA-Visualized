@@ -1,0 +1,23 @@
+{
+  "title": "A* Search",
+  "summary": "Find the shortest path on a grid by expanding the cell that looks cheapest overall: the steps so far plus a straight-line guess of the steps still to go.",
+  "level": "Advanced",
+  "tags": ["<b>f = g + h</b>", "heuristic search", "shortest path", "grids and maps"],
+  "steps": [
+    "Put the start in the <b>open set</b> with g = 0 (steps taken so far) and h (an estimate of steps left to the target).",
+    "Take the open cell with the lowest <b>f = g + h</b>. Move it to the <b>closed set</b> so it is never expanded twice.",
+    "For each open neighbour, compute g = the step count through the current cell. If that beats the best g so far, record it, remember the parent, and add the neighbour to the open set.",
+    "Stop when the target is taken from the open set. Follow the parent links back to the start to get the path.",
+    "If the open set runs out first, the target cannot be reached."
+  ],
+  "when": [
+    "Game pathfinding and robot navigation on grids and maps.",
+    "Any shortest-path problem where you can estimate the remaining cost without overestimating it."
+  ],
+  "complexity": [["Time", "O(E log V) with a good heuristic; worst case the same as Dijkstra"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "An overestimating heuristic (h larger than the true remaining cost) can return a longer path than the shortest one.",
+    "Forgetting the closed set: a cell can be expanded many times, and the search slows down."
+  ],
+  "inputHelp": "Rows of the maze separated by /. Use S for the start, T for the target, # for a wall and . for an open cell. Example: S..# / .#.. / ...T. Every row needs the same length."
+}

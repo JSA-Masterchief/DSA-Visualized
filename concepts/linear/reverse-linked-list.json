@@ -1,0 +1,24 @@
+{
+  "title": "Reverse a Linked List",
+  "summary": "Turn every arrow around in one pass, keeping three pointers so that no part of the list is lost while you work.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "in place", "three pointers"],
+  "steps": [
+    "Start with <b>prev</b> = null and <b>curr</b> = the head.",
+    "Save <b>next</b> = curr's next node first. Once you flip the arrow, that is the only way to reach the rest.",
+    "Point <b>curr.next</b> back at prev. The arrow now runs backwards.",
+    "Move <b>prev</b> onto curr, and <b>curr</b> onto the saved next. Repeat.",
+    "When curr is null, prev is the old last node, which is now the <b>new head</b>."
+  ],
+  "when": [
+    "Undo or history chains that need to be read newest first.",
+    "A common interview step: reverse a part of a list, then check whether it is a palindrome."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Forgetting to save next before flipping the arrow: the rest of the list is then unreachable.",
+    "Returning the old head. After the loop, prev is the new head; curr is already null.",
+    "Single-node and empty lists need no special case, because the loop simply runs zero or one time."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 1, 2, 3, 4, 5. The list is built in that order."
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Singly Linked List",
+  "summary": "A chain of nodes where each node holds a value and a pointer to the next one, so inserts and deletes only re-wire pointers.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> insert at the head", "<b>O(n)</b> search", "no index access", "pointer re-wiring"],
+  "steps": [
+    "Each <b>node</b> holds a value and a <b>next</b> pointer. The last node points at <b>null</b>.",
+    "You can only reach a node by starting at the <b>head</b> and following next pointers.",
+    "To insert after a node, first point the <b>new node</b> at the node that follows, then point the old node at the new one.",
+    "To delete a node, point the node <b>before</b> it past it. Nothing else moves, so the removed node is simply dropped.",
+    "To find a value, walk from the head, one node at a time, until you see it or reach null."
+  ],
+  "when": [
+    "Stacks and queues built on a chain, where the front or the head is what you touch most.",
+    "Places where you insert and delete in the middle often and never need to jump to position 500."
+  ],
+  "complexity": [["Insert or delete at the head", "O(1)"], ["Insert or delete after a known node", "O(1)"], ["Search or access by position", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Set the new node's next before you overwrite the old pointer. Doing it the other way drops the rest of the list.",
+    "Deleting needs the node before the target. Keep a prev pointer while you walk.",
+    "Check for an empty list (head is null) before you read head.next."
+  ],
+  "inputHelp": "Operations separated by commas: push 5, append 7, insert 3 after 5, delete 7, find 3."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Tree Traversals",
+  "summary": "Visit every node of a binary tree exactly once, choosing whether each node is handled before, between, or after its two subtrees.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "recursion", "preorder, inorder, postorder"],
+  "steps": [
+    "Start a <b>walk</b> at the root. A walk on an empty node returns at once.",
+    "<b>Preorder</b> records the node first, then walks the left and right subtrees. Use it to copy a tree.",
+    "<b>Inorder</b> walks the left subtree, records the node, then walks the right one. On a search tree it lists the keys in <b>sorted order</b>.",
+    "<b>Postorder</b> walks both subtrees first and records the node last. Use it to delete a tree, children before parents.",
+    "The <b>call stack</b> holds the walks still waiting. The top one is the call running now, and each call returns to the one below it."
+  ],
+  "when": [
+    "Inorder on a search tree to read its keys in order.",
+    "Postorder to free or evaluate an expression tree, where each operator needs its operands first.",
+    "Preorder to save a tree to a file and rebuild it later."
+  ],
+  "complexity": [["Every order", "O(n)"], ["Extra space (the call stack)", "O(h), the tree height"], ["Worst case height", "O(n) for a lopsided tree"]],
+  "pitfalls": [
+    "The three orders differ only in where the visit line sits. Moving that one line is the whole change.",
+    "Forgetting the empty-node check: the walk calls itself on a null child and crashes.",
+    "Expecting sorted output from inorder on a tree that is not a search tree."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot, then | and the order: 4, 2, 6, 1, 3, null, 7 | inorder"
+}

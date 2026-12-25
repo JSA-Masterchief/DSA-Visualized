@@ -1,0 +1,23 @@
+{
+  "title": "Lower Bound",
+  "summary": "Find the first position where a value is at least x in sorted data, by binary search that keeps the answer inside the range.",
+  "level": "Intermediate",
+  "tags": ["<b>O(log n)</b>", "first position", "binary search variant"],
+  "steps": [
+    "Use a range [lo, hi) that starts as the whole array. The end, hi, is one past the last index, so it can equal the length.",
+    "Look at the <b>middle</b> value. If it is smaller than x, the answer must be to its right: set <b>lo</b> to the middle plus one.",
+    "If it is at least x, the middle could be the first one that is big enough, so keep it: set <b>hi</b> to the middle.",
+    "Repeat until lo meets hi. That index is the answer: the first value at least x, or the length if none is."
+  ],
+  "when": [
+    "Insert positions in a sorted list: insert x before its first equal or bigger neighbour.",
+    "Counting values smaller than x in sorted data, which is the answer itself.",
+    "C++ std::lower_bound and Python bisect_left do this."
+  ],
+  "complexity": [["Search", "O(log n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "With duplicates, the answer is the first equal value, not any of them: keep the middle when it is equal (hi = mid).",
+    "A missing value is not an error: the answer is the index where it would be inserted, and that may be the length."
+  ],
+  "inputHelp": "A list, then | and the value x, for example: 1, 3, 3, 3, 5, 8 | 3. The list is sorted for you."
+}

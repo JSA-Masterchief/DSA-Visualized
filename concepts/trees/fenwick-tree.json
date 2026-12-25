@@ -1,0 +1,24 @@
+{
+  "title": "Fenwick Tree",
+  "summary": "A compact array that answers prefix sums and point changes in logarithmic time, using the lowest set bit of each index to decide which cells to touch.",
+  "level": "Advanced",
+  "tags": ["<b>O(log n)</b> update and prefix sum", "binary indexed tree", "i & -i"],
+  "steps": [
+    "Cell i stores the sum of the <b>range that ends at i</b>. Its length is the lowest set bit of i, which is <b>i & -i</b>.",
+    "<b>Update</b> a value at i: add the change to cell i, then move to <b>i += i & -i</b>, the next cell that covers i. Repeat until you pass the end.",
+    "<b>Prefix sum</b> up to i: add cell i, then move to <b>i -= i & -i</b>, which drops the lowest set bit. The cells visited cover 1..i with no overlap.",
+    "The two loops are the whole structure: no pointers and no extra nodes, just one array of length n + 1."
+  ],
+  "when": [
+    "Running totals with changing values, such as a live count of items in each time bucket.",
+    "Counting inversions or ranks in a stream of numbers.",
+    "Any sum where a segment tree would work, but the code and memory should stay small."
+  ],
+  "complexity": [["Point update", "O(log n)"], ["Prefix sum", "O(log n)"], ["Build by n updates", "O(n log n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Using 0-based indices directly. The bit trick needs indices starting at 1, so shift the input by one.",
+    "Writing i += 1 instead of i += i & -i: the update then touches a different set of cells and the sums come out wrong.",
+    "Expecting a range sum from one query. Subtract two prefix sums: sum(r) minus sum(l - 1)."
+  ],
+  "inputHelp": "The values, then | and the operations, with 1-based positions: add 3 4 adds 4 to position 3, sum 5 is the sum of the first 5. Example: 3, 2, -1, 6, 5, 4, -3, 3 | add 3 4, sum 5"
+}

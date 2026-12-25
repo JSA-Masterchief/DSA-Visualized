@@ -1,0 +1,24 @@
+{
+  "title": "Binary Search Tree: Delete",
+  "summary": "Remove a key from a search tree without breaking its order, using one of three cases depending on how many children the node has.",
+  "level": "Intermediate",
+  "tags": ["<b>O(h)</b> per delete", "three cases", "inorder successor"],
+  "steps": [
+    "Find the node with the key, walking down the tree the same way as a search.",
+    "<b>No children</b>: the node is a leaf. Remove it and let its parent forget it.",
+    "<b>One child</b>: the child takes the node's place. The whole subtree below the child moves up with it.",
+    "<b>Two children</b>: find the <b>inorder successor</b>, the smallest key in the right subtree. Copy its value into the node, then delete the successor's old node. That node has no left child, so it is one of the two easy cases.",
+    "Every rule keeps the keys in order, so an inorder walk still lists them sorted."
+  ],
+  "when": [
+    "Removing a user or an entry from an ordered index or a sorted map.",
+    "Any tree that is updated over time, such as a scheduler keyed by due time."
+  ],
+  "complexity": [["Delete (average)", "O(log n)"], ["Delete (worst, a lopsided tree)", "O(n)"], ["Extra space", "O(h) for the recursion"]],
+  "pitfalls": [
+    "Replacing a two-child node with its left child. That drops the whole right subtree.",
+    "Using the predecessor instead is also valid, but mixing the two rules in one function is a common bug.",
+    "Forgetting to update the parent's pointer, which keeps a removed node reachable."
+  ],
+  "inputHelp": "The keys to insert, then | delete and the key to remove: 50, 30, 70, 20, 40, 60, 80 | delete 30"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Z-Algorithm",
+  "summary": "Compute, for every position, how far the text matches the start of the string, reusing earlier work so each letter is compared only a few times.",
+  "level": "Advanced",
+  "tags": ["<b>O(n + m)</b>", "one pass", "Z array"],
+  "steps": [
+    "Join the pattern, a separator <b>$</b> and the text: pattern$text. The separator can never match a letter.",
+    "Compute <b>Z[i]</b>: the length of the longest substring starting at i that equals the start of the whole string.",
+    "Keep the <b>Z-box</b> [l, r]: the span with the furthest right end that already matches a prefix. Inside it, Z[i] can start from the mirror value Z[i − l].",
+    "Only extend a Z value past the box by comparing new letters. The box then moves right.",
+    "Any Z[i] equal to the pattern length is a match. The pattern starts at i − (pattern length) − 1 in the text."
+  ],
+  "when": [
+    "Pattern matching, when one pass over a joined string is simpler than two data structures.",
+    "Finding the longest prefix that repeats, for example the period of a string."
+  ],
+  "complexity": [["Preprocessing and search", "O(n + m)"], ["Extra space", "O(n + m)"]],
+  "pitfalls": [
+    "The separator must not appear in the pattern or the text, or matches can run across the join.",
+    "Update the box only when i + Z[i] − 1 is further right than r. Moving it left breaks the reuse step."
+  ],
+  "inputHelp": "A text, then | and the pattern, for example aabcaabxaaz | aab. Avoid the $ sign, which is used as the separator."
+}

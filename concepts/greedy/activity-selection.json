@@ -1,0 +1,23 @@
+{
+  "title": "Activity Selection",
+  "summary": "Pick the largest set of non-overlapping intervals by always taking the one that ends earliest.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b>", "greedy", "earliest end first"],
+  "steps": [
+    "Sort the intervals by their <b>end time</b>, earliest first.",
+    "Remember when the last chosen interval <b>ends</b>. Nothing is chosen at the start, so there is no end yet.",
+    "Look at the next interval. If it <b>starts</b> at or after that end, take it.",
+    "Otherwise it overlaps the last one you took: <b>skip</b> it.",
+    "Ending earliest leaves the most room for the rest, so no other choice can fit more intervals."
+  ],
+  "when": [
+    "Booking one room, one slot or one machine for as many jobs as possible.",
+    "Picking non-overlapping shifts or talks that share one hall."
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst", "O(n log n)"], ["Extra space", "O(n) for the sorted copy"]],
+  "pitfalls": [
+    "Picking the shortest or the earliest-starting interval first can block two better ones.",
+    "Decide whether touching counts as overlap. Here an interval that starts exactly when another ends is allowed."
+  ],
+  "inputHelp": "Intervals as start-end, separated by commas, with the start before the end: 1-4, 3-5, 0-6."
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Edit Distance",
+  "summary": "Count the fewest inserts, deletes and replacements that turn one word into another.",
+  "level": "Advanced",
+  "tags": ["<b>O(n × m)</b>", "Levenshtein distance", "spell checking"],
+  "steps": [
+    "Grid: letters of the first word down the side, the second word across the top. <b>dp[i][j]</b> is the cost to turn the first i letters into the first j.",
+    "Matching letters cost nothing: <b>dp[i][j] = dp[i-1][j-1]</b>.",
+    "Otherwise pay 1 for the cheapest move: <b>replace</b> (diagonal), <b>delete</b> (from above) or <b>insert</b> (from the left).",
+    "Trace back from the corner to list the edits. The corner value is the distance."
+  ],
+  "when": [
+    "Spell checkers and 'did you mean' suggestions: find the closest dictionary word.",
+    "Comparing sequences such as DNA, and fuzzy matching in search boxes."
+  ],
+  "complexity": [["Time", "O(n × m)"], ["Space (table)", "O(n × m)"], ["Space (two rows)", "O(m), if you only need the distance"]],
+  "pitfalls": [
+    "Forgetting the first row and column: dp[i][0] = i and dp[0][j] = j are the base cases.",
+    "A match must cost 0 and must not add 1. Adding 1 for every cell gives the wrong distance for words that share letters."
+  ],
+  "inputHelp": "Two words separated by |, for example kitten | sitting. Keep each under about 8 letters so the table stays readable."
+}

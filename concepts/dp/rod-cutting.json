@@ -1,0 +1,22 @@
+{
+  "title": "Rod Cutting",
+  "summary": "Cut a rod into pieces to earn the most money, given the price of each piece length.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n²)</b>", "unbounded", "maximum revenue"],
+  "steps": [
+    "Let <b>r[len]</b> be the most money a rod of length len can earn. A rod of length 0 earns 0.",
+    "The first piece has some length i. It earns <b>price[i]</b>, and the rest of the rod, length len - i, earns <b>r[len - i]</b>, which is already solved.",
+    "Try every first piece length i and keep the largest <b>price[i] + r[len - i]</b>.",
+    "The answer is r[n] for the whole rod. Record the first piece for each length to read off how to cut it."
+  ],
+  "when": [
+    "Cutting stock: sawing timber or steel into pieces that sell for different prices.",
+    "The same shape as unbounded knapsack and coin change: reuse the answers for smaller sizes."
+  ],
+  "complexity": [["Time", "O(n²)"], ["Space", "O(n)"]],
+  "pitfalls": [
+    "Not trying the whole rod as one piece. Sometimes no cut is best: a single long piece can beat several short ones.",
+    "Mixing up the price index. The price list starts at length 1, so the price of length i is at position i - 1 in a 0-based list."
+  ],
+  "inputHelp": "The price of each piece length, starting at length 1, separated by commas: 1, 5, 8, 9 means length 1 sells for 1, length 2 for 5, and so on. The rod length is the number of prices."
+}

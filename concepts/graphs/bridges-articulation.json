@@ -1,0 +1,23 @@
+{
+  "title": "Bridges and Articulation Points",
+  "summary": "Find the edges and nodes whose removal would split a network, using one depth-first search and the low-link values that track how far back each part can reach.",
+  "level": "Advanced",
+  "tags": ["<b>O(V + E)</b>", "undirected graph", "low-link", "critical edges"],
+  "steps": [
+    "Run a depth-first search. Give each node a <b>discovery time</b> and a <b>low</b> value, starting equal.",
+    "A neighbour that is already visited (not the edge you came in on) is a second route: lower your low to its discovery time.",
+    "When you return from a child, take the smaller of your low and the child's low.",
+    "If the child's low is <b>greater than</b> your discovery time, nothing under the child reaches above you: the edge to the child is a <b>bridge</b>.",
+    "A node is an <b>articulation point</b> when a child's low is at least its discovery time. The start node is one when it has two or more separate branches."
+  ],
+  "when": [
+    "Finding single points of failure in a network: the cables or routers whose loss splits it.",
+    "Planning which roads to close, or which connections a graph of services cannot survive without."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "Not skipping the edge you came in on: the parent edge would look like a second route, and no bridge would ever be found.",
+    "Using the start node's rule for other nodes: the start is an articulation point when it has two or more children, while other nodes use the low test."
+  ],
+  "inputHelp": "Undirected edges as A-B, separated by commas. Example: A-B, B-C, C-A, C-D, D-E, E-F, F-D, E-G has bridges C-D and E-G, and articulation points C, D, and E."
+}

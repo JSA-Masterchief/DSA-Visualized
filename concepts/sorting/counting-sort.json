@@ -1,0 +1,23 @@
+{
+  "title": "Counting Sort",
+  "summary": "Count how many times each whole-number value appears, turn the counts into end positions, then drop every value into its slot.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n + k)</b>", "<b>stable</b>", "no comparisons", "whole numbers only"],
+  "steps": [
+    "Make a <b>count</b> for every possible value from 0 to k. Read the input once and add one to the count of each value you see.",
+    "Turn the counts into <b>running totals</b>. The total for a value is where its block of copies ends in the output.",
+    "Read the input <b>backwards</b>. For each value, take the next slot down from its total and write the value there.",
+    "Going backwards is what keeps equal values in their original order: the later copy takes the later slot.",
+    "The input values are never compared with each other. Each one is placed by its value alone."
+  ],
+  "when": [
+    "Sorting many small whole numbers, such as ages, exam scores or pixel brightness.",
+    "As the stable inner step of radix sort, which sorts one digit at a time."
+  ],
+  "complexity": [["Best", "O(n + k)"], ["Average", "O(n + k)"], ["Worst", "O(n + k)"], ["Extra space", "O(n + k)"]],
+  "pitfalls": [
+    "Using it when k is huge (for example, values up to a billion): the count array then costs far more than the input.",
+    "Placing values from the front instead of the back breaks stability, which matters when the values carry other data."
+  ],
+  "inputHelp": "Whole numbers from 0 to 20, separated by commas, for example 4, 2, 2, 8, 3."
+}

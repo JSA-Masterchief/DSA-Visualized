@@ -1,0 +1,23 @@
+{
+  "title": "Manacher's Algorithm",
+  "summary": "Find the longest palindrome in a string in linear time by reusing the mirror image of the widest palindrome found so far.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b>", "longest palindromic substring", "mirror reuse"],
+  "steps": [
+    "Insert <b>#</b> between the letters and at both ends. Now every palindrome, even one with an even number of letters, has a middle cell.",
+    "For each centre, the <b>radius</b> is how far the palindrome extends on each side. The radius is the length of the palindrome in the original text.",
+    "Keep the <b>right edge</b> of the widest palindrome found so far. A centre inside it starts with the radius of its <b>mirror</b> image, so those letters are not compared again.",
+    "Expand each centre only as far as the letters match, and move the centre and right edge when the palindrome reaches further right.",
+    "The largest radius gives the answer: copy the letters that sit under it from the original string."
+  ],
+  "when": [
+    "Text processing: finding repeated mirrored patterns, such as DNA palindromes.",
+    "Interview and contest problems where O(n²) expansion from every centre is too slow."
+  ],
+  "complexity": [["Best, average and worst", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Without the # markers, odd and even palindromes need two separate loops.",
+    "Compute the start from the radius as (centre − radius) / 2: the radius is in transformed units, not letters."
+  ],
+  "inputHelp": "Any word of up to 30 letters, for example bananas. The longest palindrome in it is anana."
+}

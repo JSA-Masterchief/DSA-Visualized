@@ -1,0 +1,23 @@
+{
+  "title": "Kruskal's Minimum Spanning Tree",
+  "summary": "Connect every node of a weighted graph as cheaply as possible by taking edges from cheapest to dearest, skipping any edge that would close a loop.",
+  "level": "Intermediate",
+  "tags": ["<b>O(E log E)</b>", "minimum spanning tree", "greedy", "union-find"],
+  "steps": [
+    "<b>Sort</b> all the edges by weight, cheapest first. Put every node in its own set.",
+    "Take the next edge u-v. If u and v are in <b>different sets</b>, keep the edge and merge the two sets.",
+    "If u and v are already in the <b>same set</b>, keeping the edge would make a loop: skip it.",
+    "Stop once you have kept one edge fewer than the number of nodes (or when the edges run out).",
+    "The kept edges are the minimum spanning tree. If the graph has several pieces, you get a forest instead."
+  ],
+  "when": [
+    "Network design: the cheapest set of links that keeps every site connected.",
+    "Clustering: stop early to split data into groups with the largest gaps between them."
+  ],
+  "complexity": [["Time", "O(E log E), dominated by the sort"], ["Space", "O(V + E)"]],
+  "pitfalls": [
+    "Forgetting to sort first: the greedy choice only works in weight order.",
+    "Checking the nodes instead of the sets: two nodes in the same set are connected already, even if they do not share an edge."
+  ],
+  "inputHelp": "Undirected edges as A-B 7, separated by commas, with a weight. Example: A-B 7, A-D 5, B-C 8, B-D 9, B-E 7, C-E 5. The start is not used here."
+}

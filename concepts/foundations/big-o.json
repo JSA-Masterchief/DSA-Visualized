@@ -1,0 +1,22 @@
+{
+  "title": "Big-O: How Work Grows",
+  "summary": "Big-O describes how the number of steps grows as the input gets bigger, so you can compare two ways of solving a problem before you run them.",
+  "level": "Beginner",
+  "tags": ["<b>growth rate</b>", "worst-case thinking", "constants ignored"],
+  "steps": [
+    "Let <b>n</b> be the size of the input: how many items the algorithm handles.",
+    "Count the steps for that n. One loop over the items is about <b>n</b> steps; a loop inside a loop is about <b>n × n</b>.",
+    "Drop constants and small terms: 3n + 5 steps is still <b>O(n)</b>, and n² + n steps is <b>O(n²)</b>.",
+    "Compare how the totals <b>grow</b>, not single numbers. At n = 10 an O(n²) method can look fine; at n = 1,000,000 it cannot finish."
+  ],
+  "when": [
+    "Choosing between two ways to solve the same problem before you write either one.",
+    "Spotting slow code: a loop nested inside another loop over the same data is usually O(n²)."
+  ],
+  "complexity": [["Constant", "O(1)"], ["Logarithmic", "O(log n)"], ["Linear", "O(n)"], ["Linearithmic", "O(n log n)"], ["Quadratic", "O(n²)"]],
+  "pitfalls": [
+    "Big-O ignores constant factors: an O(n) method with a huge constant can be slower than O(n²) on small inputs.",
+    "Big-O describes growth. Two loops one after the other add up to O(n), not O(n²)."
+  ],
+  "inputHelp": "A whole number from 1 to 40, for example 16. The frames show every size from 1 up to n."
+}

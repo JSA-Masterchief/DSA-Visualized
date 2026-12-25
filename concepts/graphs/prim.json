@@ -1,0 +1,23 @@
+{
+  "title": "Prim's Minimum Spanning Tree",
+  "summary": "Connect every node of a weighted graph with the least total edge weight, by growing one tree from a start node and always adding the cheapest edge that reaches a new node.",
+  "level": "Intermediate",
+  "tags": ["<b>O(E log V)</b>", "minimum spanning tree", "greedy", "priority queue"],
+  "steps": [
+    "Start a tree with any single node. Its edges go into a <b>priority queue</b>, ordered by weight.",
+    "Take the <b>cheapest</b> edge from the queue.",
+    "If its far end is already in the tree, the edge would make a loop: <b>skip</b> it.",
+    "Otherwise add the new node and the edge to the tree. Push that node's edges to nodes outside the tree.",
+    "Stop when every node is in the tree. The chosen edges are the minimum spanning tree."
+  ],
+  "when": [
+    "Laying out the cheapest network of cables, pipes or roads that connects every site.",
+    "Clustering, image segmentation, and as a subroutine in approximation algorithms."
+  ],
+  "complexity": [["Time (binary heap)", "O(E log V)"], ["Space", "O(V + E)"]],
+  "pitfalls": [
+    "Adding the cheapest edge anywhere, not only the ones that touch the tree: that can create a separate piece.",
+    "Forgetting that a spanning tree of a disconnected graph does not exist: Prim only reaches the start's part."
+  ],
+  "inputHelp": "Undirected edges as A-B 4, separated by commas, with an optional weight (negative is allowed). Add | start A to pick the start. Example: A-B 4, A-C 2, B-C 1, B-D 5, C-D 8."
+}

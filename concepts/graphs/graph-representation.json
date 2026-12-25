@@ -1,0 +1,22 @@
+{
+  "title": "Graph Representation",
+  "summary": "Store a graph either as an adjacency matrix (a table of every pair) or as adjacency lists (each node's neighbours), and choose by how many edges there are.",
+  "level": "Beginner",
+  "tags": ["<b>O(n²) matrix</b>", "<b>O(n + m) lists</b>", "sparse vs dense", "foundation"],
+  "steps": [
+    "Give every node a number or a name so it has a row and column in the <b>matrix</b>.",
+    "For each edge u to v, write its weight in row <b>u</b>, column <b>v</b>. For an undirected edge, also write it in row v, column u.",
+    "Or, for <b>adjacency lists</b>, add v to the list of u (and u to the list of v when undirected).",
+    "Use the matrix to check \"is there an edge from u to v?\" in one step. Use the lists to visit only the real neighbours of a node."
+  ],
+  "when": [
+    "The matrix suits dense graphs (many edges), small graphs, and fast edge checks such as Floyd-Warshall.",
+    "The lists suit sparse graphs (few edges): road maps, social networks, the web."
+  ],
+  "complexity": [["Matrix space", "O(n²)"], ["List space", "O(n + m)"], ["Check one edge (matrix / list)", "O(1) / O(degree)"], ["Visit all neighbours of u", "O(n) / O(degree of u)"]],
+  "pitfalls": [
+    "Forgetting the mirror entry for an undirected edge: the graph then looks directed by accident.",
+    "Using the matrix for a huge, sparse graph: most cells stay 0 and waste memory."
+  ],
+  "inputHelp": "Edges as A-B 4 (undirected) or A->B 4 (directed), separated by commas, with an optional weight. Example: A-B 4, A-C 2, B-C 1. Add | start A to pick a start node."
+}

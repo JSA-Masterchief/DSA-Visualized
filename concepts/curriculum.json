@@ -1,0 +1,30 @@
+{
+  "modules": [
+    {"id": "foundations", "title": "Foundations", "blurb": "How to measure an algorithm, how memory holds data, and how a function calls itself.",
+     "concepts": ["big-o", "array-operations", "dynamic-array", "recursion-call-stack", "bit-tricks"]},
+    {"id": "searching", "title": "Searching", "blurb": "Finding one value fast: check everything, or throw half away each step.",
+     "concepts": ["linear-search", "binary-search", "lower-bound", "binary-search-on-answer", "jump-search", "interpolation-search"]},
+    {"id": "sorting", "title": "Sorting", "blurb": "Ten ways to put things in order, from the obvious to the clever, and why each one is fast or slow.",
+     "concepts": ["bubble-sort", "selection-sort", "insertion-sort", "shell-sort", "merge-sort", "quick-sort", "heap-sort", "counting-sort", "radix-sort", "bucket-sort"]},
+    {"id": "linear", "title": "Linked lists, stacks and queues", "blurb": "Structures where order is everything: chains of nodes, last-in-first-out, first-in-first-out.",
+     "concepts": ["singly-linked-list", "reverse-linked-list", "doubly-linked-list", "floyd-cycle-detection", "stack", "balanced-brackets", "infix-to-postfix", "queue", "circular-queue", "deque", "monotonic-stack", "monotonic-queue"]},
+    {"id": "hashing", "title": "Hashing", "blurb": "Turning a key into an address so lookups take one step instead of a search.",
+     "concepts": ["hash-chaining", "linear-probing", "quadratic-probing", "rehashing", "bloom-filter"]},
+    {"id": "techniques", "title": "Array techniques", "blurb": "Patterns that turn slow nested loops into a single pass.",
+     "concepts": ["two-pointers", "sliding-window", "prefix-sums", "difference-array", "kadane", "dutch-national-flag"]},
+    {"id": "trees", "title": "Trees", "blurb": "Hierarchies: walking them, keeping them sorted, keeping them balanced, and answering range questions.",
+     "concepts": ["tree-traversals", "level-order", "bst-insert-search", "bst-delete", "avl-tree", "binary-heap", "heapify", "trie", "segment-tree", "lazy-segment-tree", "fenwick-tree", "lowest-common-ancestor"]},
+    {"id": "graphs", "title": "Graphs", "blurb": "Networks of things: how to explore them, order them, connect them and find the cheapest way through.",
+     "concepts": ["graph-representation", "bfs", "dfs", "topological-sort", "cycle-detection", "bipartite-check", "union-find", "dijkstra", "bellman-ford", "floyd-warshall", "a-star", "prim", "kruskal", "strongly-connected-components", "bridges-articulation"]},
+    {"id": "dp", "title": "Dynamic programming", "blurb": "Solve each small problem once, write the answer down, and build the big answer from the small ones.",
+     "concepts": ["memoization", "climbing-stairs", "coin-change", "knapsack-01", "longest-common-subsequence", "edit-distance", "longest-increasing-subsequence", "unique-paths", "matrix-chain", "rod-cutting"]},
+    {"id": "greedy", "title": "Greedy algorithms", "blurb": "Take the best-looking choice now and never look back, and when that is provably enough.",
+     "concepts": ["activity-selection", "fractional-knapsack", "huffman-coding", "interval-merging", "jump-game"]},
+    {"id": "backtracking", "title": "Backtracking", "blurb": "Try a choice, go deeper, and undo it the moment it can no longer work.",
+     "concepts": ["subsets", "permutations", "n-queens", "sudoku-solver", "maze-solving"]},
+    {"id": "strings", "title": "String algorithms", "blurb": "Finding a pattern in text without re-reading characters you have already seen.",
+     "concepts": ["naive-matching", "kmp", "rabin-karp", "z-algorithm", "manacher"]},
+    {"id": "math", "title": "Maths and geometry", "blurb": "Number theory and plane geometry that show up everywhere, from cryptography to maps.",
+     "concepts": ["euclid-gcd", "sieve-of-eratosthenes", "fast-exponentiation", "convex-hull", "line-sweep"]}
+  ]
+}

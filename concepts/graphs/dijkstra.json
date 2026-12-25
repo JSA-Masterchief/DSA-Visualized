@@ -1,0 +1,23 @@
+{
+  "title": "Dijkstra's Shortest Paths",
+  "summary": "Find the cheapest route from one node to every other by always settling the closest unsettled node next.",
+  "level": "Intermediate",
+  "tags": ["<b>O((V + E) log V)</b>", "non-negative weights", "priority queue", "greedy"],
+  "steps": [
+    "Give the start distance <b>0</b> and every other node <b>∞</b>. Put the start in a priority queue.",
+    "Take the node with the <b>smallest distance</b> out of the queue. Its distance is now final: nothing can beat it, because every other route is already at least as long.",
+    "<b>Relax</b> each of its edges: if going through this node reaches a neighbour more cheaply, write down the new distance and add the neighbour to the queue.",
+    "Skip queue entries that are out of date (the node was already settled more cheaply).",
+    "When the queue is empty, every distance is the shortest one. The edges that improved a distance form the shortest-path tree."
+  ],
+  "when": [
+    "Road maps and navigation, network routing (OSPF), any graph with non-negative costs.",
+    "Use BFS instead when every edge costs the same, and Bellman-Ford when weights can be negative."
+  ],
+  "complexity": [["With a binary heap", "O((V + E) log V)"], ["With an array (dense graphs)", "O(V²)"], ["Extra space", "O(V)"]],
+  "pitfalls": [
+    "Negative edge weights break it: a settled distance might later improve.",
+    "Without the stale-entry check, old queue entries cause repeated work."
+  ],
+  "inputHelp": "Edges as A-B 4 (undirected) or A->B 4 (directed), separated by commas. Add | start A to pick the start."
+}

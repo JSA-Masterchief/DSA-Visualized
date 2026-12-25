@@ -1,0 +1,22 @@
+{
+  "title": "N Queens",
+  "summary": "Place n queens on an n by n board so that no two attack each other, one row at a time, undoing the last placement whenever a row has no safe square.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n!)</b> worst case", "backtracking", "pruning"],
+  "steps": [
+    "Place a queen in the first row, in the first column that no queen attacks.",
+    "Move to the next row and place a queen the same way. A square is attacked if it shares a column or a diagonal with a queen.",
+    "If a row has <b>no safe column</b>, stop going deeper. Remove the queen in the row above and move it to its next column.",
+    "Keep going until every row has a queen. That placement is an answer."
+  ],
+  "when": [
+    "Any problem where you build a solution step by step and can check each step against the rules.",
+    "Puzzles and scheduling with conflicts, such as placing rooks, timetabling or circuit layout."
+  ],
+  "complexity": [["Best", "O(n) when the first row works out"], ["Average", "Far below n!, since most branches are cut early"], ["Worst", "O(n!)"], ["Extra space", "O(n) for the queens and the recursion"]],
+  "pitfalls": [
+    "Check the diagonals too. Two queens share a diagonal when the row gap equals the column gap.",
+    "Remove the queen before trying the next column. Otherwise the old queen still blocks squares and the search misses answers."
+  ],
+  "inputHelp": "A whole number from 4 to 8: the size of the board. Try 6."
+}

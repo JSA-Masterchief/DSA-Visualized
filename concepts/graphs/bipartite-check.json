@@ -1,0 +1,23 @@
+{
+  "title": "Bipartite Check",
+  "summary": "Decide whether a graph can be split into two sides so that every edge crosses between them, by colouring with a BFS and watching for a clash.",
+  "level": "Intermediate",
+  "tags": ["<b>O(V + E)</b>", "two-colouring", "BFS", "odd cycle"],
+  "steps": [
+    "Pick any unvisited node, give it <b>side 1</b>, and put it in a queue.",
+    "Take a node from the queue. Each neighbour that has no side yet gets the <b>opposite</b> side, and joins the queue.",
+    "If a neighbour already has the <b>same</b> side as the node you are checking, the two must not be neighbours: stop, the graph is not bipartite.",
+    "Repeat for every part of the graph that is still uncoloured.",
+    "If no clash appears, every edge joins side 1 to side 2: the graph is bipartite."
+  ],
+  "when": [
+    "Matching problems (jobs to workers, students to projects): the two sides are the two groups.",
+    "Checking whether a graph has an odd cycle, which rules out many scheduling and 2-colouring tasks."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "Forgetting the disconnected parts: each separate piece needs its own starting node.",
+    "Thinking a graph with a triangle can be split: any loop with an odd number of edges breaks it."
+  ],
+  "inputHelp": "Edges as A-B, separated by commas. Example: A-B, B-C, C-D, D-A is a 4-loop (bipartite). A-B, B-C, C-A is a triangle (not bipartite)."
+}

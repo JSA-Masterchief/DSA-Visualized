@@ -1,0 +1,22 @@
+{
+  "title": "Euclid's Algorithm (GCD)",
+  "summary": "Find the greatest common divisor of two numbers by replacing the pair with (b, a mod b) until the remainder is zero.",
+  "level": "Beginner",
+  "tags": ["<b>O(log min(a, b))</b>", "number theory", "remainders"],
+  "steps": [
+    "Divide <b>a</b> by <b>b</b> and keep the <b>remainder</b>, a mod b.",
+    "Replace the pair with <b>(b, remainder)</b>. Nothing that divides both numbers is lost, so the answer stays the same.",
+    "Repeat until the remainder is <b>0</b>.",
+    "The number left in the first place when b is 0 is the <b>greatest common divisor</b>."
+  ],
+  "when": [
+    "Simplifying fractions: divide the top and bottom by their gcd.",
+    "Finding the step size of a repeating pattern, such as the time when two timers line up."
+  ],
+  "complexity": [["Time", "O(log min(a, b))"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Take the remainder before you overwrite b, or the swap loses a value.",
+    "gcd(a, 0) is a, so the loop must stop on b = 0, not on a = 0."
+  ],
+  "inputHelp": "Two positive whole numbers separated by a comma: 48, 18. The answer is 6."
+}

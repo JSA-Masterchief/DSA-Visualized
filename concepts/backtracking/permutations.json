@@ -1,0 +1,23 @@
+{
+  "title": "Permutations",
+  "summary": "List every ordering of a set by filling one position at a time, trying each unused number and taking it back out when that branch is done.",
+  "level": "Beginner",
+  "tags": ["<b>O(n × n!)</b>", "backtracking", "choose, explore, undo"],
+  "steps": [
+    "For the first position, <b>choose</b> any number that has not been used yet.",
+    "Go deeper and fill the next position the same way, until every position has a number.",
+    "A full row is one ordering. Record a copy of it.",
+    "<b>Undo</b> the choice: take the number back out, and try the next unused number for that position.",
+    "When every choice at the first position has been tried, the search is finished. There are n × (n − 1) × ... × 1 orderings."
+  ],
+  "when": [
+    "Trying every arrangement of tasks, routes or seating plans, when the order matters.",
+    "Brute force for the travelling salesman problem on a few cities."
+  ],
+  "complexity": [["Best", "O(n!) (every ordering is output)"], ["Average", "O(n × n!)"], ["Worst", "O(n × n!)"], ["Extra space", "O(n) for the recursion and the current ordering"]],
+  "pitfalls": [
+    "Mark a number as used before going deeper, and unmark it after. Forgetting either step repeats numbers or misses orderings.",
+    "Copy the current ordering when you record it, the same as with subsets."
+  ],
+  "inputHelp": "Distinct numbers separated by commas, up to four: 1, 2, 3."
+}

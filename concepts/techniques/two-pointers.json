@@ -1,0 +1,24 @@
+{
+  "title": "Two Pointers",
+  "summary": "On a sorted list, move one pointer in from each end toward the middle, and let each sum decide which pointer to move.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> instead of O(n²)", "needs sorted input", "array technique"],
+  "steps": [
+    "Put a <b>left</b> pointer on the first value and a <b>right</b> pointer on the last.",
+    "Add the two values. If the sum equals the target, you have the pair.",
+    "If the sum is <b>too small</b>, move left one step right: a bigger value is needed.",
+    "If the sum is <b>too big</b>, move right one step left: a smaller value is needed.",
+    "Stop when the pointers meet. Every step discards one value, so the whole search takes one pass."
+  ],
+  "when": [
+    "Pair or triplet sums in sorted data, such as matching two prices to a budget.",
+    "Palindrome checks, removing duplicates from sorted data, and merging two sorted lists from both ends."
+  ],
+  "complexity": [["Time (after sorting)", "O(n)"], ["Time including the sort", "O(n log n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "The list must be sorted: the rule \"move left if too small\" depends on it.",
+    "Use left < right so one value is not paired with itself, unless the problem allows it.",
+    "Moving both pointers on every step skips valid pairs."
+  ],
+  "inputHelp": "A list, then | and the target sum. The list is sorted for you: 1, 3, 4, 6, 8 | 14"
+}

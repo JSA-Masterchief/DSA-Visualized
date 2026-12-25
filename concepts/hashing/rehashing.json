@@ -1,0 +1,24 @@
+{
+  "title": "Rehashing",
+  "summary": "When a hash table gets too full, double its size and move every key to its new bucket, so chains stay short.",
+  "level": "Intermediate",
+  "tags": ["<b>load factor</b> 0.75", "amortized O(1)", "doubling"],
+  "steps": [
+    "The <b>load factor</b> is the number of keys divided by the number of buckets. Track it as you insert.",
+    "After an insert, if the load passes <b>0.75</b>, the chains are getting long: it is time to grow.",
+    "Create a table with <b>twice</b> as many buckets.",
+    "Re-insert <b>every</b> key. The bucket depends on key mod size, and the size changed, so most keys move.",
+    "Afterwards the load is about half of what it was, and new inserts are cheap again. Most inserts cost O(1); the occasional rehash costs O(n), but it happens rarely."
+  ],
+  "when": [
+    "Any dynamic table that grows: Python dict and sets, Java HashMap, and the vector behind a growing array all double.",
+    "Anywhere a fixed-size table would either waste memory or slow down as it fills."
+  ],
+  "complexity": [["Insert (amortized over many inserts)", "O(1)"], ["One rehash", "O(n)"], ["Lookup (average, after growing)", "O(1)"], ["Extra space", "O(n) during the move"]],
+  "pitfalls": [
+    "Growing only by one bucket each time is too slow: the table would be rehashed on almost every insert.",
+    "Re-insert into the new table; do not keep the old buckets and just relabel them. The bucket of a key changes with the size.",
+    "Rehashing is a pause in one insert, which matters for real-time code. Incremental rehashing spreads the cost over later operations."
+  ],
+  "inputHelp": "Keys to add, separated by commas, up to 6: 2, 5, 4, 7, 10, 3. Keys are whole numbers from 0 to 99."
+}

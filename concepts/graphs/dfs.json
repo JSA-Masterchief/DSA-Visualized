@@ -1,0 +1,23 @@
+{
+  "title": "Depth-First Search",
+  "summary": "Walk a graph by going as deep as possible along one path, then backtracking to try the next branch, recording when each node is entered and left.",
+  "level": "Intermediate",
+  "tags": ["<b>O(V + E)</b>", "recursion", "stack", "discovery and finish times"],
+  "steps": [
+    "Enter a node and give it the next <b>discovery time</b>. Push it on the call stack.",
+    "Pick a neighbour that is <b>unvisited</b> and go into it (this is the recursive call).",
+    "Skip neighbours that are <b>finished</b> already. A neighbour still on the stack is a <b>back edge</b>: it closes a cycle.",
+    "When every neighbour is handled, give the node its <b>finish time</b> and pop it. You return to the node below it on the stack.",
+    "Repeat from any unvisited node so that every node is reached, even when the graph has several parts."
+  ],
+  "when": [
+    "Finding cycles, connected components and bridges (the building blocks of many graph algorithms).",
+    "Topological sorting, maze solving with backtracking, and exploring a tree-like structure deeply."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space (call stack)", "O(V) in the worst case"]],
+  "pitfalls": [
+    "Forgetting the \"still on the stack\" check: a back edge looks the same as an edge to a finished node unless you track the state.",
+    "Recursion depth: a path graph with a million nodes overflows the call stack. Use an explicit stack for very large inputs."
+  ],
+  "inputHelp": "Edges as A-B (undirected) or A->B (directed), separated by commas. Add | start A to pick the start. Example: A->B, B->C, C->A, C->D."
+}

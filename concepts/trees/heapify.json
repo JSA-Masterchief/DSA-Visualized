@@ -1,0 +1,23 @@
+{
+  "title": "Heapify",
+  "summary": "Turn any array into a heap in place by sifting down each parent, starting from the last one, which takes less work than inserting every item.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> build", "bottom-up", "in place"],
+  "steps": [
+    "Read the array as a complete tree. Every leaf is already a heap of one item, so leave the leaves alone.",
+    "Start at the <b>last parent</b>, the node at slot n/2 - 1, and <b>sift it down</b>: swap it with its smaller child while it is bigger than that child.",
+    "Move to the parent just before it, and repeat, until you reach the root.",
+    "When the root has been sifted, the whole array satisfies the heap order, and the smallest value sits at slot 0."
+  ],
+  "when": [
+    "Building a priority queue from an existing list in one pass, before the first extract.",
+    "The first phase of heapsort, which turns the array into a heap before taking values out one by one."
+  ],
+  "complexity": [["Build the heap", "O(n)"], ["Build by n inserts instead", "O(n log n)"], ["Extra space", "O(1), in place"]],
+  "pitfalls": [
+    "Starting at the root or at the first leaf: the sift-down assumes both subtrees are already heaps.",
+    "Looping up to n - 1 instead of n / 2 - 1: the leaves are sifted for nothing, and an index past the end can be read.",
+    "Comparing with the left child only. The smaller of the two children must be chosen."
+  ],
+  "inputHelp": "Any list of numbers, separated by commas: 9, 4, 7, 1, 8, 3, 6, 2"
+}

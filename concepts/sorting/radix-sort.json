@@ -1,0 +1,23 @@
+{
+  "title": "Radix Sort",
+  "summary": "Sort whole numbers one digit at a time, from the ones digit up, using a stable bucket pass for each digit.",
+  "level": "Intermediate",
+  "tags": ["<b>O(d(n + b))</b>", "<b>stable</b>", "no comparisons", "whole numbers"],
+  "steps": [
+    "Find the number of digits in the largest value. That is how many passes you need.",
+    "Pass 1: drop each value into a <b>bucket</b> (0 to 9) that matches its <b>ones</b> digit, going through the values in their current order.",
+    "Gather the buckets in order from 0 to 9. The numbers are now sorted by their last digit.",
+    "Repeat for the tens digit, then the hundreds. Because each pass keeps the order of the one before, the earlier digits break the ties.",
+    "After the last digit pass, the list is sorted. No values were ever compared with each other."
+  ],
+  "when": [
+    "Long lists of fixed-width numbers, such as ids, zip codes, or 32-bit integers sorted in four byte passes.",
+    "Sorting strings of equal length, one character at a time from the end."
+  ],
+  "complexity": [["Best", "O(d(n + b))"], ["Average", "O(d(n + b))"], ["Worst", "O(d(n + b))"], ["Extra space", "O(n + b)"]],
+  "pitfalls": [
+    "The bucket pass must be stable. Gathering in the wrong order, or sorting each bucket, loses the work of the earlier digits.",
+    "Going from the most significant digit first is a different algorithm (MSD), and it needs the recursion this version avoids."
+  ],
+  "inputHelp": "Whole numbers from 0 to 999, separated by commas, for example 170, 45, 75, 90, 802."
+}

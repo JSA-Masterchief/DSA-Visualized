@@ -1,0 +1,23 @@
+{
+  "title": "Jump Game",
+  "summary": "Decide whether you can reach the last index by always keeping track of the furthest index you can reach so far.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "greedy", "furthest reach"],
+  "steps": [
+    "Each cell is the most steps you may jump forward from it. Start at index 0 with a <b>furthest reach</b> of 0.",
+    "Walk forward one index at a time, but only while the index is still <b>within the reach</b>.",
+    "At each index, update the furthest reach to the larger of the old reach and index + value.",
+    "If the reach gets to the last index, the answer is yes.",
+    "If you reach an index beyond the furthest reach, you are stuck, and the answer is no."
+  ],
+  "when": [
+    "Checking whether a route with limited fuel or limited steps can get to the end.",
+    "Reachability in a line of stops, where each stop says how far the next hop can go."
+  ],
+  "complexity": [["Best", "O(1) when the first cell reaches the end"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Stop walking when you pass the furthest reach. Walking on from there finds nothing new and can hide the answer.",
+    "A zero does not end the walk by itself. It only matters when the reach stops right at it."
+  ],
+  "inputHelp": "Non-negative whole numbers separated by commas, one per cell: 2, 3, 1, 1, 4."
+}

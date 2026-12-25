@@ -1,0 +1,23 @@
+{
+  "title": "Huffman Coding",
+  "summary": "Build a prefix-free code for the characters in a text: frequent characters get short codes, rare ones get long codes.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b>", "greedy", "prefix-free codes", "lossless compression"],
+  "steps": [
+    "Count how often each character appears. Each character starts as its own <b>tree</b>, weighted by its count.",
+    "Take the two trees with the <b>smallest</b> weights and join them under a new node. The new node's weight is their sum.",
+    "Repeat until one tree is left. Rare characters end up deep in the tree, frequent ones near the top.",
+    "Label every <b>left edge 0</b> and every <b>right edge 1</b>. A character's code is the path from the root to its leaf.",
+    "No code is the start of another code, so the bits can be read back without separators."
+  ],
+  "when": [
+    "Compressing text and images (DEFLATE, JPEG and MP3 all use Huffman codes somewhere).",
+    "Any stream of symbols where some values are much more common than others."
+  ],
+  "complexity": [["Build", "O(n log n) for n distinct characters"], ["Encode or decode", "O(length of text)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Merging by the wrong pair: always take the two smallest, not the first two in the list.",
+    "A text with a single character still needs one bit per letter. Give that letter the code 0."
+  ],
+  "inputHelp": "Any text up to 40 characters. Spaces count as characters. Example: abracadabra."
+}

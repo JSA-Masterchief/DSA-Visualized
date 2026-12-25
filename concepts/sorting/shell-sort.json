@@ -1,0 +1,23 @@
+{
+  "title": "Shell Sort",
+  "summary": "Insertion sort on values that are far apart first, then on closer ones, so values travel long distances in few steps.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log² n)</b> to <b>O(n²)</b>", "in place", "not stable", "gap sequence"],
+  "steps": [
+    "Pick a <b>gap</b>, starting at about half the length: n / 2, then n / 4, and so on down to 1.",
+    "Split the array into groups of values that are one gap apart. Each group is sorted by insertion sort.",
+    "Large gaps move a small value far to the left in a few shifts, because each shift jumps a whole gap.",
+    "Each smaller gap works on a list that is already roughly in order.",
+    "When the gap is 1, the list is nearly sorted, so the final insertion pass does very little work."
+  ],
+  "when": [
+    "A simple sort that is much faster than plain insertion sort on medium arrays.",
+    "Embedded code where extra memory is not available and the sort must stay in place."
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "depends on the gap sequence, about O(n^1.3) for good ones"], ["Worst (n/2 gaps)", "O(n²)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Halving the gap keeps it simple but gives the O(n²) worst case; better gap sequences exist.",
+    "Forgetting the final gap of 1 leaves the array unsorted: every group must be merged back into one order."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 1, 4, 2."
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Unique Paths",
+  "summary": "Count the routes across a grid moving only right or down, where a wall blocks a cell completely.",
+  "level": "Beginner",
+  "tags": ["<b>O(rows × cols)</b>", "grid", "counting"],
+  "steps": [
+    "Each cell <b>dp[r][c]</b> counts the routes that reach it. The top-left corner has one route.",
+    "A route reaches a cell either from above or from the left, so <b>dp[r][c] = dp[r-1][c] + dp[r][c-1]</b>. Missing neighbours off the edge count as 0.",
+    "A <b>wall</b> cell has 0 routes, and nothing passes through it.",
+    "The answer is the bottom-right cell. Fill the grid row by row, left to right."
+  ],
+  "when": [
+    "Counting routes on a city grid or a warehouse floor where you only walk forward.",
+    "Robot path questions, and the start of grid DP problems with obstacles."
+  ],
+  "complexity": [["Time", "O(rows × cols)"], ["Space (table)", "O(rows × cols)"], ["Space (one row)", "O(cols)"]],
+  "pitfalls": [
+    "Forgetting the edge: the top row and left column have only one way in, not two.",
+    "A wall must be 0, not left alone. If it keeps its old value, routes pass through it."
+  ],
+  "inputHelp": "Rows separated by /, cells separated by spaces. 0 is open and 1 is a wall: 0 0 0 / 0 1 0 / 0 0 0"
+}

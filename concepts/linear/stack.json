@@ -1,0 +1,23 @@
+{
+  "title": "Stack",
+  "summary": "A pile where you can only add or remove at the top: the last value pushed is the first one popped.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> push and pop", "last in, first out", "one open end"],
+  "steps": [
+    "<b>Push</b> a value: it goes on the top of the pile.",
+    "<b>Pop</b> a value: take the top one off. It is always the most recent push that still stands.",
+    "Check for an empty stack before you pop, because there is nothing to take off.",
+    "Only the top is visible. To reach a value lower down, you must pop everything above it first."
+  ],
+  "when": [
+    "The call stack of a running program, undo lists, and the back button's history.",
+    "Checking nested structure (brackets, tags) and turning expressions into another form."
+  ],
+  "complexity": [["Push", "O(1)"], ["Pop", "O(1)"], ["Peek or search", "O(1) peek, O(n) search"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Popping an empty stack. Check first, or the program fails.",
+    "Expecting a stack to find a value in the middle. Only the top is reachable.",
+    "Mixing up the order: after pushes 1, 2, 3, the first pop returns 3, not 1."
+  ],
+  "inputHelp": "Operations separated by commas: push 3, push 7, pop, push 1."
+}

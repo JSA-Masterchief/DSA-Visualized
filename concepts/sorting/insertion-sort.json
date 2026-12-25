@@ -1,0 +1,23 @@
+{
+  "title": "Insertion Sort",
+  "summary": "Take the next value out, slide the bigger values on its left one step right, and drop it into the gap.",
+  "level": "Beginner",
+  "tags": ["<b>O(n²)</b> worst", "<b>O(n)</b> when nearly sorted", "in place", "stable"],
+  "steps": [
+    "Treat the first value as a <b>sorted part</b> of length one.",
+    "Lift the next value out. Call it the <b>key</b>. The gap it leaves is a hole.",
+    "Compare the key with the value on its left. If that value is <b>bigger</b>, shift it one place right into the hole.",
+    "Keep shifting while the value on the left is bigger. Stop at the first value that is not bigger.",
+    "Drop the key into the hole. The sorted part is one value longer, and the next key is lifted out."
+  ],
+  "when": [
+    "Small lists, and lists that are almost sorted, where it does about one comparison per value.",
+    "Inside faster sorts: many libraries finish small pieces with insertion sort."
+  ],
+  "complexity": [["Best (already sorted)", "O(n)"], ["Average", "O(n²)"], ["Worst (reversed)", "O(n²)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Shifting on equal values (≥ instead of >) makes it unstable, and it also does extra work.",
+    "Forgetting to put the key back into the gap after the loop loses the value."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 1, 4, 2."
+}

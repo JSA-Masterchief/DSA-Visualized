@@ -1,0 +1,24 @@
+{
+  "title": "Infix to Postfix",
+  "summary": "Rewrite a normal arithmetic expression so every operator comes after its operands, using a stack to hold operators until their turn.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "shunting-yard", "operator precedence", "stack"],
+  "steps": [
+    "Read the expression left to right. Every <b>letter or digit</b> goes straight to the output.",
+    "An <b>operator</b> waits on a stack. Before it is pushed, pop every operator on the stack that binds at least as tightly, and send each one to the output.",
+    "An <b>opening bracket</b> is pushed and waits. A <b>closing bracket</b> moves everything above its partner to the output, then is discarded.",
+    "When the input is used up, move the rest of the stack to the output.",
+    "The output is the expression in <b>postfix</b> form: a b c * + means a + (b * c)."
+  ],
+  "when": [
+    "Calculators and compilers, which evaluate postfix with a plain stack and no brackets.",
+    "Parsing spreadsheet formulas and any language where operator precedence must be respected."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Treating ^ like the other operators. Power is right-associative, so a ^ b ^ c is a ^ (b ^ c): do not pop an equal ^.",
+    "Forgetting that a ( must not be popped by an operator. It is a wall until its ) arrives.",
+    "Popping operators of lower precedence. Only equal or higher precedence leaves the stack first."
+  ],
+  "inputHelp": "An expression using one letter or digit per operand, + - * / ^ and brackets: a + b * c. Spaces are optional."
+}

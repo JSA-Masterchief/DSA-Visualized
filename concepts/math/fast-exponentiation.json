@@ -1,0 +1,23 @@
+{
+  "title": "Fast Exponentiation",
+  "summary": "Compute a power by squaring and multiplying along the bits of the exponent, instead of multiplying the base over and over.",
+  "level": "Intermediate",
+  "tags": ["<b>O(log n)</b> multiplications", "square and multiply", "modular arithmetic"],
+  "steps": [
+    "Write the exponent in <b>binary</b>. Each bit says whether the current power needs one more factor of the base.",
+    "Start with <b>result = 1</b>. Read the bits from the most significant (left) end.",
+    "For every bit, first <b>square</b> the result: the power doubles.",
+    "If the bit is <b>1</b>, also <b>multiply</b> the result by the base.",
+    "Take the answer <b>mod m</b> after each step, so the numbers stay small. The final result is base^exponent mod m."
+  ],
+  "when": [
+    "Modular exponentiation in cryptography, such as RSA and Diffie-Hellman.",
+    "Computing huge Fibonacci numbers or matrix powers in a few steps."
+  ],
+  "complexity": [["Time", "O(log n) multiplications"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Reading the bits from the wrong end gives a different power. The left (most significant) bit comes first.",
+    "Reduce the base mod m before the first multiply, or the intermediate products can overflow."
+  ],
+  "inputHelp": "Base, exponent and modulus, separated by commas: 3, 13, 1000 computes 3 to the power 13, mod 1000 (the answer is 323)."
+}

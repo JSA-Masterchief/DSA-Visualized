@@ -1,0 +1,24 @@
+{
+  "title": "Kadane's Algorithm",
+  "summary": "Find the contiguous run with the largest sum in one pass, by restarting the run whenever its running sum turns negative.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "maximum subarray", "one pass"],
+  "steps": [
+    "Keep a <b>running sum</b>: the best sum of a run that ends at the current value.",
+    "For each new value, either <b>extend</b> the run (add the value) or <b>start over</b> at the value. Start over only if the running sum is negative.",
+    "A negative running sum can only lower any run that continues it, so throwing it away is never worse.",
+    "Keep the <b>best</b> running sum seen so far, and the indices of the run that produced it.",
+    "After the last value, the best sum is the answer. Its indices tell you which values make it up."
+  ],
+  "when": [
+    "The best time to buy and sell a stock is a close cousin: the largest gain in a series of daily price changes.",
+    "Finding the most profitable stretch of a series of gains and losses, such as daily net flow."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1)"], ["Brute force, for comparison", "O(n²) or O(n³)"]],
+  "pitfalls": [
+    "Initialising the best to 0 gives the wrong answer when every value is negative: the answer must be one value.",
+    "Restarting when the running sum is zero or positive throws away good runs.",
+    "Track the indices too if you need the run itself, not just its sum."
+  ],
+  "inputHelp": "Numbers separated by commas, negatives allowed, for example -2, 1, -3, 4, -1, 2, 1, -5, 4."
+}

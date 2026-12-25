@@ -1,0 +1,23 @@
+{
+  "title": "Memoization",
+  "summary": "Remember the answer to each subproblem the first time you compute it, so every later call becomes a lookup.",
+  "level": "Intermediate",
+  "tags": ["<b>top-down</b> dynamic programming", "caching", "recursion"],
+  "steps": [
+    "Write the plain recursive solution first. Fibonacci calls <b>fib(n-1)</b> and <b>fib(n-2)</b>.",
+    "Before doing the work, check a <b>memo table</b>. If the answer is there, return it at once.",
+    "Otherwise compute it, <b>store</b> it in the table, then return it.",
+    "Each distinct subproblem is now solved once. The call tree shrinks from exponential to one branch per value."
+  ],
+  "when": [
+    "Any recursion that asks the same question many times, such as paths, counting ways, or game positions.",
+    "A quick first version of a DP: memoize the recursion, then turn it into a table if you need the speed or the stack depth is a problem."
+  ],
+  "complexity": [["Naive recursion", "O(2ⁿ)"], ["With memo", "O(n) for Fibonacci"], ["Extra space", "O(n) for the table and the stack"]],
+  "pitfalls": [
+    "Store the answer before returning it. Forgetting the store step quietly brings back the exponential calls.",
+    "The memo key must include everything that changes the answer. A key that leaves out a parameter returns wrong values.",
+    "Deep recursion can overflow the stack on large inputs. An iterative table avoids this."
+  ],
+  "inputHelp": "A single whole number from 1 to 20, for example 7. The tree shows fib(n) and the calls it makes."
+}

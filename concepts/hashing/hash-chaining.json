@@ -1,0 +1,24 @@
+{
+  "title": "Hash Chaining",
+  "summary": "Send each key to a bucket chosen by its hash, and let keys that share a bucket wait in a chain.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> average lookup", "collisions allowed", "separate chaining"],
+  "steps": [
+    "Compute the <b>hash</b> of the key. Here the hash is the key mod 7, a number from 0 to 6.",
+    "Go to that <b>bucket</b> and add the key to the end of its <b>chain</b>, a list of keys.",
+    "Two keys with the same bucket is a <b>collision</b>. Chaining handles it by making the chain longer.",
+    "To look a key up, compute its bucket and walk only that chain, comparing one key at a time.",
+    "Keep the chains short by spreading the keys out: the average chain length is the <b>load factor</b>."
+  ],
+  "when": [
+    "Dictionaries and sets in most languages (Python dict, Java HashMap) use hashing with chains or similar buckets.",
+    "Symbol tables in compilers, caches keyed by an id, and de-duplicating a stream of values."
+  ],
+  "complexity": [["Lookup, insert, delete (average)", "O(1 + n / m)"], ["Lookup, insert, delete (worst, all keys in one bucket)", "O(n)"], ["Extra space", "O(n + m)"]],
+  "pitfalls": [
+    "A bad hash function puts most keys in one bucket, and the table turns into one long list.",
+    "The table size matters: a size that shares factors with the keys (like an even size with even keys) causes many collisions.",
+    "Checking only the bucket is enough only when the key is in that bucket; a lookup must compare the full key, not just the hash."
+  ],
+  "inputHelp": "Keys to add, then | find and a key: 42, 7, 15, 23, 14, 30 | find 14. Keys are whole numbers from 0 to 99."
+}

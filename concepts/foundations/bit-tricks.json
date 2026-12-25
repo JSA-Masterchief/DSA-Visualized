@@ -1,0 +1,23 @@
+{
+  "title": "Bit Tricks",
+  "summary": "Clear the lowest set bit with x & (x - 1). Counting how many times you can do it counts the 1 bits, and it also tells you whether a number is a power of two.",
+  "level": "Intermediate",
+  "tags": ["<b>O(number of 1 bits)</b>", "binary", "bitwise AND"],
+  "steps": [
+    "Write the number in binary. Subtracting 1 flips the <b>lowest set bit</b> to 0 and every 0 after it to 1.",
+    "<b>x & (x - 1)</b> then keeps only the bits that did not change, so the lowest set bit is cleared and nothing else moves.",
+    "Repeat until the number is 0. Each step removes one 1 bit, so the number of steps is the count of set bits.",
+    "A non-zero number is a <b>power of two</b> exactly when x & (x - 1) is 0 on the first step: it had only one 1 bit.",
+    "x & -x keeps only the lowest set bit on its own, which is handy for finding it."
+  ],
+  "when": [
+    "Counting set bits in flags, permissions and bitmasks.",
+    "Subset enumeration and bitset dynamic programming, where the lowest chosen item is found with x & -x."
+  ],
+  "complexity": [["Count set bits", "O(number of 1 bits)"], ["Power-of-two check", "O(1)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Zero is not a power of two, but x & (x - 1) is 0 for it: check x ≠ 0 too.",
+    "In a fixed width like 8 bits, 0 - 1 wraps to 11111111, which is why the grid shows that row for 0."
+  ],
+  "inputHelp": "A whole number from 0 to 255, for example 12 (1100 in binary)."
+}

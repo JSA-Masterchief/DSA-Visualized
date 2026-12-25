@@ -1,0 +1,23 @@
+{
+  "title": "Merging Intervals",
+  "summary": "Combine every set of overlapping intervals into one by sorting them by start and extending the current group as you go.",
+  "level": "Beginner",
+  "tags": ["<b>O(n log n)</b>", "greedy", "sort first"],
+  "steps": [
+    "Sort the intervals by their <b>start</b>. Now an overlap can only happen with the interval just before it.",
+    "Start a group with the first interval.",
+    "If the next interval starts <b>after</b> the group ends, it is separate: start a new group.",
+    "If it starts at or before the group's end, it <b>overlaps</b>: extend the group's end to the larger of the two ends.",
+    "When the list runs out, each group is one merged interval."
+  ],
+  "when": [
+    "Merging meeting times or booked slots into busy periods.",
+    "Combining ranges of pages, timestamps or IP addresses into fewer ranges."
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst", "O(n log n)"], ["Extra space", "O(n) for the output"]],
+  "pitfalls": [
+    "Without sorting, overlaps are not next to each other and a single pass misses them.",
+    "Take the maximum of the two ends. An interval can sit inside the group without extending it, like 2-3 inside 1-10."
+  ],
+  "inputHelp": "Intervals as start-end, separated by commas, with the start before the end: 1-3, 2-6, 8-10, 15-18."
+}

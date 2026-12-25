@@ -1,0 +1,24 @@
+{
+  "title": "Difference Array",
+  "summary": "Record each range update as two marks in a difference array, then take one prefix sum to get all the final values.",
+  "level": "Intermediate",
+  "tags": ["<b>O(1)</b> per update", "O(n) to finish", "range updates"],
+  "steps": [
+    "Make a <b>difference</b> array. Each cell holds how much the value changes from the cell before it.",
+    "To add v to every value from <b>l</b> to <b>r</b>, do two changes: add v at <b>diff[l]</b>, and subtract v at <b>diff[r + 1]</b>.",
+    "The first change starts the addition. The second cancels it after r, so only l and r + 1 were touched.",
+    "Do as many updates as you like, each in constant time.",
+    "At the end, a single <b>prefix sum</b> (running total) of the difference array gives every final value."
+  ],
+  "when": [
+    "Many updates to ranges followed by one read of all the values: heat maps, booking calendars, flight-path counts.",
+    "Counting how many intervals cover each point, or applying a series of discounts to a range of items."
+  ],
+  "complexity": [["Each range update", "O(1)"], ["Final pass to read all values", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Forgetting the cancel at r + 1 makes the change run to the end of the array.",
+    "Reading the values before the prefix pass gives the differences, not the values.",
+    "The array needs one spare cell past the end, so that a range ending at the last index can still be cancelled."
+  ],
+  "inputHelp": "The size, then | and the updates as first-last change: 6 | 1-3 +2, 2-4 +5. Indices start at 0."
+}

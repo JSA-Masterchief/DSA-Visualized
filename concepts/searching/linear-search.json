@@ -1,0 +1,22 @@
+{
+  "title": "Linear Search",
+  "summary": "Check the values one by one from the start until you find the one you want, or run out of values.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b>", "works on unsorted data", "simplest search"],
+  "steps": [
+    "Start at the first index.",
+    "Compare the value there with the one you are looking for. If they match, <b>stop</b> and return that index.",
+    "If not, move one step right and compare again.",
+    "If you reach the end without a match, the value is <b>not in the list</b>: return -1."
+  ],
+  "when": [
+    "Small lists, or lists you search only once, where sorting first would cost more than it saves.",
+    "Unsorted data, such as records in the order they arrived, where no faster method applies without extra structure."
+  ],
+  "complexity": [["Best (found first)", "O(1)"], ["Average", "O(n)"], ["Worst (last or missing)", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Stopping at the first mismatch instead of the first match: the loop must keep going until a value matches or the list ends.",
+    "With duplicates, the search returns the first match, which may not be the one you wanted."
+  ],
+  "inputHelp": "The list, then | and the number to find, for example: 14, 3, 27, 9 | 27"
+}

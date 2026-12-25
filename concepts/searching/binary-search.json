@@ -1,0 +1,24 @@
+{
+  "title": "Binary Search",
+  "summary": "Find a value in a sorted list by checking the middle and throwing away the half that cannot hold it.",
+  "level": "Beginner",
+  "tags": ["<b>O(log n)</b>", "needs sorted input", "divide and conquer"],
+  "steps": [
+    "Keep two markers, <b>lo</b> and <b>hi</b>, around the part that could still hold the target.",
+    "Look at the <b>middle</b> value between them.",
+    "If it is the target, you are done. If it is <b>smaller</b>, the target must be to the right: move lo past it.",
+    "If it is <b>bigger</b>, the target must be to the left: move hi before it.",
+    "Repeat until you find it or lo passes hi, which means it is not there."
+  ],
+  "when": [
+    "Any lookup in sorted data: a dictionary, a sorted array, a timeline.",
+    "Searching for a boundary, like the first value at least x (see Lower Bound)."
+  ],
+  "complexity": [["Best", "O(1)"], ["Average and worst", "O(log n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "The data must be sorted; on unsorted data the answer is meaningless.",
+    "Write mid as lo + (hi - lo) / 2 so a large lo + hi cannot overflow.",
+    "Use lo <= hi, or a one-element range is never checked."
+  ],
+  "inputHelp": "A list, then | and the number to find. The list is sorted for you: 2, 5, 8, 12 | 8"
+}

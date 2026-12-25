@@ -1,0 +1,25 @@
+{
+  "title": "Trie",
+  "summary": "A tree of letters in which every path from the root spells a prefix, so words that share a beginning share their first nodes and a search costs only the length of the word.",
+  "level": "Intermediate",
+  "tags": ["<b>O(L)</b> per word, L = length", "prefix search", "n-ary tree"],
+  "steps": [
+    "Start at the <b>root</b>, which stands for the empty prefix. Each edge is one letter.",
+    "To <b>insert</b> a word, follow its letters down. Where an edge is missing, <b>create</b> it. Words that share a beginning reuse the same nodes.",
+    "Mark the node for the last letter as the <b>end of a word</b>. A node in the middle of a longer word is a prefix, not a word.",
+    "To <b>search</b> for a word, follow its letters. If an edge is missing, the word is not there. If you arrive, the word is there only if its node is marked.",
+    "A <b>prefix query</b> only needs the walk to succeed, because every node on the way is a prefix of the words below it."
+  ],
+  "when": [
+    "Autocomplete: after each typed letter, walk to the prefix and list the words below it.",
+    "Spell checking and dictionaries, where many words share beginnings.",
+    "IP routing tables, which match the longest prefix of an address."
+  ],
+  "complexity": [["Insert and search", "O(L), L = word length"], ["Prefix query", "O(L), plus the words listed"], ["Extra space", "O(total letters)"]],
+  "pitfalls": [
+    "Forgetting the end-of-word mark: 'car' is then missing after inserting 'cart'.",
+    "Using a hash map of whole words for prefix queries, which must scan every word.",
+    "Storing a full array of 26 children for every node: it is fast but wastes space on sparse tries."
+  ],
+  "inputHelp": "Words to insert, then | and the queries. A * at the end asks for a prefix: car, cart, dog | cat, ca*"
+}

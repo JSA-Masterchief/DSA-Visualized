@@ -1,0 +1,22 @@
+{
+  "title": "Bucket Sort",
+  "summary": "Drop each value into a bucket by its range, sort the small buckets, then join them in order.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n + k)</b> on even data", "buckets", "distribution sort"],
+  "steps": [
+    "Choose the <b>buckets</b>: here, one for each ten (0 to 9, 10 to 19, and so on). The bucket for a value comes from its range.",
+    "<b>Distribute</b> every value into its bucket. Values in a bucket are not in order yet.",
+    "Sort each bucket on its own. Each bucket is short, so a simple sort is fast.",
+    "<b>Join</b> the buckets from first to last. Because every value in a bucket is smaller than every value in the next one, the joined list is sorted."
+  ],
+  "when": [
+    "Values that are spread evenly over a known range, such as prices, percentages or uniform random numbers.",
+    "Data already split into ranges (for example, sorting people by age group before sorting inside each group)."
+  ],
+  "complexity": [["Best (even spread)", "O(n + k)"], ["Average", "O(n + k)"], ["Worst (all in one bucket)", "O(n²) with insertion sort"], ["Extra space", "O(n + k)"]],
+  "pitfalls": [
+    "Values bunched into one bucket turn the sort into the simple sort inside it, so the speed depends on how even the spread is.",
+    "The bucket for a value must be computed from its range (x / 10 here). A bucket index outside 0 to 9 crashes the sort."
+  ],
+  "inputHelp": "Whole numbers from 0 to 99, separated by commas, for example 29, 63, 17, 42."
+}

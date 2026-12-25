@@ -1,0 +1,23 @@
+{
+  "title": "Deque",
+  "summary": "A double-ended queue: add and remove values at either end, so one structure can act as a stack or a queue.",
+  "level": "Intermediate",
+  "tags": ["<b>O(1)</b> at both ends", "double-ended", "stack or queue"],
+  "steps": [
+    "<b>Push front</b> or <b>push back</b> adds a value at that end.",
+    "<b>Pop front</b> or <b>pop back</b> removes the value at that end and returns it.",
+    "Values in the middle are never touched, so every operation is one step.",
+    "Use only the front and you have a stack. Add at the back and remove at the front and you have a queue."
+  ],
+  "when": [
+    "A sliding window of recent values, where new values enter at one end and old ones leave at the other.",
+    "Work stealing in schedulers: an idle worker takes from the back of another worker's deque."
+  ],
+  "complexity": [["Push or pop at either end", "O(1)"], ["Access by position", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Popping an empty deque. Check the size first.",
+    "Using an ordinary array with unshift for the front in a hot loop. Adding at the front of an array moves every value.",
+    "Mixing up the ends. push front then pop back gives the value that was pushed first, not last."
+  ],
+  "inputHelp": "Operations separated by commas: push front 3, push back 7, pop front, push front 1, pop back."
+}

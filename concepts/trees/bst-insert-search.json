@@ -1,0 +1,23 @@
+{
+  "title": "Binary Search Tree: Insert and Search",
+  "summary": "Keep the keys in a tree where everything smaller sits to the left and everything bigger to the right, so each step can throw half of the remaining keys away.",
+  "level": "Beginner",
+  "tags": ["<b>O(h)</b> per operation", "ordered keys", "tree"],
+  "steps": [
+    "Start at the <b>root</b>. If the new key is smaller, go <b>left</b>; if bigger, go <b>right</b>.",
+    "Keep walking until the spot you need is empty, then put the new key there as a leaf. Equal keys are not added twice.",
+    "To search, follow exactly the same path. Finding the key ends the search; running into an empty spot means it is <b>missing</b>.",
+    "Each comparison rules out one whole side of the tree, so the work is the height of the tree, not the number of keys."
+  ],
+  "when": [
+    "Ordered sets and maps, such as a dictionary that must list its keys in order.",
+    "Range queries: all keys between 20 and 40 can be found by walking only one part of the tree."
+  ],
+  "complexity": [["Search and insert (average)", "O(log n)"], ["Search and insert (worst)", "O(n), when keys arrive sorted"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Inserting sorted keys builds a line, and every search becomes a walk through all the keys. Balanced trees fix this.",
+    "Comparing with <= instead of < on one side can send equal keys to the wrong branch.",
+    "Forgetting to stop at an empty child: the code then reads a null pointer."
+  ],
+  "inputHelp": "The keys to insert, then | find and the key to look for: 50, 30, 70, 20, 40 | find 40"
+}

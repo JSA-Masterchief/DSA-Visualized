@@ -1,0 +1,23 @@
+{
+  "title": "Line Sweep: Closest Pair",
+  "summary": "Sweep a vertical line across the points from left to right, and compare each point only with the few points that are close enough to it in x.",
+  "level": "Advanced",
+  "tags": ["<b>O(n log n)</b> with a tree", "sweep line", "computational geometry"],
+  "steps": [
+    "Sort the points by <b>x</b>. A vertical <b>sweep line</b> moves from left to right, meeting one point at a time.",
+    "Keep a <b>strip</b> of the points that the line has passed, but that are close enough in x to still form a closer pair.",
+    "When a point is added, drop the points that are farther in x than the <b>best distance so far</b>: they can never beat it.",
+    "Compare the new point with the points left in the strip, and keep the closest pair seen so far.",
+    "When the sweep ends, the best pair is the closest pair in the whole set."
+  ],
+  "when": [
+    "Collision checks in games and simulations: find the two closest objects before they touch.",
+    "Clustering and nearest-neighbour questions on maps, such as the two closest cities."
+  ],
+  "complexity": [["Sorting", "O(n log n)"], ["Sweep (this version)", "O(n · k), k = points in the strip"], ["With a y-sorted tree", "O(n log n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Use squared distances while comparing: square roots are slow and not needed to find the smallest.",
+    "The strip must shrink as the best distance shrinks. Keeping the old, wider strip is correct but slower."
+  ],
+  "inputHelp": "Points as x y separated by commas, for example 1 2, 4 6, 7 1, 2 9. Use 2 to 12 points with whole coordinates."
+}

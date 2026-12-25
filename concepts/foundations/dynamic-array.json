@@ -1,0 +1,23 @@
+{
+  "title": "Dynamic Array",
+  "summary": "A growing list that keeps spare room: when the room runs out, it doubles the block and copies everything across, so appends stay cheap on average.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> amortized append", "doubling", "copies on growth"],
+  "steps": [
+    "Keep a block of <b>capacity</b> cells and a count of how many are <b>used</b>, the size.",
+    "To append, write into the next free cell and add one to the size. That is one step while there is room.",
+    "When size equals capacity, allocate a new block of <b>twice</b> the capacity and <b>copy</b> every value across.",
+    "Free the old block and write the new value into the first free cell.",
+    "The copies happen only at the doublings, so a long run of appends costs only a few copies per value on average."
+  ],
+  "when": [
+    "The list type in most languages: C++ vector, Python list, Java ArrayList, JavaScript arrays.",
+    "Collecting results when you do not know how many there will be."
+  ],
+  "complexity": [["Append (usually)", "O(1)"], ["Append (when the block is full)", "O(n)"], ["Average append, over many", "O(1) amortized"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Each doubling copies every value, so one append can cost O(n). Only the average is O(1).",
+    "Holding a pointer into the array across an append is unsafe: the block may have moved."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 3, 1, 4, 1, 5. Each one is appended in order."
+}

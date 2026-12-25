@@ -1,0 +1,23 @@
+{
+  "title": "Bellman-Ford",
+  "summary": "Find shortest paths even when some edges have negative weights, by relaxing every edge again and again, and report a negative cycle when the distances never settle.",
+  "level": "Advanced",
+  "tags": ["<b>O(V · E)</b>", "negative weights", "relaxation", "negative cycle"],
+  "steps": [
+    "Give the start distance <b>0</b> and every other node <b>∞</b>.",
+    "<b>Relax</b> every edge u→v: if dist[u] + weight is less than dist[v], it is a better route, so update dist[v].",
+    "Repeat the whole pass of every edge <b>V − 1</b> times. A shortest path has at most V − 1 edges, so each one is settled by then.",
+    "Run one more check pass. If any edge still improves, a <b>negative cycle</b> is reachable: going round it again always makes the route shorter.",
+    "Otherwise the distances are final, and the improved edges form the shortest-path tree."
+  ],
+  "when": [
+    "Graphs where some costs are negative: currency arbitrage detection (a negative cycle means free money), some scheduling constraints.",
+    "A simpler, slower alternative to Dijkstra when you cannot be sure the weights are non-negative."
+  ],
+  "complexity": [["Time", "O(V · E)"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "Stopping early is fine only if a whole round changes nothing; a single pass is not enough.",
+    "Reading distances after a negative cycle: they keep falling forever, so they mean nothing. Check the cycle first."
+  ],
+  "inputHelp": "Directed edges as A->B -3 (the weight can be negative), separated by commas. Add | start S to pick the start. Example: S->A 4, A->B -3, B->C 2."
+}

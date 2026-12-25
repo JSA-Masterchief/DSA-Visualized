@@ -1,0 +1,23 @@
+{
+  "title": "Sudoku Solver",
+  "summary": "Fill a sudoku grid square by square, trying digits and taking one back out whenever a square has no digit that fits.",
+  "level": "Intermediate",
+  "tags": ["<b>O(N^(empty squares))</b> worst case", "backtracking", "constraints"],
+  "steps": [
+    "Go through the empty squares in order. In each one, try the digits from 1 to the grid size.",
+    "A digit <b>fits</b> only if its row, column and box do not already contain it. Skip any digit that clashes.",
+    "Write a fitting digit in and move on to the next empty square.",
+    "If <b>no digit fits</b> a square, clear the square you came from and try its next digit. This is the backtrack.",
+    "If every square gets a digit, the grid is solved. If the first square runs out of digits, the puzzle has no answer."
+  ],
+  "when": [
+    "Any puzzle with rules that can be checked one choice at a time: crosswords, Kakuro, map colouring.",
+    "Configuration problems such as timetables and layouts where a wrong early choice must be undone."
+  ],
+  "complexity": [["Best", "O(empty squares) when the first digits fit"], ["Average", "Far below the worst case, since clashes cut most branches"], ["Worst", "O(N^k) for k empty squares of an N by N grid"], ["Extra space", "O(N²) for the grid and recursion"]],
+  "pitfalls": [
+    "Check the box as well as the row and column. Forgetting the box lets a digit repeat inside one of the 3 by 3 blocks.",
+    "Never overwrite a given digit. Skip the squares that were filled in from the start."
+  ],
+  "inputHelp": "Rows separated by /, squares by spaces, and . for an empty square. A 4 by 4 example: 1 . 3 . / . 4 . 2 / 2 . 4 . / . 3 . 1"
+}

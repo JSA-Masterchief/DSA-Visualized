@@ -1,0 +1,23 @@
+{
+  "title": "Recursion and the Call Stack",
+  "summary": "A function that calls itself waits for the smaller call to answer, and the computer keeps each waiting call on a stack until its answer comes back.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> calls for factorial", "base case", "call stack"],
+  "steps": [
+    "Every call needs a <b>base case</b>: an input small enough to answer with no further call. For factorial, n ≤ 1 returns 1.",
+    "Otherwise the call <b>pushes</b> itself onto the call stack and calls factorial(n - 1). It cannot finish until that call answers.",
+    "The smallest call hits the base case and <b>returns</b> 1. Its frame is popped off the stack.",
+    "The call waiting below takes that value, multiplies it, returns its own answer and is popped in turn.",
+    "When the bottom call returns, the stack is empty and the final answer is known."
+  ],
+  "when": [
+    "Problems that split into smaller copies of themselves: trees, folder listings, divide and conquer sorting.",
+    "Reading a recursive function: trace the stack down, then the values back up."
+  ],
+  "complexity": [["Time (factorial)", "O(n)"], ["Extra space (call stack)", "O(n)"], ["Iterative version", "O(n) time, O(1) space"]],
+  "pitfalls": [
+    "A missing or unreachable base case makes the calls run forever, and the stack overflows.",
+    "Every waiting call takes memory. Very deep recursion can crash the program even when the answer is simple."
+  ],
+  "inputHelp": "A whole number from 1 to 10, for example 4: factorial(4) = 4 × 3 × 2 × 1."
+}

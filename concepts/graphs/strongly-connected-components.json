@@ -1,0 +1,23 @@
+{
+  "title": "Strongly Connected Components",
+  "summary": "Split a directed graph into groups where every node can reach every other node in its group, in a single depth-first pass using Tarjan's low-link values.",
+  "level": "Advanced",
+  "tags": ["<b>O(V + E)</b>", "directed graph", "Tarjan", "low-link"],
+  "steps": [
+    "Run a depth-first search. Give each node an <b>index</b> (its visit order) and a <b>low-link</b> (the smallest index it can reach through nodes still on the stack).",
+    "Push each new node on a stack. An edge to a node still on the stack lowers your low-link to that node's index.",
+    "When you finish a node whose low-link still equals its own index, it is the <b>root</b> of a component.",
+    "Pop the stack down to that root: those nodes form one strongly connected component.",
+    "Nodes in finished components are ignored from then on, because they cannot lead back into a new component."
+  ],
+  "when": [
+    "Finding cycles of mutual dependence (which modules depend on each other), or deadlock groups in a wait-for graph.",
+    "Condensing a graph into a DAG of components, the first step of many directed-graph algorithms."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "Using low-link values from finished nodes: they belong to earlier components and must be ignored.",
+    "Confusing a cycle with a component: a component needs every node to reach every other node, which a single cycle may not give when there are extra one-way arrows."
+  ],
+  "inputHelp": "Directed arrows as A->B, separated by commas. Example: A->B, B->C, C->A, C->D, D->E, E->D gives two components: {A, B, C} and {D, E}."
+}

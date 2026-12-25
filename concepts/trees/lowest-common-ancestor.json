@@ -1,0 +1,24 @@
+{
+  "title": "Lowest Common Ancestor",
+  "summary": "Find the deepest node that sits above two given nodes, by marking the path from one of them to the root and walking up from the other until you hit a marked node.",
+  "level": "Intermediate",
+  "tags": ["<b>O(h)</b> time", "parent pointers", "tree paths"],
+  "steps": [
+    "Walk up from the first node to the root and <b>mark</b> every node on the way. These are its ancestors, and a node counts as its own ancestor.",
+    "Walk up from the second node. The first node you reach that is already marked is a common ancestor.",
+    "It is the <b>lowest</b> common ancestor, because you met it on the way up from the second node, before any higher one.",
+    "If one of the two nodes is above the other, the walk from the lower one meets the higher one straight away, and that higher node is the answer."
+  ],
+  "when": [
+    "Finding where two employees' reporting lines meet in an org chart.",
+    "Distance between two nodes in a tree: depth(p) + depth(q) - 2 * depth(lca).",
+    "Routing and version control, where the merge base is the lowest common ancestor of two commits."
+  ],
+  "complexity": [["Time", "O(h), the height of the tree"], ["Extra space (the marked set)", "O(h)"], ["Better for many queries", "O(1) per query after O(n log n) preprocessing"]],
+  "pitfalls": [
+    "Forgetting that a node is its own ancestor: lca(p, p) is p, and so is lca(p, child of p).",
+    "Needing parent pointers. Without them, use the recursive version, which asks each subtree whether it holds p or q.",
+    "Assuming the two nodes are in the tree. A missing node makes the walk run off the end."
+  ],
+  "inputHelp": "The tree by levels, then | and the two values: 3, 5, 1, 6, 2, 0, 8, null, null, 7, 4 | 7 4"
+}

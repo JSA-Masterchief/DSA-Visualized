@@ -1,0 +1,23 @@
+{
+  "title": "Floyd-Warshall",
+  "summary": "Find the shortest distance between every pair of nodes at once, by letting each node in turn serve as a stop-over and keeping any shorter route it reveals.",
+  "level": "Advanced",
+  "tags": ["<b>O(V³)</b>", "all pairs", "dynamic programming", "negative weights allowed"],
+  "steps": [
+    "Build a table <b>d</b> where d[i][j] is the weight of the direct edge from i to j, <b>0</b> on the diagonal and <b>∞</b> where there is no edge.",
+    "Pick a stop-over node <b>k</b>. For every pair i, j, compare d[i][j] with d[i][k] + d[k][j] (going through k).",
+    "If going through k is cheaper, write the smaller number into d[i][j]. Those cells are the ones that improved.",
+    "Repeat with the next node as the stop-over. Once every node has been tried, the table holds every shortest distance.",
+    "A value that is still ∞ means there is no route between that pair."
+  ],
+  "when": [
+    "A small graph where you need the distance between many or all pairs: routing tables, transitive closure, finding the centre of a network.",
+    "Checking for negative cycles: a negative number on the diagonal means one exists."
+  ],
+  "complexity": [["Time", "O(V³)"], ["Space", "O(V²)"]],
+  "pitfalls": [
+    "Looping k in the wrong place: k must be the outermost loop, so each stop-over is tried for all pairs.",
+    "Adding to ∞ without a check: ∞ plus a number is still ∞, so skip pairs with no route first."
+  ],
+  "inputHelp": "Edges as A-B 3 (undirected) or A->B 3 (directed), separated by commas. Weights can be negative in directed graphs. Example: A-B 3, A-C 8, B-C 2, C-D 1."
+}

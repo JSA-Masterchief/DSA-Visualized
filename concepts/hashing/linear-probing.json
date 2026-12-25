@@ -1,0 +1,24 @@
+{
+  "title": "Linear Probing",
+  "summary": "Store every key in one array. When its slot is taken, step forward one slot at a time until a free slot turns up.",
+  "level": "Intermediate",
+  "tags": ["<b>O(1)</b> average, with a low load", "open addressing", "cache friendly"],
+  "steps": [
+    "Compute the <b>hash</b> of the key to get a home slot, like key mod 11.",
+    "If the home slot is empty, store the key there. If not, try the <b>next</b> slot, then the one after, wrapping around at the end.",
+    "To search, follow the same path. Stop at the first <b>empty</b> slot: the key cannot be past it.",
+    "To delete, do not simply empty the slot. Leave a <b>tombstone</b> (†), so searches for keys stored further along still get through.",
+    "Keys bunch into <b>clusters</b> of taken slots, so every lookup in a cluster gets longer. Keep the table at most about two-thirds full."
+  ],
+  "when": [
+    "Small tables of simple keys where memory locality matters more than the cost of collisions.",
+    "Python and many other language hash tables use open addressing with a probe sequence."
+  ],
+  "complexity": [["Search, insert, delete (average, load α < 1)", "O(1 / (1 - α))"], ["Worst (every key in one cluster)", "O(n)"], ["Extra space", "O(m)"]],
+  "pitfalls": [
+    "Emptying a deleted slot breaks searches: a key stored after it becomes impossible to find.",
+    "Without a tombstone, a search for a missing key only stops at an empty slot, which may be far away once the table is crowded.",
+    "The table must have a free slot: a full table makes the search loop forever unless it is limited to one pass."
+  ],
+  "inputHelp": "Keys to add, then | find and a key, then | delete and a key: 12, 23, 34, 1, 5 | find 1 | delete 23. Keys are 0 to 99, up to 8 of them."
+}

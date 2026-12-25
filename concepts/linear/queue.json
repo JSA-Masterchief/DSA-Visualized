@@ -1,0 +1,23 @@
+{
+  "title": "Queue",
+  "summary": "A line where values join at the back and leave from the front, so the first value in is always the first out.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> enqueue and dequeue", "first in, first out", "one in, one out"],
+  "steps": [
+    "<b>Enqueue</b> a value: it joins at the <b>back</b> of the line.",
+    "<b>Dequeue</b> a value: take the one at the <b>front</b>, the oldest waiting value.",
+    "Nothing in the middle is touched, so arrivals and departures never reorder the line.",
+    "An empty queue has no front. Check for it before you dequeue."
+  ],
+  "when": [
+    "Print jobs, task schedulers and message brokers, where work is served in arrival order.",
+    "Breadth-first search, which must visit nodes in the order they were discovered."
+  ],
+  "complexity": [["Enqueue", "O(1)"], ["Dequeue", "O(1)"], ["Search", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Using an array and removing from the front with a shift. Each shift moves every value, which makes dequeue O(n).",
+    "Dequeuing an empty queue. Check the size first.",
+    "Confusing it with a stack. A stack gives back the newest value; a queue gives back the oldest."
+  ],
+  "inputHelp": "Operations separated by commas: enqueue 3, enqueue 7, dequeue, enqueue 1."
+}

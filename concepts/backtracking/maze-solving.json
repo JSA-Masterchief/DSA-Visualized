@@ -1,0 +1,23 @@
+{
+  "title": "Maze Solving",
+  "summary": "Find a route from S to T by walking as far as you can, and backing up from every dead end until a way through appears.",
+  "level": "Beginner",
+  "tags": ["<b>O(cells)</b>", "backtracking", "depth-first search"],
+  "steps": [
+    "Start at S. From the current cell, try the neighbours in a fixed order (up, right, down, left), moving into any open cell you have not visited.",
+    "Keep going deeper. The cells you have walked through form the <b>current path</b>.",
+    "If a cell has no open neighbour left to try, it is a <b>dead end</b>. Mark it, step back and try the next option.",
+    "When the walk reaches T, the current path is a route from S to T.",
+    "If every option is used up and T was never reached, there is no route."
+  ],
+  "when": [
+    "Escape rooms, path-finding in games and mazes on a grid.",
+    "Any search where you must try a choice, follow it, and undo it when it fails."
+  ],
+  "complexity": [["Best", "O(1) when T is next to S"], ["Average", "O(cells)"], ["Worst", "O(cells)"], ["Extra space", "O(cells) for the visited marks and the path"]],
+  "pitfalls": [
+    "Mark a cell as visited when you enter it. Without that, the walk loops between two open cells forever.",
+    "The route found this way is not always the shortest. For the shortest route, use breadth-first search."
+  ],
+  "inputHelp": "Rows separated by /. S is the start, T is the target, # is a wall, and . is an open cell. Example: S..# / ##.# / ...T"
+}

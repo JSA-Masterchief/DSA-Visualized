@@ -1,0 +1,24 @@
+{
+  "title": "Balanced Brackets",
+  "summary": "Check that every opening bracket is closed by the right kind of bracket, in the right order, using a stack of the ones still waiting.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "<b>O(n)</b> space", "stack", "matching"],
+  "steps": [
+    "Read the text one bracket at a time, from left to right.",
+    "An <b>opening</b> bracket, ( [ or {, goes on the stack: it is waiting for its partner.",
+    "A <b>closing</b> bracket must match the <b>top</b> of the stack. Pop the top if it does.",
+    "If the stack is empty, or the top is the wrong kind, the text is <b>not balanced</b>. Stop.",
+    "At the end the stack must be <b>empty</b>. Anything left over was never closed."
+  ],
+  "when": [
+    "Compilers and code editors checking that every ( { and [ is closed.",
+    "Validating nested markup such as HTML tags, JSON and math expressions."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Matching against the bottom of the stack or any bracket instead of the top. ([)] looks balanced in a count, but is not.",
+    "Forgetting the empty-stack check on a closing bracket: a stray ) would crash the pop.",
+    "Counting each kind of bracket separately. Counts can match while the nesting is wrong."
+  ],
+  "inputHelp": "Brackets only, with no spaces needed: {[()]}. Try ([)] to see a mismatch."
+}

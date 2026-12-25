@@ -1,0 +1,22 @@
+{
+  "title": "Bubble Sort",
+  "summary": "Walk the list again and again, swapping neighbours that are out of order, until a full pass makes no swaps.",
+  "level": "Beginner",
+  "tags": ["<b>stable</b>", "<b>in place</b>", "comparison sort"],
+  "steps": [
+    "Compare the first two values. If the left one is bigger, <b>swap</b> them.",
+    "Move one step right and repeat, all the way to the end of the unsorted part.",
+    "After one pass the <b>largest</b> value has bubbled to the end, where it stays.",
+    "Repeat on the shorter unsorted part. If a whole pass makes <b>no swaps</b>, the list is sorted: stop."
+  ],
+  "when": [
+    "Teaching: it is the easiest sort to see working.",
+    "Tiny or nearly sorted lists, where the early stop makes it close to one pass."
+  ],
+  "complexity": [["Best (already sorted)", "O(n)"], ["Average", "O(n²)"], ["Worst (reversed)", "O(n²)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Forgetting the early stop turns the best case into O(n²).",
+    "The inner loop should shrink by one each pass: the end is already sorted."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 1, 4, 2."
+}

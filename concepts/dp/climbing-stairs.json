@@ -1,0 +1,22 @@
+{
+  "title": "Climbing Stairs",
+  "summary": "Count the ways to climb n stairs taking one or two at a time: each step's count is the sum of the two steps below it.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> space with two variables", "Fibonacci numbers"],
+  "steps": [
+    "Let <b>dp[i]</b> be the number of ways to reach step i. Write the two starting values: dp[0] = 1 and dp[1] = 1.",
+    "To reach step i, your last move was either one step from i-1 or two steps from i-2. So <b>dp[i] = dp[i-1] + dp[i-2]</b>.",
+    "Fill the row from left to right. Each cell only reads the two cells before it.",
+    "The answer is dp[n]. Only the last two values are ever needed, so the table can shrink to two variables."
+  ],
+  "when": [
+    "Counting paths or ways where each choice depends on a small, fixed number of earlier choices.",
+    "The first DP most people meet: it shows the idea of a table built from smaller answers."
+  ],
+  "complexity": [["Time", "O(n)"], ["Space (table)", "O(n)"], ["Space (two variables)", "O(1)"]],
+  "pitfalls": [
+    "Off-by-one start values: dp[0] and dp[1] must both be 1, or every answer shifts.",
+    "Naive recursion without a memo recomputes the same steps over and over and takes exponential time."
+  ],
+  "inputHelp": "A whole number of stairs from 1 to 15, for example 6."
+}

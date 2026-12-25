@@ -1,0 +1,23 @@
+{
+  "title": "Cycle Detection",
+  "summary": "Find out whether a directed graph has a cycle by running depth-first search and watching for an edge that points back to a node still on the stack.",
+  "level": "Intermediate",
+  "tags": ["<b>O(V + E)</b>", "directed graph", "white, grey, black", "back edge"],
+  "steps": [
+    "Colour every node <b>white</b> (not seen yet). Start a depth-first search from a white node.",
+    "When you enter a node, colour it <b>grey</b>: it is on the current path (the stack).",
+    "For each arrow u→v: if v is <b>white</b>, go into v. If v is <b>black</b> (finished), skip it.",
+    "If v is <b>grey</b>, the arrow goes back up the current path: that is a <b>back edge</b>, so there is a cycle. Stop.",
+    "When a node has no arrows left, colour it <b>black</b>. If the search ends without a back edge, the graph has no cycle."
+  ],
+  "when": [
+    "Detecting deadlocks (a cycle of processes waiting on each other), or circular dependencies between modules.",
+    "Checking that a dependency graph is a DAG before running a topological sort."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "Using only white and black: an edge to a finished node is not a cycle, but an edge to a node on the current path is.",
+    "Applying this to undirected graphs as written. In an undirected graph every edge is a two-way street, so you need the parent check instead."
+  ],
+  "inputHelp": "Arrows as A->B, separated by commas. Example: A->B, B->C, C->A, C->D finds the loop A→B→C→A. Add | start A to pick the start."
+}

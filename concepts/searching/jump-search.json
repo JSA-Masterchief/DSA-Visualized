@@ -1,0 +1,23 @@
+{
+  "title": "Jump Search",
+  "summary": "On sorted data, jump ahead in blocks of about √n, then scan only the one block that could hold the value.",
+  "level": "Intermediate",
+  "tags": ["<b>O(√n)</b>", "needs sorted input", "blocks"],
+  "steps": [
+    "Pick a block size of about <b>√n</b>, the square root of the length.",
+    "Jump ahead one block at a time and check the <b>last</b> value of each block.",
+    "When that value is at least the target, the target can only be in this block. Stop jumping.",
+    "Scan the block from its start, one value at a time, until you find the target or pass the block's end.",
+    "If the jumps run off the end of the array, the target is not there."
+  ],
+  "when": [
+    "Sorted data on a medium where jumping is cheap but stepping back is expensive, such as tape or a file with fixed-size records.",
+    "A simple alternative to binary search when you need to step through blocks in order."
+  ],
+  "complexity": [["Best (found in the first block)", "O(1)"], ["Average and worst", "O(√n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "The data must be sorted, as with binary search.",
+    "Checking only the first value of each block misses the block that holds the target: the last value decides."
+  ],
+  "inputHelp": "A list, then | and the number to find, for example: 2, 5, 9, 12, 16, 20 | 16. The list is sorted for you."
+}

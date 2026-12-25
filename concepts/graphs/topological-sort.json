@@ -1,0 +1,23 @@
+{
+  "title": "Topological Sort",
+  "summary": "Put the steps of a dependency graph in an order where every prerequisite comes before the thing that needs it, or detect that no such order exists.",
+  "level": "Intermediate",
+  "tags": ["<b>O(V + E)</b>", "directed acyclic graph", "Kahn's algorithm", "in-degree"],
+  "steps": [
+    "Count the <b>in-degree</b> of every node: how many arrows point into it.",
+    "Put every node with in-degree <b>0</b> in a queue. Nothing needs to come before these.",
+    "Take a node from the queue, add it to the <b>order</b>, and remove its outgoing arrows: each target loses one prerequisite.",
+    "When a target's in-degree drops to <b>0</b>, it is ready, so add it to the queue.",
+    "If the order has fewer nodes than the graph, the leftover nodes wait on each other: the graph has a <b>cycle</b> and no order exists."
+  ],
+  "when": [
+    "Build systems and package managers: compile a file only after the files it imports.",
+    "Course prerequisites, task scheduling, spreadsheet recalculation order."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V + E)"]],
+  "pitfalls": [
+    "Running it on a graph with a cycle and trusting the output: always check that every node was placed.",
+    "Confusing the direction of the arrows: an arrow A→B means A must come before B."
+  ],
+  "inputHelp": "Arrows as A->B (A comes first), separated by commas. Example: A->B, C->B, C->D, B->E. Only directed graphs work here. Add a cycle such as B->C, C->B to see it fail."
+}

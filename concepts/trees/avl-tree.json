@@ -1,0 +1,23 @@
+{
+  "title": "AVL Tree",
+  "summary": "A binary search tree that rotates itself after every insert so that no branch is ever more than one level taller than its sibling.",
+  "level": "Advanced",
+  "tags": ["<b>O(log n)</b> guaranteed", "self-balancing", "rotations"],
+  "steps": [
+    "Insert the key exactly as in a plain <b>binary search tree</b>: smaller goes left, bigger goes right.",
+    "Walk back up the path and update each node's <b>height</b>.",
+    "Work out each node's <b>balance factor</b>: left height minus right height. It must stay between -1 and +1.",
+    "If it reaches ±2, <b>rotate</b>. A straight line of three (left-left or right-right) needs one rotation; a zig-zag (left-right or right-left) needs two.",
+    "A rotation keeps the left-to-right order of the keys, so the tree is still a valid BST, just shorter."
+  ],
+  "when": [
+    "Lookups must stay fast in the worst case, for example indexes and ordered maps.",
+    "Data that arrives already sorted would turn a plain BST into a slow linked list."
+  ],
+  "complexity": [["Search, insert, delete", "O(log n)"], ["Height", "≤ 1.44 log₂ n"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Update the heights of the rotated nodes bottom-up, the lower node first.",
+    "The zig-zag cases need two rotations; doing only one leaves the tree unbalanced."
+  ],
+  "inputHelp": "Keys to insert in order, separated by commas: 30, 20, 10"
+}

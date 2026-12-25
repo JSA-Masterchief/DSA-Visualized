@@ -1,0 +1,23 @@
+{
+  "title": "Longest Increasing Subsequence",
+  "summary": "Find the longest run of values that gets strictly bigger from left to right, skipping any values in between.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n²)</b> here, O(n log n) possible", "subsequence", "dp row"],
+  "steps": [
+    "Let <b>dp[i]</b> be the length of the longest increasing run that <b>ends</b> at value i. Every value starts at 1.",
+    "For each i, look at each earlier j. If a[j] is smaller than a[i], the run ending at j can be extended by a[i]: <b>dp[j] + 1</b>.",
+    "Keep the biggest such value as dp[i], and remember which j gave it.",
+    "The answer is the largest dp value. Follow the remembered j links back to recover the run itself."
+  ],
+  "when": [
+    "Finding the longest chain of increasing data, such as versions that only ever go up, or a chain of nested boxes.",
+    "A standard interview problem that shows the difference between a subsequence and a subarray."
+  ],
+  "complexity": [["Time (this version)", "O(n²)"], ["Time (patience sorting)", "O(n log n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "A subsequence skips values, so the run does not need to be next to each other. A subarray must be contiguous.",
+    "The answer is the largest dp value, not dp[last]. The last value may not end the longest run.",
+    "Use strictly smaller (<) when the run must be increasing. With ≤, equal values would count as increasing."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 10, 9, 2, 5, 3, 7, 101, 18. Use 1 to 12 numbers."
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Quick Sort",
+  "summary": "Pick a pivot, move the smaller values to its left and the bigger ones to its right, then sort each side the same way.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b> on average", "in place", "divide and conquer", "not stable"],
+  "steps": [
+    "Pick a <b>pivot</b>. This example uses the last value in the range.",
+    "Walk through the range with a pointer <b>i</b> (where the next small value goes) and a pointer <b>j</b> (the value being checked).",
+    "When a value is <b>smaller</b> than the pivot, swap it to position i and move i right.",
+    "At the end, swap the pivot into position i. It is now in its <b>final place</b>.",
+    "Repeat on the values left of the pivot and on the values right of it. A range of one value is already sorted."
+  ],
+  "when": [
+    "General purpose in-memory sorting, where it is usually the fastest in practice.",
+    "Partial sorts, such as finding the k-th smallest value (quickselect)."
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst (bad pivots)", "O(n²)"], ["Extra space", "O(log n) for the recursion"]],
+  "pitfalls": [
+    "A last-value pivot on sorted or equal values splits the range at one end each time, so the work is O(n²). Random or median-of-three pivots avoid this.",
+    "Recursing on a range with lo greater than hi must stop: check the bounds before the call."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 1, 4, 2."
+}

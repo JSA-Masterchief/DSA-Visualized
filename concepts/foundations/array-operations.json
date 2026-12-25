@@ -1,0 +1,23 @@
+{
+  "title": "Array Operations",
+  "summary": "An array is one block of cells, so reading any cell is one step, but inserting or deleting in the middle means shifting every value after it.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> read by index", "<b>O(n)</b> insert and delete", "contiguous memory"],
+  "steps": [
+    "Every cell has an <b>index</b>. The address of a[i] is the start of the array plus i times the size of one cell, so reading a[i] is <b>one step</b>.",
+    "To <b>insert</b> at index i, first add one cell at the end, so the last value has room to move.",
+    "Move the values from the end back down to index i, one cell to the right each time. Each value is copied <b>once</b>.",
+    "Write the new value into the empty cell at index i.",
+    "To <b>delete</b> at index i, the values after it move one cell to the left, then the empty last cell is dropped."
+  ],
+  "when": [
+    "Looking up items by position, such as the tenth frame of a video or the pixel at (x, y).",
+    "Small lists you change rarely. For frequent inserts at the front, a linked list avoids the shifting."
+  ],
+  "complexity": [["Read by index", "O(1)"], ["Insert or delete at index i", "O(n - i)"], ["Insert at the end (room left)", "O(1)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Shifting in the wrong order overwrites values: insert from the far end backwards, delete from the front forwards.",
+    "An array with no free room cannot grow in place: that is what the dynamic array lesson handles."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 10, 20, 30, 40. The insert and delete demo uses index 1 and index 0."
+}

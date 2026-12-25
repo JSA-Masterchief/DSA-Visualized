@@ -1,0 +1,22 @@
+{
+  "title": "Matrix Chain Multiplication",
+  "summary": "Choose where to put the brackets in a chain of matrix multiplications so that the fewest number of multiplications is needed.",
+  "level": "Advanced",
+  "tags": ["<b>O(n³)</b>", "interval DP", "brackets"],
+  "steps": [
+    "Matrix multiplication is associative, so the brackets can go anywhere, but the cost changes. Multiplying a p×q by a q×r matrix costs p·q·r.",
+    "Let <b>m[i][j]</b> be the cheapest way to multiply Ai to Aj. A single matrix costs 0.",
+    "For a chain from i to j, try each <b>split point k</b>: cost of the left part, plus the right part, plus the final multiply <b>p[i-1]·p[k]·p[j]</b>. Keep the cheapest.",
+    "Fill the table by chain length, shortest first, so both parts are ready when they are needed. The answer is m[1][n]."
+  ],
+  "when": [
+    "Query optimisers in databases choosing the order to join tables.",
+    "Any problem that splits a sequence in two at every point and combines the results."
+  ],
+  "complexity": [["Time", "O(n³)"], ["Space", "O(n²)"]],
+  "pitfalls": [
+    "Filling the table in the wrong order: m[i][j] needs the shorter chains first, so go by length, not row by row.",
+    "Off-by-one with the dimensions. Matrix Ai is p[i-1] by p[i], so the final product is p[i-1] by p[j]."
+  ],
+  "inputHelp": "The dimensions of the chain, separated by commas: 10, 30, 5, 60 means a 10×30 matrix, then 30×5, then 5×60. Use 3 to 8 numbers."
+}

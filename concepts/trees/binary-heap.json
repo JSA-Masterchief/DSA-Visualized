@@ -1,0 +1,24 @@
+{
+  "title": "Binary Heap",
+  "summary": "A complete tree where every parent is smaller than its children, so the smallest key is always at the top and can be taken out in logarithmic time.",
+  "level": "Intermediate",
+  "tags": ["<b>O(log n)</b> insert and extract", "min-heap", "array-backed tree"],
+  "steps": [
+    "Store the tree in an <b>array</b> level by level. The children of slot i are at 2i+1 and 2i+2, so no pointers are needed.",
+    "<b>Insert</b>: put the new key at the end, then <b>sift up</b>: while it is smaller than its parent, swap them.",
+    "<b>Extract the minimum</b>: the root is the answer. Move the last item into the root, then <b>sift down</b>: swap it with its smaller child until it is no bigger than both children.",
+    "The shape is always complete, so the height stays at about log₂ n and both operations walk one path."
+  ],
+  "when": [
+    "Priority queues: the next task, the next event, or the shortest path candidate in Dijkstra's algorithm.",
+    "Finding the k smallest items in a stream, by keeping a heap of size k.",
+    "Heapsort, which builds a heap and extracts the minimum n times."
+  ],
+  "complexity": [["Insert", "O(log n)"], ["Extract the minimum", "O(log n)"], ["Peek at the minimum", "O(1)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Sifting down with the wrong child: always compare with the smaller of the two children, not the left one.",
+    "Forgetting the last-item move when the heap has one element, which leaves a stale value in the array.",
+    "A max-heap is the same code with the comparison reversed. Mixing the two gives wrong answers quietly."
+  ],
+  "inputHelp": "Keys to insert, then | pop and how many to take out: 9, 4, 7, 1, 8, 3 | pop 2"
+}

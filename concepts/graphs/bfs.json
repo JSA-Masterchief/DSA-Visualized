@@ -1,0 +1,24 @@
+{
+  "title": "Breadth-First Search",
+  "summary": "Explore a graph ring by ring from a start node, so the first time you reach any node is along a shortest path in edges.",
+  "level": "Intermediate",
+  "tags": ["<b>O(V + E)</b>", "queue", "shortest path in edges", "levels"],
+  "steps": [
+    "Put the start node in a <b>queue</b> and give it level <b>0</b>.",
+    "Take the node at the <b>front</b> of the queue. Look at each of its neighbours.",
+    "A neighbour that has not been found yet gets level <b>one more</b> than the current node, and joins the <b>back</b> of the queue.",
+    "A neighbour that was already found is skipped: it already has a level no larger than this one.",
+    "When the queue is empty, every reachable node has its level, which is its distance in edges from the start."
+  ],
+  "when": [
+    "Shortest path in an unweighted graph: fewest hops in a network, fewest moves in a puzzle.",
+    "Finding every node within k steps, or the connected component of a node.",
+    "Level-by-level processing such as the web crawler's frontier or the rings of a social network."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space (queue and levels)", "O(V)"]],
+  "pitfalls": [
+    "Marking a node when it leaves the queue instead of when it is added: the same node gets queued many times.",
+    "Using BFS on weighted graphs: it counts edges, not total weight. Use Dijkstra for that."
+  ],
+  "inputHelp": "Edges as A-B (undirected) or A->B (directed), separated by commas. Add | start A to pick the start. Example: A-B, A-C, B-D, C-D, D-E."
+}

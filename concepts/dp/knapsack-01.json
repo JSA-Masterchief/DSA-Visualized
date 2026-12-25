@@ -1,0 +1,22 @@
+{
+  "title": "0/1 Knapsack",
+  "summary": "Pack the most valuable set of items into a bag with a weight limit, where each item can be taken once or left out.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × capacity)</b>", "take or skip", "classic DP"],
+  "steps": [
+    "Make a table: one row per item (plus an empty row), one column per capacity from 0 to the limit.",
+    "For each cell, <b>dp[i][c]</b> is the best value using the first i items in a bag of size c.",
+    "Either <b>skip</b> item i (copy the value above), or <b>take</b> it if it fits: its value plus the best for the room left after it. Keep the larger.",
+    "The answer is the bottom-right cell. <b>Trace back</b>: wherever a cell differs from the one above, that item was packed."
+  ],
+  "when": [
+    "Budget decisions: choosing projects, features or purchases that fit a fixed budget, one time each.",
+    "Cutting stock, loading a truck, and any 'best subset under a limit' problem with whole items."
+  ],
+  "complexity": [["Time", "O(n × W)"], ["Space (table)", "O(n × W)"], ["Space (one row)", "O(W)"]],
+  "pitfalls": [
+    "Loop the capacity downward when you shrink the table to one row, or an item gets packed twice.",
+    "Taking the most valuable item first is not the answer: with capacity 6, the single 5:9 item (value 9) loses to two 3:5 items (value 10)."
+  ],
+  "inputHelp": "Items as weight:value separated by commas, then | and the capacity: 2:3, 3:4, 4:5 | 5. At most 5 items, capacity up to 12."
+}

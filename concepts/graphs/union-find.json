@@ -1,0 +1,24 @@
+{
+  "title": "Union-Find",
+  "summary": "Keep track of which elements belong together, joining sets and asking \"are these two in the same set?\", with almost constant time per operation.",
+  "level": "Intermediate",
+  "tags": ["<b>≈ O(α(n)) per operation</b>", "disjoint sets", "union by rank", "path compression"],
+  "steps": [
+    "Start with every element in its own set: each element is the <b>root</b> of a one-node tree (its parent is itself).",
+    "<b>Find</b> the root of an element by following parent pointers up to the node that points to itself.",
+    "To <b>union</b> two sets, find both roots. If they match, the elements are already together. Otherwise hang the shorter tree (lower <b>rank</b>) under the taller one.",
+    "<b>Path compression</b>: during a find, point every node on the path straight at the root, so the next find is quick.",
+    "Two elements are in the same set exactly when their roots are the same."
+  ],
+  "when": [
+    "Kruskal's minimum spanning tree (\"does this edge join two components?\").",
+    "Connected components as edges arrive, and cycle checks in undirected graphs.",
+    "Grouping: accounts that belong to one person, pixels of one region, equivalent variables."
+  ],
+  "complexity": [["Union / find (with both tricks)", "O(α(n)), effectively constant"], ["Find with path compression only", "O(log n) amortised"], ["Space", "O(n)"]],
+  "pitfalls": [
+    "Forgetting to find the roots before comparing: two elements can have different parents but the same root.",
+    "Using only union by rank or only path compression: each alone is good, both together are what give the fast bound."
+  ],
+  "inputHelp": "First the number of elements, then | and the operations separated by commas. 2-3 joins the sets of 2 and 3, and ? 3 finds the set of 3. Example: 6 | 0-1, 2-3, 1-3, ? 0."
+}

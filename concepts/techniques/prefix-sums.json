@@ -1,0 +1,24 @@
+{
+  "title": "Prefix Sums",
+  "summary": "Store a running total once, so the sum of any range is one subtraction instead of a loop over the range.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> per range query", "O(n) to build", "running totals"],
+  "steps": [
+    "Make a new row one cell longer than the data. Its cell <b>0</b> is 0, and each cell adds the next value to the cell before it.",
+    "Build the row in one pass: <b>prefix[k] = prefix[k - 1] + value</b>. Now prefix[k] is the sum of the first k values.",
+    "The sum of values <b>l to r</b> is the sum of the first r + 1 values minus the sum of the first l values.",
+    "That is <b>prefix[r + 1] - prefix[l]</b>: two lookups and one subtraction, however long the range is.",
+    "The row is only valid until the data changes. For data that changes often, a Fenwick tree is the usual next step."
+  ],
+  "when": [
+    "Many range-sum questions on data that does not change: totals between two dates, sums of a window of pixels.",
+    "Counting how many items fall in a range, and checking whether a subarray sums to zero."
+  ],
+  "complexity": [["Build", "O(n)"], ["One range query", "O(1)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Off-by-one errors: the prefix row is one longer than the data, so the range end is r + 1.",
+    "Updating one value means rebuilding every later prefix cell. Use a Fenwick tree when values change.",
+    "Large sums can overflow a 32-bit integer; use a 64-bit type for the row."
+  ],
+  "inputHelp": "Values, then | and the ranges as first-last: 3, 1, 4, 1, 5 | 1-3, 0-4. Indices start at 0."
+}

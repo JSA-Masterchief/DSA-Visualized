@@ -1,0 +1,24 @@
+{
+  "title": "Quadratic Probing",
+  "summary": "Like linear probing, but after a collision jump by 1, then 4, then 9 slots, so keys do not pile up in one long run.",
+  "level": "Intermediate",
+  "tags": ["<b>O(1)</b> average, fewer clusters", "open addressing", "jumps of h + i²"],
+  "steps": [
+    "Compute the <b>hash</b> of the key to get its home slot, like key mod 11.",
+    "If that slot is taken, probe <b>h + 1</b>, then <b>h + 4</b>, then <b>h + 9</b>, and so on, wrapping around the table.",
+    "Store the key in the first empty slot on that path.",
+    "To search, follow the same path and stop at an <b>empty</b> slot. Deleted slots hold a <b>tombstone</b> (†), so the path is not cut short.",
+    "The jumps can skip over free slots, so a crowded table can refuse a key even when it has room."
+  ],
+  "when": [
+    "Hash tables where linear probing forms long clusters and slows down.",
+    "Teaching the trade-off: fewer clusters, but a table size that must be prime and at most half full to guarantee a free slot."
+  ],
+  "complexity": [["Search, insert, delete (average, load α below about 0.5)", "O(1)"], ["Worst (every probe full)", "O(n)"], ["Extra space", "O(m)"]],
+  "pitfalls": [
+    "With a prime table size, the probes from one home slot reach only about half of the table. Keeping the table under half full guarantees that a free slot is among them.",
+    "Insert can fail: an insert must check for failure, not assume the key was stored.",
+    "Like linear probing, deleting by emptying a slot breaks any search that passed through it."
+  ],
+  "inputHelp": "Keys to add, then | find and a key, then | delete and a key: 12, 23, 34, 1, 5 | find 1 | delete 23. Keys are 0 to 99, up to 8 of them."
+}

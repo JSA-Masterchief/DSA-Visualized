@@ -1,0 +1,22 @@
+{
+  "title": "Interpolation Search",
+  "summary": "On sorted values, guess where the target should be from its value, the way you open a phone book near the letter you want.",
+  "level": "Advanced",
+  "tags": ["<b>O(log log n)</b> on even data", "<b>O(n)</b> worst case", "value-based guess"],
+  "steps": [
+    "Look at the values at both ends of the range, <b>lo</b> and <b>hi</b>.",
+    "Estimate the position of the target by how far its value is between those two ends: a value 70% of the way along the range gets a guess 70% of the way along the indexes.",
+    "Check that guessed position. If it matches, you are done. If the value there is too small, move lo past it; if too big, move hi before it.",
+    "Repeat while the target lies between the values at lo and hi. If it falls outside that range, it is not in the array."
+  ],
+  "when": [
+    "Large sorted data with values spread evenly, such as numbers that grow steadily or evenly spaced timestamps.",
+    "Estimating where to look in a dictionary or index by the word's first letters."
+  ],
+  "complexity": [["Best (first guess hits)", "O(1)"], ["Average (evenly spread values)", "O(log log n)"], ["Worst (bunched or skewed values)", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "The guess can be far off on skewed data, and the search then shrinks the range one step at a time: no better than a linear search.",
+    "Guard against equal end values, or the division by a[hi] - a[lo] is zero."
+  ],
+  "inputHelp": "A list, then | and the number to find, for example: 4, 9, 15, 22, 31, 40 | 22. The list is sorted for you."
+}

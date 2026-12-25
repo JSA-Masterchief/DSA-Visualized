@@ -1,0 +1,24 @@
+{
+  "title": "Rabin-Karp",
+  "summary": "Compare numbers instead of strings: hash the pattern and each window of the text, and check the letters only when the hashes match.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n + m)</b> expected", "rolling hash", "many patterns at once"],
+  "steps": [
+    "Turn the pattern into a number, its <b>hash</b>. Turn the first window of the text into a number the same way.",
+    "Slide the window one step right and update its hash in constant time: remove the leftmost letter, add the new one on the right.",
+    "If the window hash equals the pattern hash, <b>check the letters</b> one by one. Equal hashes can be a coincidence.",
+    "A coincidence is a <b>spurious hit</b>: the letters differ, so nothing is reported and the search goes on.",
+    "Keep the hash small with a <b>modulus</b>. A bigger modulus means fewer spurious hits."
+  ],
+  "when": [
+    "Searching for many patterns at once: hash every pattern and compare numbers against each window.",
+    "Plagiarism and duplicate detection, where the rolling hash finds candidate matches cheaply."
+  ],
+  "complexity": [["Best and average", "O(n + m)"], ["Worst (many spurious hits)", "O(n·m)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Forgetting to check the letters after a hash match: a hash can collide, so equal hashes prove nothing by themselves.",
+    "Keeping the hash un-reduced: take it mod q at every step, or the numbers grow without limit.",
+    "Subtracting in the roll: add q before the final mod, or a negative number slips through."
+  ],
+  "inputHelp": "A text, the pattern and an optional modulus, separated by |: abracadabra | cad | 101. Use lowercase letters. Try a small modulus like 5 to see spurious hits."
+}

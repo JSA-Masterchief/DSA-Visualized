@@ -1,0 +1,23 @@
+{
+  "title": "Knuth-Morris-Pratt (KMP)",
+  "summary": "Precompute how far the pattern can fall back after a mismatch, so the text pointer never has to move backwards.",
+  "level": "Advanced",
+  "tags": ["<b>O(n + m)</b>", "no backtracking in the text", "prefix function"],
+  "steps": [
+    "Build the <b>lps</b> table for the pattern. lps[k] is the length of the longest proper <b>prefix</b> of pattern[0..k] that is also a <b>suffix</b> of it.",
+    "Scan the text with a pointer i that only moves right, and a pattern pointer j that counts matched characters.",
+    "On a mismatch at j, do not restart: set j = lps[j − 1]. The first lps[j − 1] characters already match the text just behind i, so they stay.",
+    "If j is 0 on a mismatch, move the text pointer one step right.",
+    "When j reaches the pattern length, record a match, then set j = lps[j − 1] to look for overlapping matches."
+  ],
+  "when": [
+    "Searching long texts, where re-reading characters would cost too much.",
+    "Streams of data: the text pointer never goes back, so the text can be read once, as it arrives."
+  ],
+  "complexity": [["Build lps", "O(m)"], ["Search", "O(n)"], ["Total", "O(n + m)"], ["Extra space", "O(m)"]],
+  "pitfalls": [
+    "The lps table must be built from the pattern alone. Building it from the text is a common mix-up.",
+    "After a full match, do not forget to fall back with lps[m − 1]: overlapping matches are missed otherwise."
+  ],
+  "inputHelp": "A text, then | and the pattern, for example abcabcabd | abcabd. The match starts at index 3."
+}

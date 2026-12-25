@@ -1,0 +1,22 @@
+{
+  "title": "Fractional Knapsack",
+  "summary": "Fill a bag with the most valuable load when items can be cut: take the best value per weight first, and cut the last item to fit.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b>", "greedy", "items can be split"],
+  "steps": [
+    "Work out each item's <b>value per unit of weight</b> and sort the items from best to worst.",
+    "Take the best item <b>whole</b> while it fits in the room left in the bag.",
+    "When the next item is too heavy, take only the <b>fraction</b> that fills the rest of the bag.",
+    "The bag is full, so stop. Everything after that stays out."
+  ],
+  "when": [
+    "Loading fuel, grain or gold dust, where any amount can be measured out.",
+    "Choosing how much of each stock to buy with a fixed budget."
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst", "O(n log n)"], ["Extra space", "O(1) beyond the sort"]],
+  "pitfalls": [
+    "Sorting by value alone or by weight alone gives the wrong order. The ratio is what matters.",
+    "This greedy only works because items can be cut. For whole items (0/1 knapsack) it can fail, and you need dynamic programming."
+  ],
+  "inputHelp": "Each item as value/weight, separated by commas, then | and the bag size: 60/10, 100/20, 120/30 | 50."
+}

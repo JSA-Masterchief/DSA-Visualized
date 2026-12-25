@@ -1,0 +1,23 @@
+{
+  "title": "Heap Sort",
+  "summary": "Arrange the values as a max-heap, then repeatedly move the largest value at the top to the end and repair the heap.",
+  "level": "Advanced",
+  "tags": ["<b>O(n log n)</b> always", "in place", "heap", "not stable"],
+  "steps": [
+    "In an array, the children of position <b>i</b> are at <b>2i + 1</b> and <b>2i + 2</b>. A <b>max-heap</b> has every parent at least as big as its children.",
+    "<b>Build the heap</b> from the last parent back to the first. Sift each one down: swap it with its larger child until it is not smaller than its children.",
+    "The biggest value is now at the top. <b>Swap</b> it with the last position of the heap, and that position is done.",
+    "Shrink the heap by one and <b>sift the new top down</b>. Repeat until the heap is empty.",
+    "Sifting costs at most the height of the heap, about log n steps, so every extraction is quick and the total is n log n."
+  ],
+  "when": [
+    "When the worst case matters and extra memory does not: it is in place with a guaranteed O(n log n).",
+    "Priority queues: the same heap also gives the next largest (or smallest) value on demand."
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst", "O(n log n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Sifting down with the wrong child (the smaller one) breaks the max-heap order.",
+    "Building the heap from the top instead of from the last parent is wrong: a child may still be out of order when its parent is sifted."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 1, 4, 2."
+}
