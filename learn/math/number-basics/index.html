@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digit Math: Palindromes, Armstrong Numbers and Divisors: animated, step by step · DSA Visualized</title><meta name="description" content="Take a number apart one digit at a time to count its digits, reverse it and test it, then find its divisors by checking only up to the square root."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/math/number-basics/"><meta property="og:title" content="Digit Math: Palindromes, Armstrong Numbers and Divisors: animated, step by step · DSA Visualized"><meta property="og:description" content="Take a number apart one digit at a time to count its digits, reverse it and test it, then find its divisors by checking only up to the square root."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/math/number-basics/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#math">Maths and geometry</a> / Digit Math: Palindromes, Armstrong Numbers and Divisors</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Maths and geometry · 08</div><h1>Digit Math: Palindromes, Armstrong Numbers and Divisors</h1><p>Take a number apart one digit at a time to count its digits, reverse it and test it, then find its divisors by checking only up to the square root.</p>
+<div class="tags"><span class="tag"><b>O(log n)</b> for digits</span><span class="tag"><b>O(√n)</b> for divisors</span><span class="tag">integer arithmetic</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Digit Math: Palindromes, Armstrong Numbers and Divisors" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">One whole number from 1 to 9999, for example 153. Try 121 for a palindrome or 97 for a prime.</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Take the <b>last digit</b> off with <b>x % 10</b> and drop it with <b>x / 10</b>. Each step removes one digit, so the number of steps is the digit count.</li><li>Build the <b>reversed</b> number as you go: reversed = reversed × 10 + digit. If it equals the original, the number is a <b>palindrome</b>.</li><li>For an <b>Armstrong</b> number, raise each digit to the power of the digit count and add them. A 3-digit number such as 153 gives 1³ + 5³ + 3³ = 153.</li><li>Divisors come in <b>pairs</b>: if d divides n, so does n / d. Check d only up to the <b>square root</b> of n, and each hit gives two divisors at once.</li><li>A number is <b>prime</b> when its only divisors are 1 and itself: exactly two divisors, with 1 meaning n is not prime.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Palindrome Number (LeetCode 9) and Reverse Integer (LeetCode 7): digit extraction with % 10 and / 10.</li><li>Happy Number (LeetCode 202): repeat the sum of squared digits, using the same digit loop.</li><li>Count Primes (LeetCode 204): the square-root test is the first step of any prime check.</li><li>Counting factors for number theory exercises and checking input for divisibility.</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Digits and reversal</td><td>O(log n)</td></tr><tr><td>Divisors and prime check</td><td>O(√n)</td></tr><tr><td>Extra space</td><td>O(1)</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Stop the divisor loop at √n, not at n: the partner of every divisor above the root is already found below it.</li><li>Count the square root only once: when d and n / d are equal (16 and 4), add the divisor once, not twice.</li><li>Reversing 100 gives 1, because the leading zeros vanish. Compare the numbers, or keep the zeros when you compare digit strings.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../math/bitmask-subsets/">← Bitmask Enumeration: Generate All Subsets</a><a href="../../math/prime-factorization/">Prime Factorization with a Smallest-Factor Table →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/math/number-basics.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'math/number-basics';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

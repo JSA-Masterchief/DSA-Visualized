@@ -1,0 +1,26 @@
+{
+  "title": "Palindrome Partitioning: Try Every Cut",
+  "summary": "Split a string into pieces that each read the same backwards and forwards, by trying every possible cut and keeping only the cuts that leave palindromes.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × 2ⁿ)</b>", "backtracking", "palindromes"],
+  "steps": [
+    "Start at the first letter. Try every piece that begins here, from one letter up to the whole rest of the string.",
+    "Check each piece: it is a <b>palindrome</b> only if it reads the same backwards. A piece that is not a palindrome is never cut.",
+    "If the piece is a palindrome, <b>cut</b> after it and continue from the next letter, going one level deeper in the tree.",
+    "When the cuts reach the end of the string, every piece is a palindrome: that is one answer.",
+    "Then <b>undo</b> the cut and try a longer piece from the same start."
+  ],
+  "when": [
+    "Palindrome Partitioning (LeetCode 131)",
+    "Palindrome Partitioning II (LeetCode 132), where the fewest cuts are wanted",
+    "Longest Palindromic Substring (LeetCode 5), which uses the same palindrome checks",
+    "Splitting a code or text into parts that each read the same, such as checking a word game or a pattern in a log"
+  ],
+  "complexity": [["Time", "O(n × 2ⁿ): up to 2ⁿ⁻¹ cuts, each checked in O(n)"], ["Extra space", "O(n) for the recursion and the current cuts"]],
+  "pitfalls": [
+    "Checking whether a piece is a palindrome by comparing it to a reversed copy every time. Two pointers working inward are simpler and faster.",
+    "Forgetting that every single letter is a palindrome, so the search always finds at least one answer.",
+    "Recording the current list of pieces without copying it. Later changes then alter the saved answer."
+  ],
+  "inputHelp": "Any string of letters, up to 8 characters. Example: aab (the answers are a | a | b and aa | b)."
+}

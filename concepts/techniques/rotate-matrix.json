@@ -1,0 +1,24 @@
+{
+  "title": "Transpose and Reverse: Rotate Matrix",
+  "summary": "Rotate a square grid a quarter turn in place by swapping cells across the diagonal, then reversing each row.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n²)</b>", "in place", "transpose", "matrix"],
+  "steps": [
+    "A quarter turn clockwise moves each cell to a new place. Split it into two easy moves.",
+    "<b>Transpose</b>: swap each cell with its mirror across the main diagonal. The diagonal itself stays put.",
+    "<b>Reverse each row</b>: work from the ends of each row inward, swapping the pairs.",
+    "After both steps the grid is rotated 90 degrees clockwise, and no second grid was needed.",
+    "Each cell is moved a fixed number of times, so the work grows with the number of cells."
+  ],
+  "when": [
+    "Rotate Image (LeetCode 48)",
+    "Turning a bitmap, a tile map or a board a quarter turn without copying it",
+    "Flipping a grid: reversing the rows gives a mirror image, and skipping the transpose gives a rotation the other way"
+  ],
+  "complexity": [["Best", "O(n²)"], ["Average", "O(n²)"], ["Worst", "O(n²)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Transposing only half the matrix in the wrong loop bounds, so pairs are swapped twice and cancel out.",
+    "Doing the row reversal first. Reversing the rows and then transposing gives a different turn, so keep the order."
+  ],
+  "inputHelp": "A square grid: rows separated by /, values by spaces, for example 1 2 3 / 4 5 6 / 7 8 9."
+}

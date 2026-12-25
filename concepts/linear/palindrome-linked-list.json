@@ -1,0 +1,26 @@
+{
+  "title": "In-place Reversal: Palindrome Linked List",
+  "summary": "Find the middle with slow and fast pointers, reverse the second half in place, then compare the two halves node by node.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "reverse half in place", "slow and fast pointers"],
+  "steps": [
+    "Move <b>slow</b> one node at a time and <b>fast</b> two at a time. When fast reaches the end, slow is at the <b>middle</b>.",
+    "<b>Cut</b> the list just before slow, so the first half ends cleanly.",
+    "<b>Reverse</b> the second half in place. Its arrows now point back toward the middle.",
+    "<b>Compare</b> the first half with the reversed second half, one pair at a time. One difference means it is not a palindrome.",
+    "<b>Restore</b> the second half and reattach it, so the caller gets the list back unchanged."
+  ],
+  "when": [
+    "Palindrome Linked List (LeetCode 234)",
+    "Reorder List (LeetCode 143)",
+    "Middle of the Linked List (LeetCode 876)",
+    "Reverse Linked List II (LeetCode 92)"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Skipping the cut. The first half then runs into the reversed half, and the comparison never ends cleanly.",
+    "Mixing up the middle of an odd-length list. The centre node has no partner to compare with, so it is left out of the pairs.",
+    "Forgetting to restore the list when the caller still needs it. Interviewers often ask for this step."
+  ],
+  "inputHelp": "Values separated by commas, for example 1, 2, 3, 2, 1. Try an even length too: 1, 2, 2, 1."
+}

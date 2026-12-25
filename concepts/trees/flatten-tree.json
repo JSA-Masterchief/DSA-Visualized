@@ -1,0 +1,25 @@
+{
+  "title": "Pointer Rewiring: Flatten Binary Tree to Linked List",
+  "summary": "Turn a binary tree into a straight line in preorder, in place, by moving each left subtree into the right slot and hanging the old right side from its rightmost node.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "in-place rewiring"],
+  "steps": [
+    "Start at the <b>root</b> and walk down the <b>right</b> side, one node at a time.",
+    "If the current node has <b>no left subtree</b>, nothing moves. Go on to its right child.",
+    "If it has a left subtree, find that subtree's <b>rightmost</b> node. Hang the current node's old right subtree under it, so the left side is visited first in preorder.",
+    "Move the left subtree into the <b>right</b> slot and clear the left pointer. The node now has one child, on the right.",
+    "Repeat until the walk runs out of nodes. Every left pointer is empty, and the right pointers form the line."
+  ],
+  "when": [
+    "Flatten Binary Tree to Linked List (LeetCode 114), the problem this concept teaches.",
+    "Turning a nested structure into a flat order without spending memory on a stack or a list.",
+    "Morris traversal (LeetCode 94 and 144 can be solved this way): the same threaded rewiring, used to walk a tree with no stack."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1), since no stack or list is kept"], ["Space if written recursively", "O(h), the call stack"]],
+  "pitfalls": [
+    "Hanging the right subtree under the wrong node. It must go under the rightmost node of the left subtree, or nodes are lost.",
+    "Forgetting to clear the left pointer. A node that still has a left child is not part of the line, and the test for a flat list fails.",
+    "Walking the line after changing it without first moving to the right child. The order of the three pointer changes matters."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 1, 2, 5, 3, 4, null, 6"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Substring DP: Longest Common Substring",
+  "summary": "Find the longest run of letters that appears, unbroken and in order, in both words.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × m)</b>", "unbroken runs", "diagonal"],
+  "steps": [
+    "Make a grid with one word down the side and the other across the top. <b>dp[i][j]</b> is the length of the common run that ends at those two letters.",
+    "If the letters match, the run grows along the diagonal: <b>dp[i][j] = dp[i-1][j-1] + 1</b>.",
+    "If they differ, the run breaks, so the cell is <b>0</b>. This reset is what keeps the answer one unbroken run.",
+    "Remember the biggest value and its cell. The answer is the letters along the diagonal that ends there."
+  ],
+  "when": [
+    "Maximum Length of Repeated Subarray (LeetCode 718), the same idea on lists of numbers",
+    "Finding a copied passage between two documents, by the longest run they share",
+    "Longest common substring, a standard interview problem"
+  ],
+  "complexity": [["Time", "O(n × m)"], ["Space (table)", "O(n × m)"], ["Space (two rows)", "O(m)"]],
+  "pitfalls": [
+    "A substring must be one unbroken run. The LCS table lets letters be skipped, so it gives a different answer.",
+    "Reset to 0 on a mismatch, not to the value above or to the left. Otherwise the run is not unbroken."
+  ],
+  "inputHelp": "Two words separated by |, for example ABABC | BABCA. Letters only, up to 8 in each word."
+}

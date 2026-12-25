@@ -1,0 +1,26 @@
+{
+  "title": "Digit Math: Palindromes, Armstrong Numbers and Divisors",
+  "summary": "Take a number apart one digit at a time to count its digits, reverse it and test it, then find its divisors by checking only up to the square root.",
+  "level": "Beginner",
+  "tags": ["<b>O(log n)</b> for digits", "<b>O(√n)</b> for divisors", "integer arithmetic"],
+  "steps": [
+    "Take the <b>last digit</b> off with <b>x % 10</b> and drop it with <b>x / 10</b>. Each step removes one digit, so the number of steps is the digit count.",
+    "Build the <b>reversed</b> number as you go: reversed = reversed × 10 + digit. If it equals the original, the number is a <b>palindrome</b>.",
+    "For an <b>Armstrong</b> number, raise each digit to the power of the digit count and add them. A 3-digit number such as 153 gives 1³ + 5³ + 3³ = 153.",
+    "Divisors come in <b>pairs</b>: if d divides n, so does n / d. Check d only up to the <b>square root</b> of n, and each hit gives two divisors at once.",
+    "A number is <b>prime</b> when its only divisors are 1 and itself: exactly two divisors, with 1 meaning n is not prime."
+  ],
+  "when": [
+    "Palindrome Number (LeetCode 9) and Reverse Integer (LeetCode 7): digit extraction with % 10 and / 10.",
+    "Happy Number (LeetCode 202): repeat the sum of squared digits, using the same digit loop.",
+    "Count Primes (LeetCode 204): the square-root test is the first step of any prime check.",
+    "Counting factors for number theory exercises and checking input for divisibility."
+  ],
+  "complexity": [["Digits and reversal", "O(log n)"], ["Divisors and prime check", "O(√n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Stop the divisor loop at √n, not at n: the partner of every divisor above the root is already found below it.",
+    "Count the square root only once: when d and n / d are equal (16 and 4), add the divisor once, not twice.",
+    "Reversing 100 gives 1, because the leading zeros vanish. Compare the numbers, or keep the zeros when you compare digit strings."
+  ],
+  "inputHelp": "One whole number from 1 to 9999, for example 153. Try 121 for a palindrome or 97 for a prime."
+}

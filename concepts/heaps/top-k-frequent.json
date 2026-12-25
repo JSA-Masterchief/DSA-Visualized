@@ -1,0 +1,26 @@
+{
+  "title": "Heap by Count: Top K Frequent Elements",
+  "summary": "Count how often each value appears, then keep the k most frequent values in a small min-heap keyed by their counts.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n + d log k)</b>", "hash table of counts", "min-heap of size k"],
+  "steps": [
+    "Walk the list once and count each value in a <b>hash table</b>: value to count.",
+    "Keep a <b>min-heap</b> of at most k values, ordered by <b>count</b>. Its root has the smallest count of the k in it.",
+    "For each distinct value, if the heap has room, <b>add</b> it. Otherwise compare its count with the root's.",
+    "A bigger count <b>replaces the root</b> and sinks down. A smaller or equal count is <b>skipped</b>.",
+    "When every value has been looked at, the heap holds the k most frequent values."
+  ],
+  "when": [
+    "Top K Frequent Elements (LeetCode 347)",
+    "Top K Frequent Words (LeetCode 692)",
+    "Sort Characters by Frequency (LeetCode 451)",
+    "Finding the most common search terms, pages or errors in a log"
+  ],
+  "complexity": [["Time", "O(n + d log k), where d is the number of distinct values"], ["Extra space", "O(d + k)"]],
+  "pitfalls": [
+    "Ties at the boundary: when two values have the same count, either may be in the answer. Check the problem's rule.",
+    "Keeping a max-heap of every value and popping k times works, but the size-k min-heap uses less memory when k is small.",
+    "Compare counts, not values: the heap is ordered by how often a value appears."
+  ],
+  "inputHelp": "Numbers separated by commas, then | k and how many to keep. Example: 1, 1, 1, 2, 2, 3 | k 2 (the most frequent are 1 and 2)."
+}

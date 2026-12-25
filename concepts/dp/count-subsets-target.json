@@ -1,0 +1,24 @@
+{
+  "title": "Counting Knapsack: Subsets with a Target Sum",
+  "summary": "Count how many ways some of the numbers can be picked, each at most once, so that they add up to a target sum.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × target)</b>", "counting", "subsets"],
+  "steps": [
+    "Make a table with one row per number, plus an empty row, and one column per sum from 0 to the target. <b>dp[i][s]</b> counts the subsets of the first i numbers that add up to s.",
+    "The empty set makes sum 0 in exactly one way, so column 0 is <b>1</b> in every row.",
+    "For each cell, a subset either <b>leaves the number out</b> (copy the cell above) or <b>puts it in</b>, which needs sum s minus the number from the row above. Add the two counts.",
+    "The answer is the bottom-right cell. <b>Trace back</b> to find one subset that works."
+  ],
+  "when": [
+    "Target Sum (LeetCode 494): count the ways to place + and - signs so the numbers reach a target, which reduces to counting subsets with one sum.",
+    "Partition Equal Subset Sum (LeetCode 416): the yes-or-no version, where the target is half the total.",
+    "Count subsets with sum K (Striver's A2Z DSA sheet): the direct form of this lesson.",
+    "Number of ways to make a sum from a list, when each item can be used once."
+  ],
+  "complexity": [["Time", "O(n × target)"], ["Space (table)", "O(n × target)"], ["Space (one row)", "O(target), if you loop the sum downward"]],
+  "pitfalls": [
+    "Forgetting that the empty set counts: a target of 0 has one subset, and column 0 must start at 1, or every count is off.",
+    "Counting subsets is not counting orderings. 1 + 2 and 2 + 1 are one subset, so the table never counts the same numbers twice."
+  ],
+  "inputHelp": "The numbers, then | and the target, for example 1, 2, 3, 4 | 6. Up to 5 numbers, each at least 1, and a target from 0 to 10."
+}

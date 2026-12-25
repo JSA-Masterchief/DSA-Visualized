@@ -1,0 +1,25 @@
+{
+  "title": "Monotonic Stack: Maximal Rectangle",
+  "summary": "Find the largest rectangle of 1s in a grid by treating each row as the floor of a histogram and solving the largest-rectangle problem for every row.",
+  "level": "Advanced",
+  "tags": ["<b>O(rows × cols)</b> time", "histogram", "monotonic stack", "2D to 1D"],
+  "steps": [
+    "For each row, count how many 1s stack up in each column, ending at this row. A 0 resets the column to 0. Those counts are a <b>histogram</b>.",
+    "A rectangle whose bottom edge is on this row is a rectangle in that histogram. Find the largest one with a <b>monotonic stack</b>.",
+    "Walk the columns. Pop each column that is taller than the next one: its rectangle stops there, and its width is the gap to the new left edge.",
+    "Do the same for every row, and keep the <b>largest area</b> seen.",
+    "The rectangle that gave the best area is the answer. Mark it on the grid."
+  ],
+  "when": [
+    "Maximal Rectangle (LeetCode 85): the problem this concept is built on.",
+    "Largest Rectangle in Histogram (LeetCode 84): the one-row step, on its own.",
+    "Maximal Square (LeetCode 221): the same row-by-row heights, looking for squares."
+  ],
+  "complexity": [["Time", "O(rows × cols): each row is one histogram pass"], ["Extra space", "O(cols) for the heights and the stack"]],
+  "pitfalls": [
+    "Resetting the heights to 0 on a 1. A 1 adds a layer; only a 0 resets the column.",
+    "Forgetting the sentinel. Without a final bar of height 0, the columns left on the stack never get their area.",
+    "Computing the width wrong. After popping, the left edge is the new top's index plus 1, or 0 if the stack is empty."
+  ],
+  "inputHelp": "Rows of 0s and 1s separated by /, with the same number in each row. Example: 1 0 1 0 0 / 1 0 1 1 1 / 1 1 1 1 1 / 1 0 0 1 0. The answer for that example is 6."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Level-Order Scan: Binary Tree Right Side View",
+  "summary": "See a binary tree from one side: the left, right, top or bottom view keeps one node per depth or per column.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "level order", "depth and column"],
+  "steps": [
+    "Give every node a <b>depth</b> (its level) and a <b>column</b> (the horizontal distance from the root: left child -1, right child +1).",
+    "Walk the tree <b>level by level</b> with a queue, so nodes arrive from top to bottom and from left to right.",
+    "A <b>left</b> view keeps the <b>first</b> node seen on each depth. A <b>right</b> view keeps the <b>last</b> one.",
+    "A <b>top</b> view keeps the <b>first</b> node seen in each column, the highest one. A <b>bottom</b> view keeps the <b>last</b> one, the lowest.",
+    "Read the kept nodes in order: by depth for the side views, by column from the left for the top and bottom views."
+  ],
+  "when": [
+    "Binary Tree Right Side View (LeetCode 199)",
+    "Left side view of a binary tree",
+    "Top view and bottom view of a binary tree"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the queue and one entry per depth or column)", "O(n)"]],
+  "pitfalls": [
+    "Taking the first node on each depth for the right view. The right view needs the last node on each depth.",
+    "Keying the top view by depth instead of column. Two nodes on one depth can sit in different columns, and both are visible from above.",
+    "Forgetting that a node is only the top of its column if no node above it sits in the same column."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot, then | and the view: 1, 2, 3, null, 5, null, 4 | top  (the views are left, right, top and bottom)"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Stack Simulation: Asteroid Collision",
+  "summary": "Simulate asteroids moving along a line by keeping the survivors on a stack, so each new asteroid only has to meet the right-movers at the top.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "stack simulation", "one pass", "collisions"],
+  "steps": [
+    "Positive values move right, negative values move left. Two asteroids can only meet when a <b>right-mover</b> is directly left of a <b>left-mover</b>.",
+    "Keep the survivors on a <b>stack</b>. A new asteroid that moves right is safe for now: push it.",
+    "A new left-mover fights the right-movers on the <b>top</b> of the stack, one at a time. The <b>smaller</b> one explodes, and the bigger one keeps going.",
+    "If the two are <b>equal</b>, both explode and the new asteroid is gone too.",
+    "When the new asteroid has no collision left, or it survives every fight, push it. What is left on the stack is the answer."
+  ],
+  "when": [
+    "Asteroid Collision (LeetCode 735): the problem this concept is built on.",
+    "Remove All Adjacent Duplicates in a String (LeetCode 1047): a stack where a new letter cancels the one on top.",
+    "Simplify Path (LeetCode 71): a stack where \"..\" pops the last folder."
+  ],
+  "complexity": [["Time", "O(n): each asteroid is pushed and popped at most once"], ["Extra space", "O(n) for the stack"]],
+  "pitfalls": [
+    "Checking the bottom of the stack instead of the top. Only the top can meet the new asteroid next.",
+    "Forgetting the equal case. Both asteroids must disappear, not just one.",
+    "Stopping after the first fight. If the new asteroid survives, it must still be compared with the next right-mover on the stack, if there is one."
+  ],
+  "inputHelp": "Whole numbers separated by commas, with no zeros. Positive moves right, negative moves left. Example: 5, 10, -5, -10."
+}

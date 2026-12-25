@@ -1,0 +1,25 @@
+{
+  "title": "Binary Search on the Partition: Median of Two Sorted Arrays",
+  "summary": "Find the median of two sorted lists without merging them: binary search for the cut in the shorter list that splits all the values into two equal halves.",
+  "level": "Advanced",
+  "tags": ["<b>O(log min(m, n))</b>", "binary search on a partition", "no merging"],
+  "steps": [
+    "Make <b>A</b> the shorter list. The left side of the answer must hold half of all the values, so a cut in A decides the cut in B: if A is cut at <b>i</b>, B is cut at <b>j = half − i</b>.",
+    "Search for <b>i</b> with lo and hi, starting from the middle of A. At each cut, look at the four values beside it: the last value on each left side and the first value on each right side.",
+    "The cut is <b>right</b> when every left value is at most every right value: A's last left value ≤ B's first right value, and B's last left value ≤ A's first right value.",
+    "If A's last left value is too big, the cut in A is too far right: move hi left. If B's last left value is too big, the cut is too far left: move lo right.",
+    "When the cut is right, the median is the <b>biggest left value</b> for an odd total, or the average of the biggest left and smallest right for an even total."
+  ],
+  "when": [
+    "Median of Two Sorted Arrays (LeetCode 4)",
+    "Kth smallest value across two sorted lists, found by the same cut search",
+    "Merging the scores of two sorted leaderboards without building the full list"
+  ],
+  "complexity": [["Best", "O(1)"], ["Average and worst", "O(log min(m, n))"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Searching the longer list. The cut in B can then fall outside it. Always binary search the shorter one.",
+    "Forgetting the empty side: a cut at the very start or end has no value on that side, so use −∞ or +∞ there instead of reading index −1.",
+    "Averaging with integer division for an even total. Divide by 2.0 (or use a float) so 2 and 3 give 2.5, not 2."
+  ],
+  "inputHelp": "Two sorted lists separated by |, for example 1, 3, 8, 9, 15 | 7, 11, 18, 19, 21, 25. A list may be empty. The median of all eleven values is 11."
+}

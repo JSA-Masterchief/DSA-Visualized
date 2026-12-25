@@ -1,0 +1,26 @@
+{
+  "title": "Two Pointers: 3Sum",
+  "summary": "Sort the values, fix one, and use two pointers on the rest to find every triplet that adds up to zero without repeats.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n²)</b> after an O(n log n) sort", "two pointers", "skip duplicates"],
+  "steps": [
+    "<b>Sort</b> the values. Sorted order tells the pointers which way to move.",
+    "Fix the first value <b>a[i]</b>. The other two must add up to −a[i], so search the values after it.",
+    "Put <b>left</b> just after i and <b>right</b> at the end. If the three values sum to <b>less than 0</b>, move left up; if <b>more than 0</b>, move right down.",
+    "When the sum is <b>0</b>, record the triplet. Then move both pointers past equal values, so the same triplet is not recorded twice.",
+    "Skip repeated values for the fixed value too. When left and right meet, move on to the next i."
+  ],
+  "when": [
+    "3Sum (LeetCode 15): every unique triplet that sums to zero.",
+    "3Sum Closest (LeetCode 16): the triplet whose sum is nearest a target.",
+    "4Sum (LeetCode 18): fix two values, then use two pointers on the rest.",
+    "Two Sum II, Input Array Is Sorted (LeetCode 167): the two-pointer step on its own."
+  ],
+  "complexity": [["Time (sort, then the search)", "O(n²)"], ["Time (sort alone)", "O(n log n)"], ["Extra space", "O(1) beyond the output and the sort"]],
+  "pitfalls": [
+    "Skipping duplicates only at the fixed value is not enough: the left and right pointers also need to skip equal neighbours.",
+    "Forgetting to move both pointers after a match: a single move can repeat the same triplet.",
+    "Using 3 nested loops and a set works but is O(n³); the sorted pointers remove a whole loop."
+  ],
+  "inputHelp": "Numbers separated by commas, for example -1, 0, 1, 2, -1, -4. They do not need to be sorted."
+}

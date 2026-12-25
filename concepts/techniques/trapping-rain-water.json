@@ -1,0 +1,24 @@
+{
+  "title": "Two Pointers: Trapping Rain Water",
+  "summary": "Count the water each bar holds in one pass from both ends, by tracking the tallest wall seen on each side.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "two pointers", "running maximum", "one pass"],
+  "steps": [
+    "A bar holds water up to the <b>lower</b> of the tallest bar on its left and the tallest bar on its right.",
+    "Put a pointer at each end. Keep the <b>tallest wall</b> seen so far on the left (leftMax) and on the right (rightMax).",
+    "Compare the two end bars. The <b>lower side</b> is settled now: the other side has a wall at least that tall.",
+    "On the lower side, if the bar is taller than its wall it holds no water and becomes the new wall. Otherwise it holds leftMax − height.",
+    "Move that pointer one step inward and repeat until the pointers meet. The total is the answer."
+  ],
+  "when": [
+    "Trapping Rain Water (LeetCode 42)",
+    "Container With Most Water (LeetCode 11), which uses the same two pointers walking inward",
+    "Filling a valley between walls, such as the water held by a terrain profile or a row of towers"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Using the nearer wall instead of the lower of the two walls. Water is limited by the lower wall, so compare the two first.",
+    "Forgetting that a bar taller than the wall holds no water. It becomes the new wall instead of giving a negative amount."
+  ],
+  "inputHelp": "Non-negative whole numbers separated by commas, one per bar: 0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1."
+}

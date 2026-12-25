@@ -1,0 +1,26 @@
+{
+  "title": "BST Descent: Floor and Ceil of a Key",
+  "summary": "Find the largest key at or below a target and the smallest key at or above it, in one walk down the tree that throws away a whole side at every step.",
+  "level": "Intermediate",
+  "tags": ["<b>O(h)</b> per query", "ordered search", "one walk"],
+  "steps": [
+    "Start at the <b>root</b>. Keep two candidates: the best <b>floor</b> (largest key so far that is at most the target) and the best <b>ceil</b> (smallest key so far that is at least the target).",
+    "If the node is <b>below</b> the target, it becomes the floor candidate. Everything to its left is smaller, so that side is <b>ruled out</b>. Go right, looking for a bigger floor.",
+    "If the node is <b>above</b> the target, it becomes the ceil candidate. Everything to its right is larger, so that side is ruled out. Go left, looking for a smaller ceil.",
+    "If the node equals the target, it is both the floor and the ceil, and the walk ends.",
+    "When the walk runs out of nodes, the two candidates are the answer. A missing candidate means there is no such key."
+  ],
+  "when": [
+    "Closest Binary Search Tree Value (LeetCode 270)",
+    "Search Insert Position (LeetCode 35), the same idea on a sorted array",
+    "Ordered maps: the lower-bound and upper-bound operations of a TreeMap or a sorted set",
+    "Finding the nearest timestamp at or before a given time in a sorted log"
+  ],
+  "complexity": [["Query (average, balanced tree)", "O(log n)"], ["Query (worst, a line of keys)", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Stopping at the first key that is close to the target. The answer can be a candidate found higher up in the tree.",
+    "Going into the side that is already ruled out: a left side below a key that is smaller than the target can never hold a better floor.",
+    "Forgetting the exact-match case: when the key equals the target, both answers are that key."
+  ],
+  "inputHelp": "The keys, then | and the target: 50, 30, 70, 20, 40 | 35"
+}

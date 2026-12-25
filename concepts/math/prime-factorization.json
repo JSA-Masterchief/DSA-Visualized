@@ -1,0 +1,26 @@
+{
+  "title": "Prime Factorization with a Smallest-Factor Table",
+  "summary": "Sieve once to record the smallest prime factor of every number up to n, then factor n by dividing out that factor again and again.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log log n)</b> to build the table", "one lookup per factor", "number theory"],
+  "steps": [
+    "Sieve up to n. A cell that is still empty when you reach it is <b>prime</b>, so its smallest prime factor is itself.",
+    "Cross out the multiples of that prime, starting at its square. Each multiple records the prime as its <b>smallest prime factor</b> if it has none yet.",
+    "To factor n, look up <b>spf[n]</b>: the smallest prime that divides it. Write it down.",
+    "Divide that prime out. What is left is smaller, so look up its smallest factor next.",
+    "Stop when the number left is 1. The recorded primes, multiplied together, give n back."
+  ],
+  "when": [
+    "Count Primes (LeetCode 204): the same sieve, with the smallest factor kept as a bonus.",
+    "Largest Component Size by Common Factor (LeetCode 952): link numbers that share a prime factor.",
+    "Super Ugly Number (LeetCode 313): the numbers built from a given list of primes.",
+    "Distinct prime factors of a product, and simplifying fractions by cancelling common primes."
+  ],
+  "complexity": [["Build the table", "O(n log log n)"], ["Factor one number", "O(log n) lookups"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Record only the first prime that reaches a cell: later primes are bigger, so the first one is the smallest.",
+    "Start crossing out at p × p, as in the sieve: smaller multiples already have a smaller prime factor.",
+    "Keep dividing while the factor still divides: 72 gives 2, 2, 2, 3, 3, not 2 and 3 once each."
+  ],
+  "inputHelp": "A whole number from 2 to 100, for example 60, which factors as 2 × 2 × 3 × 5. Try 97 for a prime."
+}

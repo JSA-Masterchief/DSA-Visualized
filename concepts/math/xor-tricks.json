@@ -1,0 +1,26 @@
+{
+  "title": "XOR: Single Number",
+  "summary": "XOR every value into one accumulator. Each pair cancels to 0 and XOR does not care about order, so the one number that appears once is what is left.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "<b>O(1)</b> extra space", "bitwise XOR"],
+  "steps": [
+    "XOR works bit by bit: a bit of the result is <b>1</b> when the two bits differ and <b>0</b> when they match.",
+    "Two facts do all the work: <b>x ^ x = 0</b> (a value cancels with itself) and <b>x ^ 0 = x</b> (zero changes nothing).",
+    "Start an accumulator at 0 and XOR each value into it, in any order. Every value that appears twice cancels with its twin.",
+    "Only the value that appears <b>once</b> is left in the accumulator, because it has no twin to cancel it.",
+    "The grid shows the eight bits of each value and of the accumulator. Bits that flip are the ones that matter at that step."
+  ],
+  "when": [
+    "Single Number (LeetCode 136)",
+    "Missing Number (LeetCode 268), with the indexes XORed in as well",
+    "Single Number III: two values that appear once, found by splitting on a bit (LeetCode 260)",
+    "Find the Difference: the one extra letter in a shuffled copy (LeetCode 389)"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Using XOR when a value appears three times. Three copies XOR to the value itself, so the pairs-cancel rule breaks; count bits modulo 3 instead.",
+    "Assuming the answer is the first value that does not repeat. XOR finds the odd one out no matter where it sits in the list.",
+    "Using XOR on values that are not numbers or bits of the same width. Keep them as integers so every bit is compared."
+  ],
+  "inputHelp": "Whole numbers from 0 to 255, separated by commas. Every number must appear twice except one, for example 4, 1, 2, 1, 2. The answer is 4."
+}

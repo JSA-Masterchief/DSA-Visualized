@@ -1,0 +1,26 @@
+{
+  "title": "Frequency Counting: Valid Anagram",
+  "summary": "Two words are anagrams when every letter appears the same number of times in both, so count each word's letters in a hash map and compare the counts.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "hash map of counts", "frequency table"],
+  "steps": [
+    "If the two words have different lengths, they cannot be anagrams. Stop.",
+    "Read the first word and keep a <b>count</b> for each letter in a hash map. Add one each time a letter appears.",
+    "Do the same for the second word, with its own map of counts.",
+    "Compare the maps: every letter must have the <b>same count</b> in both. One difference means not an anagram.",
+    "Counting in a single map also works: add one for each letter in the first word and take one away for each letter in the second. Every count must end at zero."
+  ],
+  "when": [
+    "Valid Anagram (LeetCode 242)",
+    "Group Anagrams (LeetCode 49), using the sorted or counted letters as the key",
+    "Ransom Note (LeetCode 383), checking that one word's letters cover another's",
+    "Find All Anagrams in a String (LeetCode 438), with a sliding window of counts"
+  ],
+  "complexity": [["Time", "O(n), each letter read once"], ["Extra space", "O(k), k distinct letters (26 for lowercase English)"]],
+  "pitfalls": [
+    "Skipping the length check: the counts can match for some letters while the words still differ in length.",
+    "Comparing only the letters of one word. A letter that appears only in the second word must also be caught.",
+    "Using a count array of size 26 with characters outside a to z. Other characters need a hash map or a bigger table."
+  ],
+  "inputHelp": "Two words separated by |, for example listen | silent. Lowercase letters only, up to 12 each."
+}

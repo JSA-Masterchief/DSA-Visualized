@@ -1,0 +1,24 @@
+{
+  "title": "Pivot and Reverse: Next Permutation",
+  "summary": "Find the next arrangement in dictionary order by swapping one pivot and reversing the tail, without listing every arrangement.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "in place", "dictionary order", "pivot and reverse"],
+  "steps": [
+    "Scan from the right for the first <b>pivot</b>: an index whose value is smaller than the value after it.",
+    "Everything after the pivot is decreasing, so it is already as large as it can be. Nothing there can change alone.",
+    "Find the <b>smallest value to the right of the pivot that is still bigger</b> than it, and swap the two.",
+    "Reverse the part after the pivot. A decreasing run becomes increasing, which is the smallest arrangement for that tail.",
+    "If there is no pivot, the array is the largest arrangement. Reversing it wraps around to the smallest one."
+  ],
+  "when": [
+    "Next Permutation (LeetCode 31)",
+    "Generating every arrangement of a list in order, without storing them all, for example the next seating plan",
+    "Permutation Sequence (LeetCode 60), which skips ahead by repeating this step"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Swapping with the largest value to the right instead of the smallest one that is still bigger. The result skips arrangements.",
+    "Reversing the wrong part: only the tail after the pivot is reversed, and the prefix before it stays as it is."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 1, 3, 5, 4, 2. Duplicates are allowed."
+}

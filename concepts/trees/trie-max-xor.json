@@ -1,0 +1,25 @@
+{
+  "title": "Bitwise Trie: Maximum XOR of Two Numbers",
+  "summary": "Store the numbers as paths of bits in a trie, then find each number's best partner by walking down and always taking the opposite bit.",
+  "level": "Advanced",
+  "tags": ["<b>O(n × bits)</b> time", "binary trie", "XOR"],
+  "steps": [
+    "Write each number in <b>binary</b> with the same number of bits, top bit first. Insert its bits into a trie, one edge per bit, labelled 0 or 1.",
+    "To find the best partner for a number, start at the root and read its bits from the top.",
+    "At each bit, <b>prefer the opposite bit</b>. Two different bits give a 1 in the XOR, so take the opposite edge when it exists, and set that bit of the answer.",
+    "If the opposite edge is missing, take the same bit: that bit of the XOR stays 0, and the walk still has a child to follow.",
+    "The leaf you end on holds the partner. The largest of the answers over all numbers is the largest XOR of any pair."
+  ],
+  "when": [
+    "Maximum XOR of Two Numbers in an Array (LeetCode 421)",
+    "Maximum XOR With an Element From Array (LeetCode 1707), which answers queries with a limit",
+    "Count Pairs With XOR in a Range (LeetCode 1803)"
+  ],
+  "complexity": [["Time", "O(n × B), where B is the number of bits"], ["Extra space", "O(n × B) for the trie nodes"]],
+  "pitfalls": [
+    "Reading the bits from the bottom. The walk must start at the top bit, so that the most valuable bit is decided first.",
+    "Giving numbers different bit widths. Pad every number to the same number of bits, or the depths will not line up.",
+    "Forgetting that a missing opposite edge is not a dead end. The walk takes the same bit and keeps going."
+  ],
+  "inputHelp": "The numbers from 0 to 63, separated by commas. Optional: | and the queries. Example: 3, 10, 5, 2, 8   or   3, 10, 5, 25, 2, 8 | 9, 12"
+}

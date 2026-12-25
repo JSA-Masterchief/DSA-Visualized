@@ -1,0 +1,25 @@
+{
+  "title": "Two Pointers Elimination: Find the Celebrity",
+  "summary": "Find the one person everybody knows and who knows nobody, by asking questions that rule out one person at a time from two ends, then checking the last candidate.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> questions", "two pointers", "elimination", "candidate and check"],
+  "steps": [
+    "Put one candidate at each end of the list: A at the start, B at the end.",
+    "Ask whether A knows B. If <b>yes</b>, A knows someone, so A cannot be the celebrity. Move A on.",
+    "If <b>no</b>, B is not known by A, so B cannot be the celebrity. Move B back.",
+    "Each question rules out one person. When A and B meet, that is the only candidate left.",
+    "Check the candidate: nobody in its row should be known, and everybody in its column should know it."
+  ],
+  "when": [
+    "Find the Celebrity (LeetCode 277): the problem this concept is built on.",
+    "Find the Town Judge (LeetCode 997): the same check, on a trust list.",
+    "Container With Most Water (LeetCode 11): two pointers from both ends, moving the one that cannot help."
+  ],
+  "complexity": [["Best", "O(n) questions"], ["Average", "O(n) questions"], ["Worst", "O(n) questions: about 3n with the check"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Forgetting the check. The elimination always leaves one candidate, but that candidate may not be a celebrity.",
+    "Moving the wrong pointer. If A knows B, move A. If A does not know B, move B.",
+    "Counting the diagonal. A person does not ask about themselves, so skip row i, column i in the check."
+  ],
+  "inputHelp": "Rows of the knows grid separated by /. Row i, column j is 1 when person i knows person j, so 0 1 / 0 0 means person 0 knows person 1. The diagonal is ignored. Example: 0 0 1 0 / 0 0 1 0 / 0 0 0 0 / 0 0 1 0."
+}

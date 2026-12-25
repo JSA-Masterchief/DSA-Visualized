@@ -1,0 +1,24 @@
+{
+  "title": "Interval DP: Palindrome Partitioning II",
+  "summary": "Cut a string into palindromes with as few cuts as possible, by first finding every palindrome piece and then building the best cut count one prefix at a time.",
+  "level": "Advanced",
+  "tags": ["<b>O(n²)</b>", "palindromes", "min cuts"],
+  "steps": [
+    "Fill a table <b>pal[i][j]</b> that says whether the piece from letter i to letter j is a palindrome. Go by piece length. A piece is a palindrome when its ends match and the piece inside them is one too.",
+    "Then let <b>cuts[i]</b> be the fewest cuts that split the prefix ending at letter i. If the whole prefix is a palindrome, <b>cuts[i] = 0</b>.",
+    "Otherwise try every palindrome that ends at letter i and starts at j. Cutting just before it costs <b>cuts[j - 1] + 1</b>. Keep the smallest.",
+    "The answer is cuts for the last letter. <b>Trace back</b> from there to read off one best partition."
+  ],
+  "when": [
+    "Palindrome Partitioning II (LeetCode 132): the problem this lesson is built on.",
+    "Palindrome Partitioning (LeetCode 131): list every way to split a string into palindromes, using the same table.",
+    "Longest Palindromic Substring (LeetCode 5): the table of palindromes, with the longest piece kept.",
+    "Minimum insertions to make a string a palindrome, where the same table gives the pieces to keep."
+  ],
+  "complexity": [["Time", "O(n²)"], ["Space (table)", "O(n²)"], ["Space (cuts)", "O(n)"]],
+  "pitfalls": [
+    "Checking a piece without the inside is wrong: 'abca' has matching ends, but 'bc' inside is not a palindrome, so the whole piece is not one either.",
+    "The cut count for a prefix that is a palindrome is 0, not one less than its length. Missing that case gives too many cuts for palindromes like 'aa'."
+  ],
+  "inputHelp": "A single string of up to 8 letters, for example abbac. The answer for abbac is 1 cut: abba | c."
+}

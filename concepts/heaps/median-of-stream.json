@@ -1,0 +1,25 @@
+{
+  "title": "Two Heaps: Median of a Stream",
+  "summary": "Track the median of numbers as they arrive, by splitting them into a low half and a high half, each kept in a heap, with the two heaps balanced.",
+  "level": "Advanced",
+  "tags": ["<b>O(log n)</b> per value", "two heaps", "max-heap and min-heap"],
+  "steps": [
+    "Keep the <b>smaller half</b> of the values in a <b>max-heap</b>, so its root is the largest of the small ones.",
+    "Keep the <b>larger half</b> in a <b>min-heap</b>, so its root is the smallest of the big ones.",
+    "For each new value, compare it with the low root and push it into the matching heap.",
+    "Keep the sizes <b>balanced</b>: the low heap may hold one value more than the high heap. If not, move one root across.",
+    "The <b>median</b> is the low root when the count is odd, and the average of the two roots when it is even."
+  ],
+  "when": [
+    "Find Median from Data Stream (LeetCode 295)",
+    "Sliding Window Median (LeetCode 480)",
+    "Running median of sensor readings or prices, where the answer is needed after every new value"
+  ],
+  "complexity": [["Add a value", "O(log n)"], ["Get the median", "O(1)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Letting the two heaps drift apart in size. If the sizes differ by more than one, the root you read is no longer the middle.",
+    "Using a single sorted list: inserting into it costs O(n) each time. The two heaps give the same answer in O(log n).",
+    "Forgetting that a max-heap needs the values stored so that its root is the largest. Negating the values is a common trick, and it is used here."
+  ],
+  "inputHelp": "Numbers separated by commas, in the order they arrive. Example: 5, 15, 1, 3 (the medians are 5, 10, 5, 4)."
+}

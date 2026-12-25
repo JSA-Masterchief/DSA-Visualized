@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Walkers DP: Cherry Pickup II: animated, step by step · DSA Visualized</title><meta name="description" content="Two robots walk down a grid of cherries together, each collecting the cherries it steps on, and the goal is the most cherries they can pick between them."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/dp/cherry-pickup/"><meta property="og:title" content="Two Walkers DP: Cherry Pickup II: animated, step by step · DSA Visualized"><meta property="og:description" content="Two robots walk down a grid of cherries together, each collecting the cherries it steps on, and the goal is the most cherries they can pick between them."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/dp/cherry-pickup/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#dp">Dynamic programming</a> / Two Walkers DP: Cherry Pickup II</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Dynamic programming · 23</div><h1>Two Walkers DP: Cherry Pickup II</h1><p>Two robots walk down a grid of cherries together, each collecting the cherries it steps on, and the goal is the most cherries they can pick between them.</p>
+<div class="tags"><span class="tag"><b>O(rows × cols³)</b></span><span class="tag">two walkers</span><span class="tag">3-D state</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Two Walkers DP: Cherry Pickup II" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Rows of cherries, with the numbers in a row separated by spaces and rows separated by /, for example 3 1 1 2 / 1 8 9 1 / 2 1 1 4. Up to 4 rows and 4 columns, at least 2 columns.</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Robot 1 starts in the top-left corner and robot 2 in the top-right. Each step down, each robot moves one column left, right or straight down. The state is <b>dp[row][c1][c2]</b>: the columns of the two robots on that row.</li><li>A state is reached from the nine combinations of the previous row's columns that sit next to c1 and c2. Take the <b>best</b> of those, then add the cherries on both cells.</li><li>If both robots stand on the same cell, count its cherries <b>once</b>. Otherwise add both cells.</li><li>The answer is the best state on the last row. <b>Trace back</b> one row at a time to see the two routes.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Cherry Pickup II (LeetCode 1463): the problem this lesson is built on, with two robots moving down.</li><li>Cherry Pickup (LeetCode 741): the same idea with one walker going down and back up, so the two paths are combined.</li><li>Minimum Falling Path Sum (LeetCode 931): each row's state reads the three cells next to it in the row above.</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Time</td><td>O(rows × cols × cols × 9)</td></tr><tr><td>Space (table)</td><td>O(rows × cols × cols)</td></tr><tr><td>Space (one row)</td><td>O(cols × cols), since each row reads only the row above</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Adding both robots' cherries on a shared cell counts them twice. Add the cell once when c1 and c2 are equal.</li><li>Using one walker's state for both robots loses the point of the problem. Each state needs both columns, which is why the table has three dimensions.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../dp/min-path-sum/">← Grid DP: Minimum Path Sum</a><a href="../../dp/count-subsets-target/">Counting Knapsack: Subsets with a Target Sum →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/dp/cherry-pickup.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'dp/cherry-pickup';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

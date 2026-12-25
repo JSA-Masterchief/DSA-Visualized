@@ -1,0 +1,24 @@
+{
+  "title": "Two-Sided DP: Wildcard Matching",
+  "summary": "Check whether a whole text matches a pattern where ? stands for any one letter and * stands for any run of letters, including none.",
+  "level": "Advanced",
+  "tags": ["<b>O(n × m)</b>", "wildcards", "reads left and up"],
+  "steps": [
+    "Make a grid: text letters down the side, pattern characters across the top. <b>dp[i][j]</b> is T if the first i letters of the text match the first j pattern characters.",
+    "An empty text and an empty pattern match. A <b>*</b> can match nothing, so the top row stays T while the pattern is only stars.",
+    "A letter or <b>?</b> matches one text letter: it copies the cell up-left, if the letters agree.",
+    "A <b>*</b> reads two cells: the one to the <b>left</b> (it matches nothing) and the one <b>above</b> (it eats one more letter). If either is T, the cell is T.",
+    "The answer is the bottom-right cell. Trace back to see what each star matched."
+  ],
+  "when": [
+    "Wildcard Matching (LeetCode 44)",
+    "Regular Expression Matching (LeetCode 10), where a star repeats the character before it",
+    "File name globbing, such as matching *.txt or report-?.csv"
+  ],
+  "complexity": [["Time", "O(n × m)"], ["Space (table)", "O(n × m)"], ["Space (two rows)", "O(m)"]],
+  "pitfalls": [
+    "A * is not a single step. It must read the cell to the left (matches nothing) and the cell above (eats a letter), or it misses matches.",
+    "A ? must match a letter. It cannot match nothing, so the first row becomes F as soon as a non-star appears."
+  ],
+  "inputHelp": "The text, then | and the pattern, for example adceb | *a*b. Text letters only, and the pattern uses letters, ? and *. Keep each to 7 characters."
+}

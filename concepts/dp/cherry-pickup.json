@@ -1,0 +1,23 @@
+{
+  "title": "Two Walkers DP: Cherry Pickup II",
+  "summary": "Two robots walk down a grid of cherries together, each collecting the cherries it steps on, and the goal is the most cherries they can pick between them.",
+  "level": "Advanced",
+  "tags": ["<b>O(rows × cols³)</b>", "two walkers", "3-D state"],
+  "steps": [
+    "Robot 1 starts in the top-left corner and robot 2 in the top-right. Each step down, each robot moves one column left, right or straight down. The state is <b>dp[row][c1][c2]</b>: the columns of the two robots on that row.",
+    "A state is reached from the nine combinations of the previous row's columns that sit next to c1 and c2. Take the <b>best</b> of those, then add the cherries on both cells.",
+    "If both robots stand on the same cell, count its cherries <b>once</b>. Otherwise add both cells.",
+    "The answer is the best state on the last row. <b>Trace back</b> one row at a time to see the two routes."
+  ],
+  "when": [
+    "Cherry Pickup II (LeetCode 1463): the problem this lesson is built on, with two robots moving down.",
+    "Cherry Pickup (LeetCode 741): the same idea with one walker going down and back up, so the two paths are combined.",
+    "Minimum Falling Path Sum (LeetCode 931): each row's state reads the three cells next to it in the row above."
+  ],
+  "complexity": [["Time", "O(rows × cols × cols × 9)"], ["Space (table)", "O(rows × cols × cols)"], ["Space (one row)", "O(cols × cols), since each row reads only the row above"]],
+  "pitfalls": [
+    "Adding both robots' cherries on a shared cell counts them twice. Add the cell once when c1 and c2 are equal.",
+    "Using one walker's state for both robots loses the point of the problem. Each state needs both columns, which is why the table has three dimensions."
+  ],
+  "inputHelp": "Rows of cherries, with the numbers in a row separated by spaces and rows separated by /, for example 3 1 1 2 / 1 8 9 1 / 2 1 1 4. Up to 4 rows and 4 columns, at least 2 columns."
+}

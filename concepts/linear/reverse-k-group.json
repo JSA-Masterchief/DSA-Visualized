@@ -1,0 +1,26 @@
+{
+  "title": "Block Reversal: Reverse Nodes in k-Group",
+  "summary": "Reverse the list in blocks of k nodes, re-linking each reversed block to the one before it, and leave a short last block alone.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "reverse in blocks", "re-link the ends"],
+  "steps": [
+    "Walk <b>k</b> nodes ahead from the start of the block. If you run out first, the leftover nodes stay as they are.",
+    "Remember the node after the block, <b>after</b>. It is where the reversed block must end.",
+    "Reverse the block with the usual three-pointer walk, but stop when you reach <b>after</b> instead of null.",
+    "<b>Re-link</b> the end of the previous block to the new front of this one. The first block sets the new head.",
+    "Move on: the old first node of this block is now its end, and the next block starts at <b>after</b>."
+  ],
+  "when": [
+    "Reverse Nodes in k-Group (LeetCode 25)",
+    "Swap Nodes in Pairs (LeetCode 24), the case where k is 2",
+    "Reverse Linked List II (LeetCode 92), reversing only part of a list",
+    "Rotate List (LeetCode 61), which also re-links block ends"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Reversing a short last block. The rule is to leave it alone, so check that k nodes exist before flipping anything.",
+    "Losing the link to the next block. Save the node after the block before the first arrow flips.",
+    "Forgetting to re-link the previous block. Its last node must point at the new front of this block, or the list breaks in the middle."
+  ],
+  "inputHelp": "k, then a bar, then the values: 3 | 1, 2, 3, 4, 5, 6, 7. The example reverses blocks of three and leaves the last node alone."
+}

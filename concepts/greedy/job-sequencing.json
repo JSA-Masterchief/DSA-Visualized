@@ -1,0 +1,24 @@
+{
+  "title": "Greedy by Profit: Job Sequencing with Deadlines",
+  "summary": "Pick the jobs that earn the most profit when each job needs one time slot before its deadline: take the best jobs first, and put each in the latest free slot it can use.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b>", "greedy", "deadlines", "latest free slot"],
+  "steps": [
+    "Sort the jobs by <b>profit</b>, highest first. The most valuable job gets the first choice of slots.",
+    "For each job, look at the slots from its <b>deadline</b> backwards and take the first free one.",
+    "Use the <b>latest</b> free slot that still meets the deadline. Early slots stay open for jobs with short deadlines.",
+    "If no slot on or before the deadline is free, the job is <b>dropped</b>.",
+    "The total of the profits of the placed jobs is the best total possible."
+  ],
+  "when": [
+    "Job Sequencing Problem, a common interview question",
+    "Scheduling tasks with due dates where each task earns a reward only if it is done in time",
+    "Choosing which deliveries to make before their cut-off times when the day has a fixed number of slots"
+  ],
+  "complexity": [["Best", "O(n log n + n·d)"], ["Average", "O(n log n + n·d)"], ["Worst", "O(n log n + n·d)"], ["Extra space", "O(d)"]],
+  "pitfalls": [
+    "Putting a job in the earliest free slot. A later job with a short deadline may then have nowhere to go.",
+    "Forgetting that a job can use any slot up to its deadline, not only the slot equal to its deadline."
+  ],
+  "inputHelp": "Jobs separated by commas, each as name deadline profit, for example A 2 100, B 1 19, C 2 27."
+}

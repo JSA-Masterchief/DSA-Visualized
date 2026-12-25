@@ -1,0 +1,25 @@
+{
+  "title": "Upper-Bound Recursion: Build a BST from Preorder (LeetCode 1008)",
+  "summary": "Rebuild a binary search tree from its preorder list alone, by giving each side of the tree an upper limit and taking the next value only when it fits under that limit.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "preorder", "upper bound"],
+  "steps": [
+    "The first value in a preorder is the <b>root</b>. Create it.",
+    "The values after it that are <b>below the root</b> form its left side. The left side is built with the root as its <b>upper limit</b>.",
+    "When the next value is not below the limit, that side is <b>empty</b>. Return to the parent and try the right side.",
+    "The right side keeps the limit of its parent, and it is built the same way. The preorder index only moves forward, so each value is read once."
+  ],
+  "when": [
+    "Construct Binary Search Tree from Preorder Traversal (LeetCode 1008)",
+    "Construct Binary Tree from Preorder and Inorder Traversal (LeetCode 105), where the inorder list plays the role of the limits",
+    "Restoring a search tree from a saved snapshot that stores only the preorder",
+    "Serialising a BST compactly: store the preorder and rebuild the tree when it is loaded"
+  ],
+  "complexity": [["Build", "O(n)"], ["Check the input (valid preorder)", "O(n)"], ["Extra space", "O(h), the call stack"]],
+  "pitfalls": [
+    "Giving the left side the parent's limit. The left side must stay below the node itself, or the values are placed under the wrong ancestor.",
+    "Sorting the values first and building from the sorted list. A sorted list has no shape, so the tree built from it is a line, not the original tree.",
+    "Forgetting to stop at the limit: a value above the limit is not an error, it simply belongs to an ancestor's right side."
+  ],
+  "inputHelp": "The preorder of a search tree, separated by commas: 8, 5, 1, 7, 10, 12"
+}

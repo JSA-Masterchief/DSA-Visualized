@@ -1,0 +1,27 @@
+{
+  "title": "Dummy Head: Merge Two Sorted Lists",
+  "summary": "Join two sorted lists into one sorted list by repeatedly hooking the smaller front node onto a tail pointer.",
+  "level": "Beginner",
+  "tags": ["<b>O(n + m)</b> time", "<b>O(1)</b> extra space", "dummy head", "two pointers"],
+  "steps": [
+    "Put a <b>dummy</b> node in front. The result starts after it, so the first node needs no special case.",
+    "Compare the two front nodes. The <b>smaller</b> one joins the result, and its list moves on by one.",
+    "Hook the chosen node onto the <b>tail</b>, then move the tail onto it. The tail always marks the end of the result.",
+    "Repeat while both lists still have nodes.",
+    "When one list runs out, attach the <b>rest</b> of the other list to the tail in one step.",
+    "Return <b>dummy.next</b>: the dummy itself is never part of the answer."
+  ],
+  "when": [
+    "Merge Two Sorted Lists (LeetCode 21)",
+    "Merge k Sorted Lists (LeetCode 23), by merging pairs",
+    "Merge Sorted Array (LeetCode 88), when you fill from the back",
+    "The merge step of merge sort, on linked data"
+  ],
+  "complexity": [["Time", "O(n + m)"], ["Extra space", "O(1), only the dummy node and the tail"]],
+  "pitfalls": [
+    "Forgetting to move the tail after each splice: the next node is then hooked onto an old node and the list is cut.",
+    "Dropping the rest of the other list when one list runs out. The leftover nodes must be attached, not lost.",
+    "Returning the dummy node instead of dummy.next."
+  ],
+  "inputHelp": "Two sorted lists separated by |, for example 1, 3, 5 | 2, 4, 6. Either side may be empty."
+}

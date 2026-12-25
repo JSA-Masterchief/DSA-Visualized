@@ -1,0 +1,24 @@
+{
+  "title": "Two Passes: Candy",
+  "summary": "Hand out the fewest candies that respect every neighbour, by settling the left rule in one pass and the right rule in a second.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "greedy", "two passes", "neighbour rules"],
+  "steps": [
+    "Give every child <b>1 candy</b> to start. The rule: a child with a higher rating than a neighbour must get more candy than that neighbour.",
+    "Pass 1, <b>left to right</b>: if a child beats the left neighbour, give one more than that neighbour.",
+    "Pass 2, <b>right to left</b>: if a child beats the right neighbour, give at least one more than that neighbour, and keep the larger of the two results.",
+    "Each pass only looks at one side. The second pass can raise a child that the first pass already settled, and that is why both are needed.",
+    "The sum of the candies is the answer. No child has more than the rules require."
+  ],
+  "when": [
+    "Candy (LeetCode 135)",
+    "Any rule that says a value must exceed each of its neighbours, such as the heights of stacked boxes or the sizes of tiles in a row",
+    "Two-direction sweeps in general: left-to-right covers one rule, right-to-left covers the other"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Using only the left pass. A valley such as 1, 0, 2 is wrong: the child on the left of the valley must also beat its right neighbour.",
+    "Overwriting the left-pass result with 1 + the right neighbour. Keep the larger of the two, or the left rule breaks."
+  ],
+  "inputHelp": "Ratings separated by commas, one per child, for example 1, 0, 2, 2, 1, 3."
+}

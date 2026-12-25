@@ -1,0 +1,26 @@
+{
+  "title": "BFS on Words: Word Ladder",
+  "summary": "Turn one word into another by changing one letter at a time, using a BFS over the word list so the first ladder found is the shortest.",
+  "level": "Advanced",
+  "tags": ["<b>O(N × L × 26)</b>", "implicit graph", "BFS levels", "shortest path"],
+  "steps": [
+    "Put the begin word in a queue and give it level <b>1</b> (it is the first word of the ladder).",
+    "Take the word at the front. For each one-letter change of it that is in the word list and not yet seen, give it the <b>next level</b> and add it to the back of the queue.",
+    "Each word is seen the first time it is reached, and that is along a shortest ladder, so its level is final.",
+    "Stop when the end word is taken from the queue. Its level is the number of words in the shortest ladder.",
+    "If the queue empties first, no ladder exists."
+  ],
+  "when": [
+    "Word Ladder (LeetCode 127): the shortest transformation from one word to another",
+    "Word Ladder II (LeetCode 126): the same search, keeping every shortest ladder",
+    "Minimum Genetic Mutation (LeetCode 433): one letter changes at a time, through a bank of valid gene strings",
+    "Any problem where states differ by one small change and the fewest changes is wanted"
+  ],
+  "complexity": [["Time", "O(N × L × 26): each of N words tries L positions and 26 letters"], ["Space", "O(N × L) for the set of words and the levels"]],
+  "pitfalls": [
+    "Counting steps instead of words: the answer in LeetCode 127 includes the begin and end words, so it starts at 1.",
+    "Forgetting to mark a word as seen when it is queued: the same word enters the queue many times.",
+    "Returning 0 when the end word is missing from the list: that is the rule, but check it before the search, not after."
+  ],
+  "inputHelp": "The begin and end words, then |, then the word list, all the same length and lowercase. Example: hit cog | hot dot dog lot log cog. The answer is the number of words in the shortest ladder, or 0."
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Word Search: Walk, Mark, Undo",
+  "summary": "Find a word in a letter grid by walking from each matching cell to touching cells, marking the path, and undoing the mark when a route runs out.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × m × 4ᴸ)</b> worst case", "backtracking", "grid DFS"],
+  "steps": [
+    "Try every cell whose letter is the <b>first letter</b> of the word.",
+    "From a matching cell, look at its four <b>touching</b> neighbours (up, down, left, right) for the next letter.",
+    "<b>Mark</b> each cell on the path, so the word cannot use the same cell twice.",
+    "If no neighbour continues the word, <b>unmark</b> the cell and step back: this is the backtrack.",
+    "When the last letter matches, the marked path is the answer. If every start fails, the word is not there."
+  ],
+  "when": [
+    "Word Search (LeetCode 79)",
+    "Word Search II (LeetCode 212), where many words are searched at once with a trie",
+    "Finding a sequence of touching tiles in a board game, such as a path of adjacent squares",
+    "Flood fill and path finding in any grid where a route must not revisit a cell"
+  ],
+  "complexity": [["Time", "O(m × n × 4ᴸ) worst case, for a grid of m × n and a word of length L"], ["Extra space", "O(L) for the recursion (plus the marks)"]],
+  "pitfalls": [
+    "Forgetting to unmark a cell when its routes fail. The next start then finds a cell that looks used and misses the word.",
+    "Letting the search step back onto a cell already on the path. A word may not use one cell twice.",
+    "Checking the last letter after stepping, so the search goes one cell too far or misses a single-letter word."
+  ],
+  "inputHelp": "Grid rows separated by /, with the word after a |. Example: ABCE / SFCS / ADEE | ABCCED (the word runs A, B, C, C, E, D through touching cells)."
+}

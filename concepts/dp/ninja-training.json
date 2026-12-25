@@ -1,0 +1,24 @@
+{
+  "title": "State DP: Ninja's Training",
+  "summary": "Pick one activity per day to earn the most points, with the rule that no activity can be repeated on two days in a row.",
+  "level": "Intermediate",
+  "tags": ["<b>O(days × 3)</b>", "state per day", "no repeats"],
+  "steps": [
+    "Make a table with one row per day and one column per activity. <b>dp[day][a]</b> is the most points you can earn up to that day if you do activity a that day.",
+    "The first row is just the points for each activity, since there is no earlier day.",
+    "For every later day, activity a can only follow one of the <b>other two</b> activities. Take the best of those two from the row above, and add today's points: <b>dp[day][a] = points + max(other two)</b>.",
+    "The answer is the largest value in the last row. <b>Trace back</b> from it, one row at a time, to read off the plan."
+  ],
+  "when": [
+    "Paint House (LeetCode 256): paint each house one colour, with no two neighbours sharing a colour.",
+    "Paint House II (LeetCode 265): the same rule with k colours, where the cost is the cheapest colour other than the one before.",
+    "Best Time to Buy and Sell Stock with Cooldown (LeetCode 309): each day's state is the action taken, and some actions cannot follow others.",
+    "Ninja's Training (Striver's A2Z DSA sheet): the problem this lesson is built on."
+  ],
+  "complexity": [["Time", "O(days × 3 × 3)"], ["Space (table)", "O(days × 3)"], ["Space (two rows)", "O(3), since only the day before is read"]],
+  "pitfalls": [
+    "Taking the best activity on every day is not allowed when it repeats: with 5 1 1 on three days, the answer is 11, not 15.",
+    "The first day has no previous row. Copy its points directly, or the first row reads from nothing."
+  ],
+  "inputHelp": "One row per day, with the points for run, swim and climb, and rows separated by /. For example: 10 40 70 / 20 50 80 / 30 60 90. Up to 6 days."
+}

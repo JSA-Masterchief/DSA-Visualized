@@ -1,0 +1,25 @@
+{
+  "title": "Binary Search: Search in Rotated Sorted Array",
+  "summary": "Find a value in a sorted list that has been rotated: at each step one half around the middle is still in order, so check whether the target lies inside that half.",
+  "level": "Intermediate",
+  "tags": ["<b>O(log n)</b>", "one half is always sorted", "binary search variant"],
+  "steps": [
+    "Keep <b>lo</b> and <b>hi</b> around the range that could hold the target, and look at the <b>middle</b> value.",
+    "If the middle is the target, you are done. Otherwise compare the first value with the middle: if the first is no bigger, the <b>left half</b> is in order, and if not, the <b>right half</b> is.",
+    "Check whether the target lies between the ends of that <b>sorted half</b>. If it does, the target can only be in that half: keep it and drop the other one.",
+    "If it does not, the target must be in the other half, which holds the rotation: drop the sorted half.",
+    "Repeat until you find it or lo passes hi, which means it is not there."
+  ],
+  "when": [
+    "Search in Rotated Sorted Array (LeetCode 33)",
+    "Find Minimum in Rotated Sorted Array (LeetCode 153)",
+    "Searching a sorted log or ring buffer that was written from a fixed start point and wrapped around"
+  ],
+  "complexity": [["Best", "O(1)"], ["Average and worst", "O(log n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Deciding which half is sorted by comparing the target with the middle. Compare the <b>first value with the middle</b> first, then the target with the sorted half's ends.",
+    "Getting the < and ≤ signs wrong at the ends. Use target &lt; a[mid] on the left: the middle was already checked, so it is not needed again.",
+    "Duplicates break the test. If the first, middle and last values are equal, you cannot tell which half is sorted, so this version assumes distinct values."
+  ],
+  "inputHelp": "A sorted list that has been rotated, then | and the target, for example 4, 5, 6, 7, 0, 1, 2 | 0. The values must be distinct."
+}

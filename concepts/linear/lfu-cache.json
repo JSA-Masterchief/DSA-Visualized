@@ -1,0 +1,25 @@
+{
+  "title": "Frequency Buckets: LFU Cache",
+  "summary": "Keep a map from key to value and use count, and group the keys by use count, oldest first, so the least frequently used key (and the least recently used among those) can be evicted in constant time.",
+  "level": "Advanced",
+  "tags": ["<b>O(1)</b> get and put", "frequency buckets", "minFreq", "eviction"],
+  "steps": [
+    "Keep a map from each <b>key</b> to its <b>value</b> and its <b>frequency</b> (how many times it was used).",
+    "Keep one row of keys per frequency, <b>oldest first</b>. Using a key moves it from its row to the end of the next row.",
+    "Track <b>minFreq</b>, the lowest non-empty row. When a key leaves its row and the row empties, minFreq goes up by one.",
+    "When the cache is full, evict the <b>front</b> of the minFreq row: the least frequently used key, and among those the least recently used.",
+    "A new key starts at frequency 1, at the end of row 1, and minFreq becomes 1."
+  ],
+  "when": [
+    "LFU Cache (LeetCode 460)",
+    "LRU Cache (LeetCode 146), the recency-only version of the same map and list design",
+    "All O`one Data Structure, which keeps keys in count buckets"
+  ],
+  "complexity": [["get", "O(1)"], ["put", "O(1)"], ["Extra space", "O(capacity)"]],
+  "pitfalls": [
+    "Evicting the most recent key of minFreq instead of the least recent. The ties go to the key that was used longest ago.",
+    "Forgetting to update minFreq when a row empties. After a put of a new key, minFreq must become 1 again.",
+    "Counting a put on an existing key as a value change only. It is also a use, so the key moves to the next row."
+  ],
+  "inputHelp": "The capacity first, then operations: cap 2, put 1 10, put 2 20, get 1, put 3 30, get 2. Keys and values are whole numbers; get answers appear as they run."
+}

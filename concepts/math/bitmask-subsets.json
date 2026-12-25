@@ -1,0 +1,25 @@
+{
+  "title": "Bitmask Enumeration: Generate All Subsets",
+  "summary": "List every subset by counting from 0 to 2ⁿ − 1: each number is a mask whose 1 bits pick the elements, so the counter itself visits every subset once.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × 2ⁿ)</b>", "bitmask", "counting instead of recursion"],
+  "steps": [
+    "Give each element a <b>bit position</b>: element 0 is bit 0, element 1 is bit 1, and so on.",
+    "A number from 0 to 2ⁿ − 1 is a <b>mask</b>. Bit b being 1 means element b is in the subset, and 0 means it is left out.",
+    "For each mask, check its bits one at a time with <b>mask & (1 << b)</b>, and collect the elements whose bit is set.",
+    "Count up to the next mask and repeat. Every mask is a different pattern of bits, so every subset appears exactly once.",
+    "When the counter reaches 2ⁿ, all subsets have been listed. There is no recursion and no undo step to get wrong."
+  ],
+  "when": [
+    "Subsets (LeetCode 78)",
+    "Partition to K Equal Sum Subsets (LeetCode 698), where each mask is a group of numbers already used",
+    "Shortest Path Visiting All Nodes (LeetCode 847), where the mask records which nodes were visited"
+  ],
+  "complexity": [["Best", "O(2ⁿ)"], ["Average", "O(n × 2ⁿ)"], ["Worst", "O(n × 2ⁿ)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Using 1 << n as the count of masks and forgetting the last one: the loop must run while mask < 1 << n, so the largest mask is 2ⁿ − 1.",
+    "Mixing up which element is which bit. Bit 0 is the first element here, so reading the binary string left to right is not the same order.",
+    "Trying it on 30 elements. There are over a billion subsets, and every one is visited, so this approach only works for small n (about 20 at most)."
+  ],
+  "inputHelp": "Numbers separated by commas, up to four, for example 1, 2, 3. The masks run from 0 to 7, giving the 8 subsets."
+}

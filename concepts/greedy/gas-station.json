@@ -1,0 +1,24 @@
+{
+  "title": "Running Tank: Gas Station",
+  "summary": "Find the station a car can start from to drive the whole loop, by keeping a running tank and restarting after it runs dry.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "greedy", "running tank", "one pass"],
+  "steps": [
+    "At each station, add the gas and subtract the cost of the trip to the next one. That is the <b>net gain</b>.",
+    "Keep a running <b>tank</b> from the current start. If the total gas is less than the total cost, no start can finish: stop with -1.",
+    "If the tank goes <b>negative</b> at station i, no start from the current one up to i can work. Each of them would arrive at i with even less.",
+    "So the next candidate start is <b>i + 1</b>, and the tank starts again from empty.",
+    "If the total is not negative, the last candidate start is the answer. It is the one station where the loop can begin."
+  ],
+  "when": [
+    "Gas Station (LeetCode 134)",
+    "Choosing where a bus or delivery route can begin so that it never runs out of fuel",
+    "Finding a starting point on a loop of positive and negative balances, such as a circular ledger"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Restarting from the beginning every time the tank runs dry. The jump to i + 1 is what makes it one pass.",
+    "Trusting the last candidate start without checking the total. If the total gas is less than the total cost, there is no answer."
+  ],
+  "inputHelp": "Two lists separated by |: the gas at each station, then the cost to leave it, for example 1, 2, 3, 4, 5 | 3, 4, 5, 1, 2."
+}

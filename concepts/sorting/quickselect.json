@@ -1,0 +1,25 @@
+{
+  "title": "Quickselect: Kth Smallest Element",
+  "summary": "Find the k-th smallest value by partitioning around a pivot as quick sort does, then recursing into the one side that holds the answer.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> on average", "partition, then keep one side", "not stable"],
+  "steps": [
+    "Pick a <b>pivot</b>. This example uses the last value in the range, as quick sort does.",
+    "Partition: move every smaller value to the left of the pivot. The pivot then sits in its <b>final place</b>, with the same number of smaller values on its left as its index.",
+    "Compare that index with the one you want. If they match, the pivot <b>is the answer</b>.",
+    "If the index you want is smaller, the answer is in the <b>left part</b>. If it is bigger, it is in the <b>right part</b>. Ignore the other part completely.",
+    "Repeat on that one part. Each partition is about half the work of the last, so the total is a little more than one pass over the data."
+  ],
+  "when": [
+    "Kth Largest Element in an Array (LeetCode 215), which is the k-th smallest counted from the other end",
+    "Finding the median or a percentile of a large list without sorting it",
+    "Getting the top k values when their order does not matter"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst (bad pivots)", "O(n²)"], ["Extra space", "O(1) in place, O(log n) for recursion"]],
+  "pitfalls": [
+    "Recursing into both sides. Only one side can hold the answer, so recursing into both turns O(n) into O(n log n).",
+    "Counting k from 0 in one place and from 1 in another. Here k is the index in sorted order, so the 3rd smallest has index 2.",
+    "A last-value pivot on sorted data or on many equal values splits at one end each time. A random pivot avoids this in practice."
+  ],
+  "inputHelp": "Numbers separated by commas, then | and k, counting from 1: 5, 1, 4, 2, 8, 3, 7 | 3 finds the 3rd smallest, which is 3."
+}

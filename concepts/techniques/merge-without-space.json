@@ -1,0 +1,26 @@
+{
+  "title": "Gap Method: Merge Two Sorted Arrays in Place",
+  "summary": "Merge two sorted runs inside one array by comparing values a gap apart and halving the gap, with no extra array.",
+  "level": "Advanced",
+  "tags": ["<b>O((n + m) log(n + m))</b>", "<b>in place</b>", "no extra array"],
+  "steps": [
+    "Lay the two sorted runs <b>back to back</b> in one array. Nothing is copied out.",
+    "Start with a <b>gap</b> of half the length. Compare each value with the value that many places to its right.",
+    "If the pair is out of order, <b>swap</b> it. Move one step along and repeat until the right end is reached.",
+    "<b>Halve</b> the gap (rounding up) and repeat, until the gap is 1.",
+    "The last pass, with gap 1, swaps only neighbours. Once it ends, every value is in its final place."
+  ],
+  "when": [
+    "Merge Sorted Array (LeetCode 88): merge two sorted arrays into the first one, in place.",
+    "Merge Two Sorted Lists (LeetCode 21): the same merge idea, with pointers instead of gaps.",
+    "Shell sort: the gap sequence is the same idea, applied to a whole unsorted array.",
+    "Merging sorted runs when memory is tight, such as the final merge of an external sort."
+  ],
+  "complexity": [["Time (n total values)", "O(n log n)"], ["Extra space", "O(1)"], ["Compared with a normal merge", "O(n) time, O(n) extra space"]],
+  "pitfalls": [
+    "The gap is the distance between compared values, not an index: compare i and i + gap, and stop when i + gap is past the end.",
+    "Round the gap up when halving (gap + 1) / 2, or the last comparison (gap 1) is never reached.",
+    "The method is slower than a normal merge, which runs in O(n) with an extra array. Use it only when space is the limit."
+  ],
+  "inputHelp": "Two sorted lists with | between them, for example 1, 5, 9 | 2, 6, 7, 10. Each list must be sorted."
+}

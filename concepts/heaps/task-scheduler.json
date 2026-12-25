@@ -1,0 +1,26 @@
+{
+  "title": "Greedy with a Max-Heap: Task Scheduler",
+  "summary": "Run tasks one per slot, always picking the task with the most work left that is not cooling down, and let idle slots fill the gaps.",
+  "level": "Advanced",
+  "tags": ["<b>O(n log 26)</b>, effectively O(n)", "greedy", "max-heap and cooldown queue"],
+  "steps": [
+    "Count how many times each task must run. Put the counts in a <b>max-heap</b>.",
+    "Each time slot, take the <b>largest count</b> from the heap and run that task. Its count goes down by one.",
+    "A task that has just run must <b>cool down</b> for n slots. Park it in a queue with the slot it is free again.",
+    "When its slot comes up, move it back into the heap. If nothing is ready, the slot is <b>idle</b>.",
+    "Stop when the heap and the queue are both empty. The number of slots used is the answer."
+  ],
+  "when": [
+    "Task Scheduler (LeetCode 621)",
+    "Rearrange String k Distance Apart (LeetCode 358)",
+    "Reorganize String (LeetCode 767)",
+    "Spacing out repeated jobs on a machine, or sending messages to one server without bursts"
+  ],
+  "complexity": [["Time", "O(n log 26): at most 26 different tasks"], ["Extra space", "O(26)"]],
+  "pitfalls": [
+    "Running tasks in the order they were listed. The task with the most copies must be spread out first, or it ends up waiting at the end.",
+    "Forgetting the cooldown queue: a task put straight back in the heap can run too soon.",
+    "Adding up the total number of tasks as the answer. The idle slots count too, so the answer can be bigger than the number of tasks."
+  ],
+  "inputHelp": "Task letters in any order, then | n and the cooldown. Example: AAABBC | n 2 (A needs two slots of rest between runs)."
+}

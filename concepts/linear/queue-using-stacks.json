@@ -1,0 +1,24 @@
+{
+  "title": "Two Stacks: Implement Queue using Stacks",
+  "summary": "Build a first-in, first-out queue from two last-in, first-out stacks: push into one, and pour it into the other only when the other is empty.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> amortised", "two stacks", "first in, first out", "lazy transfer"],
+  "steps": [
+    "<b>Enqueue</b> pushes the value onto the <b>in</b> stack. Nothing else happens.",
+    "<b>Dequeue</b> pops from the <b>out</b> stack. If out is empty, first pop everything from in and push it onto out.",
+    "The transfer reverses the order, so the oldest value is now on top of out, ready to pop.",
+    "Once a value is on out, it stays there until it is dequeued. Each value moves at most once, so the cost is spread over the operations."
+  ],
+  "when": [
+    "Implement Queue using Stacks (LeetCode 232)",
+    "Implement Stack using Queues (LeetCode 225), the same two-structure idea in reverse",
+    "Min Stack (LeetCode 155), where a second stack tracks extra information"
+  ],
+  "complexity": [["Enqueue", "O(1)"], ["Dequeue, amortised", "O(1)"], ["Dequeue, worst case", "O(n) on the one call that moves everything"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Moving values from in to out when out still has values. That breaks the order: the newest value would come out first.",
+    "Moving values back and forth on every call. Transfer only when out is empty, or the cost stops being amortised O(1).",
+    "Calling dequeue on two empty stacks and reading an empty top. Check both stacks first."
+  ],
+  "inputHelp": "Operations separated by commas: enqueue 3, enqueue 7, dequeue. The dequeue result is shown in the dequeued row."
+}

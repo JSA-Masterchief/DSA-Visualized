@@ -1,0 +1,26 @@
+{
+  "title": "Monotonic Stack: Largest Rectangle in Histogram",
+  "summary": "Find the biggest rectangle under a row of bars in one pass, by closing each bar's rectangle the moment a shorter bar stops it growing.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "monotonic stack", "one pass"],
+  "steps": [
+    "Walk the bars left to right. Keep a <b>stack of indices</b> whose heights rise from bottom to top: bars still waiting for a shorter bar.",
+    "When a bar is <b>shorter</b> than the top of the stack, that top bar cannot grow any further to the right. Pop it.",
+    "A popped bar's rectangle is as wide as the gap between the bar below it and the current bar. Its <b>area</b> is height times width.",
+    "Keep the biggest area seen. Then push the current bar and move on.",
+    "Add a height-0 bar at the end to empty the stack. Every bar is pushed once and popped once."
+  ],
+  "when": [
+    "Largest Rectangle in Histogram (LeetCode 84)",
+    "Maximal Rectangle (LeetCode 85), one histogram per row of a grid",
+    "Daily Temperatures (LeetCode 739), the same stack with the next warmer day",
+    "Sum of Subarray Minimums (LeetCode 907), counting how far each value stays the smallest"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(n), the stack of indices"]],
+  "pitfalls": [
+    "Forgetting the final height-0 bar. The bars still on the stack at the end are never measured.",
+    "Getting the width wrong: the left edge is the index below the popped bar plus one, and the right edge is the current index minus one. An empty stack means the left edge is 0.",
+    "Storing heights on the stack instead of indices. Without the index, the width cannot be found."
+  ],
+  "inputHelp": "Bar heights separated by commas, for example 2, 1, 5, 6, 2, 3. Use 1 to 12 bars."
+}

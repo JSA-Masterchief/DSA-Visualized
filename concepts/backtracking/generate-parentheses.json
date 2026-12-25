@@ -1,0 +1,26 @@
+{
+  "title": "Generate Parentheses: Two Rules Prune the Tree",
+  "summary": "List every balanced string of n pairs by building it one bracket at a time, allowed to add an opening bracket or a closing one only when the rules still hold.",
+  "level": "Intermediate",
+  "tags": ["<b>O(4ⁿ / √n)</b> answers", "backtracking", "pruning"],
+  "steps": [
+    "Start with an empty string and count the <b>open</b> and <b>closed</b> brackets used so far.",
+    "You may add an <b>opening</b> bracket while fewer than n are used.",
+    "You may add a <b>closing</b> bracket only while there are more open brackets than closed ones. Otherwise it would close nothing.",
+    "When the string has 2n brackets, it is an answer. Record it, then <b>undo</b> the last bracket and try the other choice.",
+    "Because of these two rules, every branch of the tree ends in an answer: no time is spent on dead ends."
+  ],
+  "when": [
+    "Generate Parentheses (LeetCode 22)",
+    "Valid Parentheses (LeetCode 20) when you need to check, not generate, a string",
+    "Generating all valid expressions or nested structures with matched pairs",
+    "Building every well-formed XML or HTML tag nesting of a given size"
+  ],
+  "complexity": [["Time", "O(4ⁿ / √n): the number of answers (the Catalan number)"], ["Extra space", "O(n) for the recursion and the current string"]],
+  "pitfalls": [
+    "Allowing a closing bracket whenever it looks possible: the count of closed brackets must never pass the count of opened ones.",
+    "Forgetting the check on the opening side: more than n opening brackets gives strings that are not the right length.",
+    "Storing the current string without copying it when you record an answer."
+  ],
+  "inputHelp": "The number of pairs, a whole number from 1 to 4. Example: 3 gives five strings, such as ((())) and (()())."
+}

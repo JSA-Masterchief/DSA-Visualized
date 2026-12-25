@@ -1,0 +1,26 @@
+{
+  "title": "Binary Search on the Answer: Book Allocation",
+  "summary": "Split the books among students so the largest load is as small as possible: binary search the load limit, and check each guess with one greedy pass.",
+  "level": "Advanced",
+  "tags": ["<b>O(n log(sum))</b>", "minimise the maximum", "greedy check"],
+  "steps": [
+    "The answer is a <b>limit</b> on pages per student. It is at least the biggest book, and at most all the pages together.",
+    "Take the <b>middle</b> limit and check it: give books to the first student until the next book would go over the limit, then start the next student.",
+    "If the check needs <b>more students than you have</b>, the limit is too small, so search higher. Otherwise the limit works, so search lower.",
+    "Repeat until low and high meet. That is the smallest limit that works, and the groups at that limit are the allocation.",
+    "The check gets easier as the limit grows: a bigger limit never needs more students. That monotone check is what makes the binary search valid."
+  ],
+  "when": [
+    "Split Array Largest Sum (LeetCode 410): split an array into m parts and minimise the largest part sum.",
+    "Capacity To Ship Packages Within D Days (LeetCode 1011): the smallest ship capacity that fits the schedule.",
+    "Minimum Number of Days to Make m Bouquets (LeetCode 1482): the earliest day with enough bloomed flowers.",
+    "Painter's Partition (a classic, no LeetCode number): split boards among painters so the longest time is as short as possible."
+  ],
+  "complexity": [["Time", "O(n log(sum of pages))"], ["Extra space", "O(1)"], ["Check (one guess)", "O(n)"]],
+  "pitfalls": [
+    "Start low at the biggest book, not at 0: a limit below it can never be met, and the greedy check would wrongly fail.",
+    "The books must stay in their order: students take contiguous groups, so you cannot sort them.",
+    "Use the number of students as the test (used <= m), not an equality: fewer students than available is fine."
+  ],
+  "inputHelp": "Page counts, then | and the number of students, for example 12, 34, 67, 90 | 2. The answer for that example is 113 pages."
+}

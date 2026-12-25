@@ -1,0 +1,25 @@
+{
+  "title": "Split-Point Descent: Lowest Common Ancestor in a BST (LeetCode 235)",
+  "summary": "Find the lowest node that is an ancestor of two keys by following the ordering: go left while both keys are smaller, go right while both are larger, and stop where the keys split.",
+  "level": "Intermediate",
+  "tags": ["<b>O(h)</b> per query", "one path", "ordering"],
+  "steps": [
+    "Let <b>lo</b> be the smaller key and <b>hi</b> the larger one.",
+    "At each node, if <b>hi</b> is smaller than the node, both keys are on the <b>left</b>. If <b>lo</b> is larger than the node, both are on the <b>right</b>.",
+    "Otherwise the node sits <b>between</b> the keys, or equals one of them. That node is the <b>split point</b>, and it is the lowest common ancestor.",
+    "Only one path is walked, so no search of both sides is needed. The ordering rules out the other side each time."
+  ],
+  "when": [
+    "Lowest Common Ancestor of a Binary Search Tree (LeetCode 235)",
+    "Range Sum of BST (LeetCode 938), which uses the same left-or-right choice",
+    "Splitting a BST into the part below a key and the part above it",
+    "Finding the nearest shared category for two items in an ordered category tree"
+  ],
+  "complexity": [["Query (balanced tree)", "O(log n)"], ["Query (worst, a line of keys)", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Forgetting that a node equal to one of the keys is the answer. Its descendant cannot be a common ancestor of itself and the other key.",
+    "Using the general binary tree method, which searches both sides. It is correct but ignores the ordering that the BST gives for free.",
+    "Mixing up lo and hi: the test for going left must use the larger key, and the test for going right must use the smaller one."
+  ],
+  "inputHelp": "The keys, then | and two keys from the tree: 50, 30, 70, 20, 40 | 20, 40"
+}

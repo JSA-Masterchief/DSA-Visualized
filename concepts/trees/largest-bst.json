@@ -1,0 +1,25 @@
+{
+  "title": "Post-order Summaries: Largest BST Subtree (LeetCode 333)",
+  "summary": "Find the biggest part of a binary tree that is still a valid search tree, by having every node report what its subtree looks like to its parent, bottom up.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "post-order", "subtree summary"],
+  "steps": [
+    "Visit the children first (<b>post-order</b>). Each child returns four facts: is it a BST, its smallest key, its largest key, and its size.",
+    "A node is a BST when both children are BSTs, the largest key on the left is smaller than the node, and the smallest key on the right is larger than it.",
+    "If the node is a BST, its size is the two children's sizes plus one. If not, it passes up the size of the largest BST found below it.",
+    "Keep the best size seen at any node. Every subtree is checked once, so the whole tree costs one pass."
+  ],
+  "when": [
+    "Largest BST Subtree (LeetCode 333)",
+    "Binary Tree Maximum Path Sum (LeetCode 124), which also returns a summary of each subtree to its parent",
+    "Diameter of Binary Tree (LeetCode 543), with the same bottom-up report",
+    "Balanced Binary Tree (LeetCode 110), which checks every subtree from the bottom up"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(h), the call stack"]],
+  "pitfalls": [
+    "Checking only the node against its two children. A BST needs every key on the left to be smaller than the node, not just the child.",
+    "Returning size 0 for a subtree that is not a BST. The parent may still have a useful BST inside it, and that size must be passed up.",
+    "Forgetting empty subtrees. An empty tree is a BST of size 0, and it must not break the range checks."
+  ],
+  "inputHelp": "The tree level by level, with null for a missing child: 10, 5, 15, 1, 8, null, 7"
+}

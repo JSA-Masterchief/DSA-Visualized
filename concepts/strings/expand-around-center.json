@@ -1,0 +1,25 @@
+{
+  "title": "Expand Around the Centre: Longest Palindromic Substring",
+  "summary": "Find the longest palindrome by treating each letter, and each gap between letters, as a centre and growing outwards while the letters on both sides match.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n²)</b>", "two pointers from a centre", "odd and even palindromes"],
+  "steps": [
+    "Every palindrome reads the same from its <b>centre</b> outwards. An odd palindrome has one letter in the middle; an even one has a gap between two letters.",
+    "For each centre, start with the <b>middle letter</b> (odd) or the <b>pair</b> beside the gap (even). These two are the first pair to compare.",
+    "While the letters on the left and right <b>match</b>, grow the palindrome by one letter on each side. Stop at a mismatch or at the end of the text.",
+    "Record the palindrome if it is the <b>longest so far</b>. Then move on to the next centre.",
+    "Doing this for all 2n − 1 centres finds every palindrome, so the longest one is the answer."
+  ],
+  "when": [
+    "Longest Palindromic Substring (LeetCode 5)",
+    "Palindromic Substrings: count every palindrome (LeetCode 647)",
+    "Checking whether a DNA or word pattern reads the same in both directions around a point"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n²)"], ["Worst", "O(n²)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Forgetting the even centres. A palindrome such as abba has no middle letter, so odd centres alone miss it.",
+    "Starting the even expansion from the centre letter itself. It starts from the two letters on either side of the gap.",
+    "Returning the length from the centre instead of the palindrome itself. For an odd centre, the length is 2k + 1 and the start is centre − k."
+  ],
+  "inputHelp": "Any word of up to 30 letters, for example forgeeksskeegfor. The longest palindrome in it is geeksskeeg."
+}

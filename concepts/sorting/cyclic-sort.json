@@ -1,0 +1,25 @@
+{
+  "title": "Cyclic Sort: Find Missing and Duplicate Numbers",
+  "summary": "When the values are 1 to n, put each value into the slot that matches it by swapping. The slots that end up wrong reveal the missing and the duplicate numbers.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "values in 1..n", "swap into place"],
+  "steps": [
+    "Each value v has a <b>home</b>: slot v, which is index v − 1. Walk the array from the first slot.",
+    "If the value in the current slot is not in its home, <b>swap</b> it into its home. The value that was there comes back to the current slot, so try again on the same slot.",
+    "If the home already holds the same value (or the value is already home), it is a <b>duplicate</b> or a finished slot: leave it and move on.",
+    "When the walk is done, every value that could go home has. Check each slot: a slot that does not hold its own number is <b>wrong</b>.",
+    "A wrong slot shows a <b>missing</b> number (the slot's own number) and a <b>duplicate</b> (the value sitting in it)."
+  ],
+  "when": [
+    "Find All Numbers Disappeared in an Array (LeetCode 448)",
+    "Find All Duplicates in an Array (LeetCode 442)",
+    "First Missing Positive (LeetCode 41)"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1) (the list is changed in place)"]],
+  "pitfalls": [
+    "Moving on after every swap. The value that came back into the slot still needs to be placed, so stay on the same slot until it is settled.",
+    "Swapping when the home already holds an equal value. The two values are equal, so the swap never ends: check the value against its home first.",
+    "Reading the answer during the walk. Only read missing and duplicate numbers after the walk, when every slot has been tried."
+  ],
+  "inputHelp": "Numbers from 1 to n (n is how many numbers you type), separated by commas, for example 4, 3, 2, 7, 8, 2, 3, 1. The missing numbers are 5 and 6, and the duplicates are 2 and 3."
+}

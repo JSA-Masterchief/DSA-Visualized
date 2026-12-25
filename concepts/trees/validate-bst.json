@@ -1,0 +1,25 @@
+{
+  "title": "Range Bounds: Validate Binary Search Tree",
+  "summary": "Check that a binary tree is a search tree by passing each node the range its value must fall in, and narrowing that range as the walk goes down.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "pass bounds down", "recursion"],
+  "steps": [
+    "Give the root the range <b>(-∞, +∞)</b>. Nothing limits it.",
+    "Check that the node's value is <b>strictly inside</b> its range. If it is not, the tree is not a search tree.",
+    "Going to the <b>left</b> child, the upper bound becomes this node's value. Going to the <b>right</b> child, the lower bound becomes this node's value.",
+    "Check both children with their new ranges. Every node must pass its own range, not only its parent's value.",
+    "If every node passes, the tree is valid. The first failure settles the answer, so the walk stops there."
+  ],
+  "when": [
+    "Validate Binary Search Tree (LeetCode 98)",
+    "Count Good Nodes in Binary Tree (LeetCode 1448), which passes the largest value seen so far down the tree",
+    "Checking that a set of range limits or nested intervals stays consistent from parent to child"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the call stack)", "O(h), the tree height"]],
+  "pitfalls": [
+    "Comparing each node only with its parent. A node can be bigger than its parent and still be smaller than an ancestor it sits under, so the bound must come from every ancestor.",
+    "Allowing equal values. In a search tree a value equal to an ancestor is not allowed on either side, so the check must be strict.",
+    "Using the int minimum and maximum as bounds. A node that holds that same value then passes wrongly. Use real infinities or a flag."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 5, 1, 4, null, null, 3, 6 (this one is not a search tree)"
+}

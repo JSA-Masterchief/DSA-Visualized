@@ -1,0 +1,26 @@
+{
+  "title": "Divide and Conquer: Sort List (Merge Sort)",
+  "summary": "Split the list in half until every piece has one node, then merge pairs of sorted pieces back together. Linked lists suit this because a merge only re-points arrows.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b> time", "stable", "divide and conquer", "re-point arrows"],
+  "steps": [
+    "Find the <b>middle</b> with slow and fast pointers. Slow moves one node, fast moves two, so slow stops at the middle.",
+    "<b>Cut</b> the list after slow. Now there are two shorter lists, and each one is sorted the same way.",
+    "Keep splitting until each piece has <b>one node</b>. A single node is already sorted.",
+    "<b>Merge</b> two sorted pieces: compare their front nodes, take the smaller one and hang it on the end of the output.",
+    "When one piece runs out, the rest of the other piece hangs off the end. The merged piece is sorted, and the next level up merges it again."
+  ],
+  "when": [
+    "Sort List (LeetCode 148)",
+    "Merge Two Sorted Lists (LeetCode 21), the merge step on its own",
+    "Reorder List (LeetCode 143), which uses the same middle-and-split step",
+    "External sorting of data too large for memory, where runs are merged"
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst", "O(n log n)"], ["Extra space", "O(log n) for the recursion"]],
+  "pitfalls": [
+    "Forgetting to cut the list. If the first half still points into the second, the split never ends and the merge gives a wrong answer.",
+    "Using <= in the merge only when it matters: with <=, equal values keep their original order, which makes the sort stable.",
+    "Missing the tail of the piece that did not run out. Attach the rest of the other list after the loop, or those nodes are lost."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 5, 2, 9, 1, 7, 3. Duplicates are fine."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Subtree Shortcut: Count Complete Tree Nodes",
+  "summary": "Count the nodes of a complete tree faster than visiting each one, by spotting perfect subtrees whose size is a power of two minus one.",
+  "level": "Advanced",
+  "tags": ["<b>O(log² n)</b> time", "perfect subtrees", "binary search on the bottom level"],
+  "steps": [
+    "In a <b>complete</b> tree every level is full except maybe the last, which fills from the left.",
+    "Measure the <b>left edge</b> (the depth going left from the node) and the <b>right edge</b> (the depth going right).",
+    "If both edges reach the same depth h, the subtree is <b>perfect</b>. It has 2^h - 1 nodes, so add that and stop.",
+    "If they differ, the subtree is not perfect. Count its left and right subtrees the same way, then add 1 for the node itself.",
+    "Each step down throws away a perfect subtree in one formula, so only about one path per level is ever opened."
+  ],
+  "when": [
+    "Count Complete Tree Nodes (LeetCode 222), the problem this concept teaches.",
+    "Counting the items in a heap or a complete array-based tree without visiting every item.",
+    "Finding the last position of a complete tree, such as the next free slot when inserting into a heap."
+  ],
+  "complexity": [["Time", "O(log² n)"], ["Extra space (the recursion)", "O(log n)"], ["Plain walk for comparison", "O(n), which visits every node"]],
+  "pitfalls": [
+    "Using the formula on any subtree. It is only correct when both edges match, which is what makes the subtree perfect.",
+    "Comparing the heights of the left and right subtrees instead of the two edges. For a complete tree the edge test is the one that proves the subtree is perfect.",
+    "Forgetting the root itself in the recursive case. Each recursive call adds 1 for its own node."
+  ],
+  "inputHelp": "The values in level order, with no null, because a complete tree has no gaps. Example: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10"
+}

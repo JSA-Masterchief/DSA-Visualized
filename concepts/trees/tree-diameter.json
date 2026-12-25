@@ -1,0 +1,25 @@
+{
+  "title": "Post-Order Heights: Diameter of a Binary Tree",
+  "summary": "Find the longest path between any two nodes by letting each node report its height to its parent, and joining the two tallest sides at every node.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "post-order", "heights"],
+  "steps": [
+    "Walk the tree in <b>post-order</b>: a node's children are finished before the node itself.",
+    "Each node asks its left and right children for their <b>heights</b>. A leaf has height 1, and an empty child counts as 0.",
+    "The longest path that <b>bends at this node</b> uses its two tallest sides: left height + right height edges. Keep the best one seen.",
+    "Return the node's own height, <b>1 + the taller side</b>, to its parent.",
+    "The best path bends at one node, so the answer is the best value over the whole walk. Mark that path to see it."
+  ],
+  "when": [
+    "Diameter of Binary Tree (LeetCode 543)",
+    "Balanced Binary Tree (LeetCode 110), which checks the same two heights at every node",
+    "Binary Tree Maximum Path Sum (LeetCode 124), which uses the same post-order idea with values"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the call stack)", "O(h), the tree height"]],
+  "pitfalls": [
+    "Measuring the diameter through the root only. The longest path can bend at any node.",
+    "Mixing up heights in nodes and heights in edges. A leaf has height 1 in nodes, so the path through it counts edges as left + right.",
+    "Returning the diameter from the recursion. The function must return the height, and the diameter is kept in a separate variable."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 1, 2, 3, 4, 5, null, null, 6"
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Auxiliary Stack: Min Stack",
+  "summary": "A stack that returns its smallest value in one step, by keeping a second stack of running minimums beside the first.",
+  "level": "Beginner",
+  "tags": ["<b>O(1)</b> push, pop and getMin", "auxiliary stack", "one extra stack"],
+  "steps": [
+    "Keep the values on a <b>main stack</b>, as usual.",
+    "Keep a second <b>min stack</b>. On each push, compare the new value with the top of the min stack.",
+    "Push the <b>smaller</b> of the two onto the min stack. If the new value is not smaller, the minimum repeats.",
+    "On a pop, remove the top of <b>both</b> stacks, so they always stay the same height.",
+    "<b>getMin</b> reads the top of the min stack. The answer is already there, so it takes one step."
+  ],
+  "when": [
+    "Min Stack (LeetCode 155)",
+    "Max Stack (LeetCode 716), the same idea with the largest value",
+    "Stock span and running minimums in a sliding history, where old values leave in stack order",
+    "Undo histories that must report the best value reached so far"
+  ],
+  "complexity": [["push, pop, getMin", "O(1)"], ["Space", "O(n), two stacks of n values each"]],
+  "pitfalls": [
+    "Pushing the new value onto the min stack even when it is larger. The min stack then holds a value that is no longer the minimum after a pop.",
+    "Popping only the main stack. The two stacks drift apart, and getMin returns a value that has already left.",
+    "Pushing only the strictly smaller values. Equal values must still be pushed, or a pop of one copy loses the minimum."
+  ],
+  "inputHelp": "Operations separated by commas: push 5, push 3, getMin, pop, getMin. A pop or getMin needs a value on the stack first."
+}

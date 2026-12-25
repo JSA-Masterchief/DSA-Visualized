@@ -1,0 +1,24 @@
+{
+  "title": "Multi-source DFS: Surrounded Regions",
+  "summary": "Flip every O that is fully enclosed by X cells, by searching from the O cells on the border first, since those can never be enclosed.",
+  "level": "Intermediate",
+  "tags": ["<b>O(R × C)</b>", "border search", "flood fill", "grids"],
+  "steps": [
+    "An O on the <b>border</b> can never be surrounded, and neither can any O connected to it through O cells (up, down, left or right).",
+    "Start a depth-first search from every O on the border. Mark each O it reaches as <b>safe</b>.",
+    "Scan the whole board. Every O that is <b>not safe</b> is enclosed by X cells, so flip it to X.",
+    "Each cell is visited a constant number of times, so the search covers the board once and the scan once."
+  ],
+  "when": [
+    "Surrounded Regions (LeetCode 130): this exact problem.",
+    "Number of Enclaves (LeetCode 1020): count the land cells that a border search cannot reach.",
+    "Pacific Atlantic Water Flow (LeetCode 417): search from the coasts inwards, then intersect the results.",
+    "Any problem that asks what is enclosed by a wall, or what can escape to the edge."
+  ],
+  "complexity": [["Time", "O(R × C)"], ["Space", "O(R × C) in the worst case, for the recursion stack"]],
+  "pitfalls": [
+    "Searching from the inside. Starting from every O flips the O cells that touch the border as well.",
+    "Flipping while searching. If you change an O to X during the first pass, the border search can no longer tell which O cells are safe. Mark them with a third symbol and restore them afterwards."
+  ],
+  "inputHelp": "Rows separated by /, with X for a wall and O for an open cell. Example: XXXX / XOOX / XXOX / XOXX. Every row must have the same length."
+}

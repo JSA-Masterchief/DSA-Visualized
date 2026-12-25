@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palindrome Partitioning: Try Every Cut: animated, step by step · DSA Visualized</title><meta name="description" content="Split a string into pieces that each read the same backwards and forwards, by trying every possible cut and keeping only the cuts that leave palindromes."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/backtracking/palindrome-partitioning/"><meta property="og:title" content="Palindrome Partitioning: Try Every Cut: animated, step by step · DSA Visualized"><meta property="og:description" content="Split a string into pieces that each read the same backwards and forwards, by trying every possible cut and keeping only the cuts that leave palindromes."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/backtracking/palindrome-partitioning/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#backtracking">Backtracking</a> / Palindrome Partitioning: Try Every Cut</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Backtracking · 09</div><h1>Palindrome Partitioning: Try Every Cut</h1><p>Split a string into pieces that each read the same backwards and forwards, by trying every possible cut and keeping only the cuts that leave palindromes.</p>
+<div class="tags"><span class="tag"><b>O(n × 2ⁿ)</b></span><span class="tag">backtracking</span><span class="tag">palindromes</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Palindrome Partitioning: Try Every Cut" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Any string of letters, up to 8 characters. Example: aab (the answers are a | a | b and aa | b).</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Start at the first letter. Try every piece that begins here, from one letter up to the whole rest of the string.</li><li>Check each piece: it is a <b>palindrome</b> only if it reads the same backwards. A piece that is not a palindrome is never cut.</li><li>If the piece is a palindrome, <b>cut</b> after it and continue from the next letter, going one level deeper in the tree.</li><li>When the cuts reach the end of the string, every piece is a palindrome: that is one answer.</li><li>Then <b>undo</b> the cut and try a longer piece from the same start.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Palindrome Partitioning (LeetCode 131)</li><li>Palindrome Partitioning II (LeetCode 132), where the fewest cuts are wanted</li><li>Longest Palindromic Substring (LeetCode 5), which uses the same palindrome checks</li><li>Splitting a code or text into parts that each read the same, such as checking a word game or a pattern in a log</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Time</td><td>O(n × 2ⁿ): up to 2ⁿ⁻¹ cuts, each checked in O(n)</td></tr><tr><td>Extra space</td><td>O(n) for the recursion and the current cuts</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Checking whether a piece is a palindrome by comparing it to a reversed copy every time. Two pointers working inward are simpler and faster.</li><li>Forgetting that every single letter is a palindrome, so the search always finds at least one answer.</li><li>Recording the current list of pieces without copying it. Later changes then alter the saved answer.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../backtracking/word-search/">← Word Search: Walk, Mark, Undo</a><a href="../../backtracking/graph-coloring/">Graph Colouring: Colour, Clash, Undo →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/backtracking/palindrome-partitioning.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'backtracking/palindrome-partitioning';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

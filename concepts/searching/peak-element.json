@@ -1,0 +1,25 @@
+{
+  "title": "Binary Search on the Slope: Find Peak Element",
+  "summary": "Find any value that is bigger than both of its neighbours by checking the slope at the middle: the slope tells you which side must hold a peak.",
+  "level": "Intermediate",
+  "tags": ["<b>O(log n)</b>", "binary search on the slope", "no sorting needed"],
+  "steps": [
+    "Keep <b>lo</b> and <b>hi</b> around the range that must hold a peak. At the start that is the whole array.",
+    "Look at the <b>middle</b> value and the value just after it. This is the <b>slope</b> at the middle.",
+    "If the slope <b>rises</b> (the next value is bigger), a peak must lie to the right: move lo past the middle.",
+    "If the slope <b>falls</b>, the middle is a peak or a peak lies to its left: move hi onto the middle.",
+    "When lo and hi meet, that index is a peak. Values past the ends count as very small, so a peak always exists."
+  ],
+  "when": [
+    "Find Peak Element (LeetCode 162)",
+    "Peak Index in a Mountain Array (LeetCode 852)",
+    "Finding a local maximum in noisy sensor readings, where the readings go up and then down"
+  ],
+  "complexity": [["Best", "O(1)"], ["Average and worst", "O(log n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Equal neighbours break the slope test. The rule needs a[i] ≠ a[i + 1], otherwise a flat step can hide the peak.",
+    "Setting hi to mid - 1 on a falling slope. The middle itself may be the peak, so hi must stay on it.",
+    "Looking only at the middle value. A single value does not tell you which way the slope goes; the next one does."
+  ],
+  "inputHelp": "Numbers separated by commas, with no two neighbours equal, for example 1, 2, 1, 3, 5, 6, 4. The answer is the index of a peak, here 5 (value 6)."
+}

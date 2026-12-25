@@ -1,0 +1,24 @@
+{
+  "title": "Interleave and Split: Copy List with Random Pointers",
+  "summary": "Copy every node in place, right after its original, so each copy can find its random target's copy next door. Then split the woven list into the two lists, without using a hash map.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "interleave the copies", "no hash map"],
+  "steps": [
+    "<b>Weave</b>: after each original node, insert a new copy. The list becomes original, copy, original, copy, and so on.",
+    "<b>Set the random pointers</b>: a copy's random is the node after its original's random target. That node is the target's copy.",
+    "<b>Unweave</b>: walk the list two steps at a time. Each original skips over its copy, and each copy skips over the next copy.",
+    "The copy list is the second half of the weave, and the original list has been restored to its own arrows. The dotted curves are the random pointers."
+  ],
+  "when": [
+    "Copy List with Random Pointer (LeetCode 138)",
+    "Clone Graph (LeetCode 133), where each node has links to other nodes",
+    "Copy a doubly linked list with random pointers, a common interview follow-up"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1), not counting the copy itself"]],
+  "pitfalls": [
+    "Setting a copy's random to the original's random target. It must be that target's copy, found as the node after the target.",
+    "Forgetting to restore the original list. Unweaving must reconnect the originals to each other, or the input is damaged.",
+    "Reading a copy's next before it is set in the weave. Each copy takes over its original's next before the original points at the copy."
+  ],
+  "inputHelp": "Each node as value:random, where random is the index of the node it points at, or - for none. Example: 7:-, 13:0, 11:3, 10:1 means node 1 (13) points at node 0 (7)."
+}

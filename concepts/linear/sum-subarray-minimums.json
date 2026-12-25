@@ -1,0 +1,25 @@
+{
+  "title": "Monotonic Stack: Sum of Subarray Minimums",
+  "summary": "Add up the minimum of every subarray in linear time by asking, for each value, how many subarrays it is the smallest of.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "previous smaller", "next smaller", "contribution counting"],
+  "steps": [
+    "Every subarray has exactly one minimum. Instead of listing subarrays, count, for each value, how many subarrays it is the minimum of.",
+    "Left pass: a <b>monotonic stack</b> finds the previous <b>strictly smaller</b> value. The left count is the distance to it.",
+    "Right pass: the same stack idea finds the next value that is <b>smaller or equal</b>. The right count is the distance to it.",
+    "The two tie rules make sure a subarray with repeated minimums is counted once, for its rightmost minimum.",
+    "Each value contributes <b>value × left × right</b>. Add the contributions."
+  ],
+  "when": [
+    "Sum of Subarray Minimums (LeetCode 907): the problem this concept is built on.",
+    "Largest Rectangle in Histogram (LeetCode 84): the same previous-smaller and next-smaller counts, for areas.",
+    "Sum of Subarray Ranges (LeetCode 2104): the same counting, once for the minimum and once for the maximum."
+  ],
+  "complexity": [["Time", "O(n): each index is pushed and popped once per pass"], ["Extra space", "O(n) for the two count arrays and the stack"]],
+  "pitfalls": [
+    "Using the same tie rule on both sides. With \"strictly smaller\" on both sides, a repeated minimum is counted several times.",
+    "Forgetting the empty-stack case. With no previous smaller value, the count runs to the start of the array.",
+    "Overflow. The total can be far bigger than an int, so use a 64-bit type."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 3, 1, 4, 2. Repeats are fine, and the answer counts each subarray once."
+}

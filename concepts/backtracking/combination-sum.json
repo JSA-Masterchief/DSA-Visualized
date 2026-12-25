@@ -1,0 +1,26 @@
+{
+  "title": "Combination Sum: Reuse Allowed",
+  "summary": "List every set of candidates that adds up to a target, where each candidate can be used as many times as needed, by walking a decision tree and cutting branches that overshoot.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n^(t/m))</b> worst case", "backtracking", "pruning"],
+  "steps": [
+    "Start with an empty combination and the whole target left. At each step, pick a candidate and <b>take</b> it: the remaining target goes down by its value.",
+    "A candidate can be taken <b>again</b>, so the next step may use the same candidate, or any candidate after it.",
+    "If the remaining target is <b>0</b>, the combination is an answer. Record a copy of it.",
+    "If a candidate is <b>bigger</b> than what is left, stop that loop: the list is sorted, so the rest are bigger too. This is the <b>prune</b>.",
+    "After a branch is finished, <b>undo</b> the take and try the next candidate."
+  ],
+  "when": [
+    "Combination Sum (LeetCode 39)",
+    "Combination Sum II (LeetCode 40), where each candidate is used at most once",
+    "Making change for an amount with coins of unlimited supply, when you need every way to do it",
+    "Choosing bundles of items that must add up to an exact price or weight"
+  ],
+  "complexity": [["Time", "O(n^(t/m)) worst case, where t is the target and m the smallest candidate"], ["Extra space", "O(t/m) for the recursion and the current combination"]],
+  "pitfalls": [
+    "Moving the start index on to the next candidate after a take. That forbids repeats, which this problem allows: the start index must stay where it is.",
+    "Forgetting to sort first. The early stop only works on a sorted list.",
+    "Recording the current combination without copying it. Every saved answer then changes as the search goes on."
+  ],
+  "inputHelp": "Distinct positive numbers as candidates, then | target and the sum you want. Example: 2, 3, 6, 7 | target 7 (answers are [2, 2, 3] and [7])."
+}

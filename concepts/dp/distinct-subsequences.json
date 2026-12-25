@@ -1,0 +1,24 @@
+{
+  "title": "Subsequence Counting: Distinct Subsequences",
+  "summary": "Count the ways a pattern can be read out of a text by choosing which letters to keep, in order, skipping any others.",
+  "level": "Advanced",
+  "tags": ["<b>O(text × pattern)</b>", "counting", "subsequences"],
+  "steps": [
+    "Make a table with the pattern down the side and the text across the top. <b>dp[i][j]</b> counts the ways the first i letters of the pattern appear in the first j letters of the text.",
+    "An empty pattern appears once in any text, so the top row is <b>1</b>.",
+    "Each text letter is either <b>skipped</b>, which copies the cell to its left, or, if it matches the pattern letter, <b>used</b>, which adds the cell up and to the left.",
+    "The answer is the bottom-right cell: the number of ways the whole pattern appears."
+  ],
+  "when": [
+    "Distinct Subsequences (LeetCode 115): the problem this lesson is built on.",
+    "Number of Ways to Form a Target String from a Dictionary (LeetCode 1639): the same counting across a text, with a choice of matching letters at each step.",
+    "Counting how many subsequence matches of a word a DNA or log string contains, where repeated letters give extra matches.",
+    "Subsequence counting in pattern search, when overlapping matches must each count."
+  ],
+  "complexity": [["Time", "O(text × pattern)"], ["Space (table)", "O(text × pattern)"], ["Space (one row)", "O(pattern), when the text loop runs in order over one row"]],
+  "pitfalls": [
+    "Counting only the first match misses the others. Each choice of text letters is a separate way, even when they spell the same thing.",
+    "Forgetting the row of 1s means nothing can be built on it, so every count stays 0."
+  ],
+  "inputHelp": "The text, then | and the pattern, for example rabbbit | rabbit. Both must have at least one letter, and the answer is how many ways the pattern appears."
+}

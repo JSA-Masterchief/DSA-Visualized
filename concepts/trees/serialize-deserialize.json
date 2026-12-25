@@ -1,0 +1,25 @@
+{
+  "title": "Preorder Tokens: Serialize and Deserialize a Tree",
+  "summary": "Turn a binary tree into a single line of tokens, with null for every empty child, and rebuild the same tree from that line.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "preorder with null markers", "rebuild from tokens"],
+  "steps": [
+    "<b>Serialize</b> the tree in preorder: write the value of each node, and write <b>null</b> for every empty child. The null markers record the shape, so two trees with the same values but different shapes give different lines.",
+    "Join the tokens with commas. This line can be saved to a file, sent over a network, or stored in a database.",
+    "<b>Deserialize</b> by reading the tokens in the same order. A value makes a node, and the next tokens are its left subtree, then its right subtree.",
+    "A <b>null</b> token leaves that slot empty and moves on. The tree grows as the tokens are read, so no second pass is needed.",
+    "The tokens are read once each, so both directions do a constant amount of work per token."
+  ],
+  "when": [
+    "Serialize and Deserialize Binary Tree (LeetCode 297), the problem this concept teaches.",
+    "Saving a tree to a file and loading it back, such as a saved game board or a decision tree.",
+    "Sending a tree between two programs, which only accept text, as in a remote call or a message queue."
+  ],
+  "complexity": [["Serialize time", "O(n)"], ["Deserialize time", "O(n)"], ["Space (the token line and the recursion)", "O(n)"]],
+  "pitfalls": [
+    "Leaving out the null markers. Without them the tokens 1, 2, 3 could be a chain or a tree with two children, and no rebuild can tell which.",
+    "Reading the tokens in a different order from the one that wrote them. The reader must visit left before right, just as the writer did.",
+    "Reading past the end of the tokens. Every node needs its two null markers at the bottom, so the last token is always a null."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 4, 2, 6, 1, 3, null, 7"
+}

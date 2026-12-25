@@ -1,0 +1,24 @@
+{
+  "title": "Boundary Walk: Spiral Matrix",
+  "summary": "Read a grid in a spiral by walking its outside ring, then shrinking the four boundaries inward and repeating.",
+  "level": "Intermediate",
+  "tags": ["<b>O(m·n)</b>", "four boundaries", "shrinking window", "matrix traversal"],
+  "steps": [
+    "Keep four boundaries: <b>top</b>, <b>bottom</b>, <b>left</b> and <b>right</b>. At the start they are the edges of the grid.",
+    "Walk the top row from left to right, then the right column down, then the bottom row right to left, then the left column up.",
+    "After each side is done, move its boundary <b>one step inward</b>. The part not yet read gets smaller.",
+    "Stop when the boundaries cross. A single row or column is the last lap, and it must not be read twice.",
+    "Each cell is added to the output exactly once, in the order the walk reaches it."
+  ],
+  "when": [
+    "Spiral Matrix (LeetCode 54)",
+    "Spiral Matrix II: fill an n by n grid in a spiral (LeetCode 59)",
+    "Printing or filling a board ring by ring, such as the outer layer of a picture before the inside"
+  ],
+  "complexity": [["Best", "O(m·n)"], ["Average", "O(m·n)"], ["Worst", "O(m·n)"], ["Extra space", "O(1) beyond the output"]],
+  "pitfalls": [
+    "Reading the last row or column twice when the grid has one row or one column left. Check the boundaries before each side.",
+    "Forgetting to move a boundary after its side. The walk then repeats the same cells forever."
+  ],
+  "inputHelp": "Rows separated by /, values by spaces or commas, for example 1 2 3 / 4 5 6 / 7 8 9."
+}

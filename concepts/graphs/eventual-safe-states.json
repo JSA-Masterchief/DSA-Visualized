@@ -1,0 +1,24 @@
+{
+  "title": "Reverse Peeling: Eventual Safe States",
+  "summary": "Find the nodes from which every walk eventually stops, by working backwards from the nodes with no way out.",
+  "level": "Intermediate",
+  "tags": ["<b>O(V + E)</b>", "reversed graph", "Kahn's algorithm", "cycles"],
+  "steps": [
+    "A node is <b>safe</b> when every path that starts there ends at a node with no arrows out. Nodes with no arrows out are safe from the start.",
+    "Count each node's arrows that lead to <b>unsafe</b> nodes (at the start, all of them). Put the nodes whose count is <b>0</b> in a queue.",
+    "Take a node from the queue and mark it safe. For each arrow pointing <b>into</b> it, lower the count of the node it comes from.",
+    "When a node's count reaches <b>0</b>, all of its arrows lead to safe nodes, so it is safe too: add it to the queue.",
+    "Nodes that never reach 0 are <b>unsafe</b>: they sit on a cycle or can reach one."
+  ],
+  "when": [
+    "Eventual Safe States (LeetCode 802): the same question, asked directly.",
+    "Cat and Mouse (LeetCode 913): win and lose states in a game are worked out the same way, backwards from the end.",
+    "Finding the jobs that can always finish, when some jobs wait on others in a loop."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V + E) for the reversed graph"]],
+  "pitfalls": [
+    "Checking only whether a node has a cycle directly. A node can be unsafe because it leads into a cycle, even when it is not on one.",
+    "Forgetting to reverse the arrows. Counting arrows going in, instead of out, gives the wrong starting nodes."
+  ],
+  "inputHelp": "Arrows as A->B, separated by commas. Example: A->B, B->C, C->A, C->D: A, B and C lead into the loop, so only D is safe. A self-loop such as B->B also counts as a cycle."
+}

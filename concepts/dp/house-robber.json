@@ -1,0 +1,23 @@
+{
+  "title": "Linear DP: House Robber",
+  "summary": "Rob houses in a row for the most money, without robbing two houses that sit next to each other.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "rob or skip", "one-row DP"],
+  "steps": [
+    "Let <b>dp[i]</b> be the most money you can get from the first i houses. With no houses, dp[0] = 0.",
+    "For house i you have two choices. <b>Skip it</b>: the best is dp[i-1]. <b>Rob it</b>: add its money to the best from two houses back, dp[i-2].",
+    "Keep the larger of the two: <b>dp[i] = max(dp[i-1], dp[i-2] + money[i])</b>.",
+    "The answer is dp[n]. <b>Trace back</b>: where a cell differs from the one before it, that house was robbed, so jump two houses back."
+  ],
+  "when": [
+    "House Robber (LeetCode 198)",
+    "House Robber II (LeetCode 213), where the houses form a circle",
+    "Delete and Earn (LeetCode 740)"
+  ],
+  "complexity": [["Time", "O(n)"], ["Space (table)", "O(n)"], ["Space (two values)", "O(1)"]],
+  "pitfalls": [
+    "Robbing two touching houses is not allowed. Use dp[i-2], not dp[i-1], when you rob house i.",
+    "Taking the biggest house first is not the answer: in 2, 7, 9, 3, 1 it gives 9 + 1 = 10, but 2 + 9 + 1 = 12."
+  ],
+  "inputHelp": "The money in each house, separated by commas, for example 2, 7, 9, 3, 1. Use 1 to 12 houses, each holding at least 1."
+}

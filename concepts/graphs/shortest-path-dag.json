@@ -1,0 +1,26 @@
+{
+  "title": "DAG Shortest Paths: Order, Then Relax",
+  "summary": "Find the shortest paths in a graph with no cycles by relaxing the arrows in topological order, so each node is final before it is used.",
+  "level": "Advanced",
+  "tags": ["<b>O(V + E)</b>", "topological order", "directed acyclic graph", "negative weights allowed"],
+  "steps": [
+    "Put the nodes in <b>topological order</b> (every arrow points from an earlier node to a later one), using Kahn's algorithm.",
+    "Give the start distance <b>0</b> and every other node <b>∞</b>.",
+    "Take the nodes in that order. For each arrow out of the node, <b>relax</b> it: if the node's distance plus the weight beats the target's distance, update the target.",
+    "By the time a node is taken, every arrow into it has already been relaxed, so its distance is <b>final</b>. Negative weights do not change this.",
+    "Nodes that nothing reaches stay at ∞."
+  ],
+  "when": [
+    "Longest Increasing Path in a Matrix (LeetCode 329), which is a longest path in a DAG",
+    "Course Schedule II (LeetCode 210) and Parallel Courses (LeetCode 1136), where the order decides the answer",
+    "Critical path in project scheduling: the longest chain of tasks sets the finish time",
+    "Shortest or longest paths in pipelines, build graphs and dependency chains"
+  ],
+  "complexity": [["Time", "O(V + E): one topological sort, then one pass over the arrows"], ["Space", "O(V + E)"]],
+  "pitfalls": [
+    "Running it on a graph with a cycle: there is no topological order, so the distances are wrong. Check that every node was placed first.",
+    "Relaxing in the wrong order (for example, by letter): a node may be used before its own distance is final.",
+    "Using Dijkstra's stop-early rule with negative weights: this method is safe for negative weights only because the graph has no cycles."
+  ],
+  "inputHelp": "Arrows as A->B 4 (the weight after the arrow, which can be negative), separated by commas. Add | start S to pick the start. Example: S->A 4, S->B 2, A->B -1, B->T 3. Adding a cycle such as T->S 1 is rejected."
+}

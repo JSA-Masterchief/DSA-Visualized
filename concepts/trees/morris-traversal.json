@@ -1,0 +1,25 @@
+{
+  "title": "Threaded Links: Morris Inorder Traversal",
+  "summary": "Walk a binary tree in order with no stack and no recursion, by borrowing empty right links as temporary threads back up the tree and removing them on the way.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "threaded tree"],
+  "steps": [
+    "At the current node, if there is <b>no left child</b>, visit it and move right.",
+    "Otherwise find its <b>inorder predecessor</b>: the rightmost node of the left subtree. Follow right links to reach it.",
+    "If the predecessor's right link is empty, point it at the current node. That is a <b>thread</b> back up, and the walk goes left.",
+    "If the thread is already there, the left subtree is finished: <b>remove the thread</b>, visit the current node, and move right.",
+    "Every thread is removed by the time the walk ends, so the tree is left exactly as it was, and no stack was needed."
+  ],
+  "when": [
+    "Recover Binary Search Tree (LeetCode 99), which finds two swapped nodes in one inorder walk",
+    "Kth Smallest Element in a BST (LeetCode 230)",
+    "Binary Tree Inorder Traversal (LeetCode 94), in the follow-up that asks for O(1) space"
+  ],
+  "complexity": [["Time", "O(n): every edge is walked a constant number of times"], ["Extra space", "O(1), the threads reuse the empty links"]],
+  "pitfalls": [
+    "Forgetting to remove the thread. A thread left in place makes the next walk loop forever.",
+    "Visiting the node on the way up as well as on the way down. Visit each node once: when the thread is created, the walk goes left without visiting.",
+    "Modifying the tree and not restoring it. The threads are temporary; the final tree must have the same links as the start."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 4, 2, 6, 1, 3, null, 7"
+}

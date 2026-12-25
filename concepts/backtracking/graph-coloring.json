@@ -1,0 +1,26 @@
+{
+  "title": "Graph Colouring: Colour, Clash, Undo",
+  "summary": "Colour every node with one of m colours so that no two neighbours match, by trying colours in order and backing up when a node has none left.",
+  "level": "Advanced",
+  "tags": ["<b>O(mⁿ)</b> worst case", "backtracking", "constraint search"],
+  "steps": [
+    "Visit the nodes in order. For the current node, try the colours 1 to m one at a time.",
+    "A colour <b>clashes</b> if a neighbour that is already coloured has it. Skip that colour.",
+    "If no clash, keep the colour and move on to the next node.",
+    "If a node has <b>no colour left</b>, the choice before it was wrong: take that colour back and try its next colour. This is the backtrack.",
+    "When every node has a colour, the graph is coloured. If the first node runs out of colours, no colouring with m colours exists."
+  ],
+  "when": [
+    "Flower Planting With No Adjacency (LeetCode 1042): four colours for gardens that touch",
+    "Exam timetabling: two exams that share a student cannot be in the same slot",
+    "Register allocation in compilers: variables that are alive at once need different registers",
+    "Frequency assignment: radio stations that are close together need different channels"
+  ],
+  "complexity": [["Time", "O(mⁿ) worst case, for n nodes and m colours"], ["Extra space", "O(n) for the colours and the recursion"]],
+  "pitfalls": [
+    "Checking only the colour of the node being coloured, and not its neighbours that come later. Each new colour must be checked against every coloured neighbour.",
+    "Forgetting to reset a colour when backing up. A stale colour makes the next choices look blocked.",
+    "Trying more colours than needed: a triangle needs 3 colours, and no amount of search can make it work with 2."
+  ],
+  "inputHelp": "Edges as A-B, separated by commas, then | colors and the number of colours (1 to 4). Example: A-B, B-C, C-A | colors 2 (a triangle, impossible with 2)."
+}

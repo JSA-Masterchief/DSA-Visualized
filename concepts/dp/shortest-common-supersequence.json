@@ -1,0 +1,24 @@
+{
+  "title": "LCS Traceback: Shortest Common Supersequence",
+  "summary": "Build the shortest string that contains both given strings as subsequences, by merging them around their longest common subsequence.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × m)</b>", "merge", "LCS traceback"],
+  "steps": [
+    "Fill the <b>LCS table</b> for the two strings, exactly as in the longest common subsequence lesson.",
+    "The shared letters can be written once. So the answer has <b>|A| + |B| - LCS</b> letters.",
+    "Trace back from the bottom-right corner. A shared letter is written <b>once</b> and both strings step back together.",
+    "Otherwise write the letter of the string you step past, and move in its direction. When one string runs out, write the rest of the other. Reverse the letters at the end."
+  ],
+  "when": [
+    "Shortest Common Supersequence (LeetCode 1092): the problem this lesson is built on.",
+    "Delete Operation for Two Strings (LeetCode 583): the letters to delete from both strings to leave their LCS.",
+    "Minimum ASCII Delete Sum for Two Strings (LeetCode 712): the same table, with the cost of each deleted letter as its character code.",
+    "Merging two versions of a file into one, keeping the lines both share once."
+  ],
+  "complexity": [["Time", "O(n × m)"], ["Space (table)", "O(n × m)"], ["Space (answer)", "O(n + m)"]],
+  "pitfalls": [
+    "Writing the shared letter twice doubles it. Step both strings back together on a match, and write it only once.",
+    "Letters come out of the traceback from the end. Reverse them, or the answer is backwards."
+  ],
+  "inputHelp": "Two words separated by |, for example ABCBDAB | BDCABA. Keep each under about 8 letters so the table stays readable."
+}

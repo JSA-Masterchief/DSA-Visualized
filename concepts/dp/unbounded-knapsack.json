@@ -1,0 +1,23 @@
+{
+  "title": "Unbounded Knapsack: Reusable Items",
+  "summary": "Fill a bag with a weight limit, where each kind of item can be packed as many times as you like.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × capacity)</b>", "reuse allowed", "one-row DP"],
+  "steps": [
+    "Make one row with a cell for each capacity from 0 to the limit. <b>dp[c]</b> is the best value that fits in capacity c. With no items, every cell is 0.",
+    "Give each item one pass over the row, from left to right. For capacity c, compare the value now in dp[c] with <b>value + dp[c - weight]</b>.",
+    "Because the pass goes left to right, dp[c - weight] already includes this item. That is what lets the same item be packed again.",
+    "The answer is the last cell. <b>Trace back</b>: a cell equal to the one before it means wasted room; otherwise an item was packed and you jump back by its weight."
+  ],
+  "when": [
+    "Coin Change (LeetCode 322), for the fewest coins",
+    "Coin Change II (LeetCode 518), for the number of ways",
+    "Perfect Squares (LeetCode 279)"
+  ],
+  "complexity": [["Time", "O(n × capacity)"], ["Space (table)", "O(capacity)"]],
+  "pitfalls": [
+    "Loop the capacity upward here. Looping it downward (as in 0/1 knapsack) stops an item from being packed twice.",
+    "Reuse is not the same as taking the most valuable item: with capacity 8, four copies of 2:3 are worth 12, more than 5:6 plus 3:4 (worth 10)."
+  ],
+  "inputHelp": "Items as weight:value separated by commas, then | and the capacity, for example 2:3, 3:4, 5:6 | 8. Up to 5 items, and a capacity from 1 to 12."
+}

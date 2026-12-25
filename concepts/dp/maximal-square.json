@@ -1,0 +1,23 @@
+{
+  "title": "Grid DP: Maximal Square",
+  "summary": "Find the largest square made only of 1s in a grid of 0s and 1s.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × m)</b>", "grid", "min of neighbours"],
+  "steps": [
+    "Let <b>dp[r][c]</b> be the side of the largest all-1 square whose <b>bottom-right</b> corner is at (r, c). A 0 cell gives 0.",
+    "On the top row or the left column, a 1 can only make a square of side 1.",
+    "Anywhere else, look at the three neighbours: above, left and up-left. A square of side k ending here needs all three to be at least k - 1.",
+    "So <b>dp[r][c] = min(up, left, up-left) + 1</b>. The largest dp value is the side of the biggest square, and its area is that side squared."
+  ],
+  "when": [
+    "Maximal Square (LeetCode 221)",
+    "Maximal Rectangle (LeetCode 85), which uses the same heights idea row by row",
+    "Count Square Submatrices with All Ones (LeetCode 1277)"
+  ],
+  "complexity": [["Time", "O(n × m)"], ["Space (table)", "O(n × m)"], ["Space (one row)", "O(m), keeping the row above and the up-left value"]],
+  "pitfalls": [
+    "The three neighbours must all be checked. Using only the cell above and to the left can make a square with a hole in it.",
+    "The answer is the area, which is the side squared, not the side itself, when the problem asks for area."
+  ],
+  "inputHelp": "Rows of 0s and 1s separated by /, for example 1 0 1 0 0 / 1 0 1 1 1 / 1 1 1 1 1 / 1 0 0 1 0. Up to 8 by 8."
+}

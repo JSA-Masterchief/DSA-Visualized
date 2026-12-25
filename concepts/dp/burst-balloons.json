@@ -1,0 +1,23 @@
+{
+  "title": "Interval DP: Burst Balloons",
+  "summary": "Burst every balloon for the most coins, where each balloon pays its value times its neighbours at the moment it bursts.",
+  "level": "Advanced",
+  "tags": ["<b>O(n³)</b>", "last one wins", "intervals"],
+  "steps": [
+    "Pad the row with a 1 at each end, so every balloon has two neighbours. <b>dp[l][r]</b> is the most coins from bursting everything strictly between l and r.",
+    "Do not think about the first balloon to burst. Think about the <b>last</b> balloon k to burst in the gap. When it goes, its neighbours are the two ends, l and r.",
+    "So balloon k pays <b>a[l] × a[k] × a[r]</b>, and the two sides before it are independent: <b>dp[l][k] + dp[k][r]</b>.",
+    "Try every k in the gap and keep the best: <b>dp[l][r] = max over k of (dp[l][k] + dp[k][r] + a[l] × a[k] × a[r])</b>. Fill the gaps from short to long."
+  ],
+  "when": [
+    "Burst Balloons (LeetCode 312)",
+    "Minimum Score Triangulation of Polygon (LeetCode 1039)",
+    "Matrix chain multiplication, the classic interval DP with the same last-split idea"
+  ],
+  "complexity": [["Time", "O(n³)"], ["Space (table)", "O(n²)"]],
+  "pitfalls": [
+    "Choosing the first balloon to burst does not split the problem cleanly, because its neighbours change. Choosing the last one does.",
+    "The padded 1s are not balloons: they never burst, but they count as neighbours, so add them to the row before you start."
+  ],
+  "inputHelp": "Balloon values separated by commas, for example 3, 1, 5, 8. Use 1 to 6 balloons, each worth 1 to 9."
+}

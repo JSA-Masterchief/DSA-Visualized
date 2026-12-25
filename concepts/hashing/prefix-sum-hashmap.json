@@ -1,0 +1,26 @@
+{
+  "title": "Prefix Sums + Hash Map: Subarray Sum Equals K",
+  "summary": "Count the subarrays that add up to k in one pass, by remembering how often each running sum has appeared so far.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "prefix sums", "hash map of counts"],
+  "steps": [
+    "Keep a <b>running sum</b> as you walk the numbers. Start the map with the sum 0 seen once.",
+    "The subarray from some earlier point to here sums to k exactly when an <b>earlier running sum</b> equals the current sum minus k.",
+    "Look up <b>sum − k</b> in the map. Each time it was seen, that is one subarray that ends here.",
+    "Add the current running sum to the map, so later positions can use it.",
+    "Negative numbers are fine: the running sum can go down, and the map still finds the match."
+  ],
+  "when": [
+    "Subarray Sum Equals K (LeetCode 560)",
+    "Contiguous Array (LeetCode 525), with +1 and -1 in place of 0 and 1",
+    "Path Sum III (LeetCode 437), the same running-sum idea on a tree path",
+    "Range sum queries and any count of segments with a fixed total"
+  ],
+  "complexity": [["Time", "O(n), one pass with O(1) map operations on average"], ["Extra space", "O(n), one map entry per distinct prefix sum"]],
+  "pitfalls": [
+    "Forgetting to seed the map with the sum 0 seen once. Subarrays that start at index 0 are then never counted.",
+    "Looking up the sum before adding the current number, or after storing it. A subarray of length zero would be counted, or a match missed.",
+    "Using a sliding window: it works only when every number is positive. With negatives, a window cannot know when to shrink, so a map is needed."
+  ],
+  "inputHelp": "The numbers, then | and k: 1, 2, 3, -2, 4, 1 | 5. Negative numbers are allowed; up to 10 numbers."
+}

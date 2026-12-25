@@ -1,0 +1,26 @@
+{
+  "title": "Exactly K = At Most K minus At Most K-1: Subarrays with K Different Integers",
+  "summary": "Count subarrays with exactly K distinct values by counting at most K and subtracting the count for at most K - 1, since each part is an easy sliding window.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> per pass", "two sliding windows", "counting subarrays"],
+  "steps": [
+    "Counting subarrays with <b>exactly</b> K distinct values directly is awkward: a window can gain or lose a value in ways that are hard to track.",
+    "Counting subarrays with <b>at most</b> K distinct values is easy. A sliding window that keeps at most K values gives, for each right edge, every valid subarray that ends there.",
+    "Run that count for K, then for K − 1. Every subarray with at most K − 1 distinct values also has at most K, so it is counted in both.",
+    "Subtract: <b>exactly K = atMost(K) − atMost(K − 1)</b>. The subarrays that remain have exactly K values.",
+    "Each pass is a plain sliding window with a count of values, so the whole answer takes two passes over the array."
+  ],
+  "when": [
+    "Subarrays with K Different Integers (LeetCode 992): the classic use of this trick.",
+    "Binary Subarrays With Sum (LeetCode 930): exactly S ones, which is at most S minus at most S − 1.",
+    "Count Number of Nice Subarrays (LeetCode 1248): exactly K odd numbers, counted the same way.",
+    "Fruit Into Baskets (LeetCode 904): the at-most-two-kinds window, the first half of the trick."
+  ],
+  "complexity": [["Time (two passes)", "O(n)"], ["Extra space (a count of values)", "O(n)"], ["Brute force, for comparison", "O(n²)"]],
+  "pitfalls": [
+    "Subtracting the wrong way round gives a negative answer: atMost(K) is always the larger count.",
+    "When K − 1 is 0, the window must be allowed to become empty, so the shrink loop must stop at an empty window.",
+    "Add the count of subarrays ending at the right edge (right − left + 1), not 1: every start inside the window is a valid subarray."
+  ],
+  "inputHelp": "Numbers, then | and K, for example 1, 2, 1, 2, 3 | 2. K is at least 1. The answer for that example is 7."
+}

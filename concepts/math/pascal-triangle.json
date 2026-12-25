@@ -1,0 +1,26 @@
+{
+  "title": "Pascal's Triangle: Build Each Row from the One Above",
+  "summary": "Fill a triangle row by row, where each value is the sum of the two values above it and every row starts and ends with 1.",
+  "level": "Beginner",
+  "tags": ["<b>O(rows²)</b>", "row by row", "binomial coefficients"],
+  "steps": [
+    "Start with row 0, which is a single <b>1</b>.",
+    "Every row begins and ends with <b>1</b>. Those are the easy cells.",
+    "Each middle cell is the <b>sum of the two cells above it</b>: the one up-left and the one up-right.",
+    "Work left to right along a row, then move down to the next row. A row only needs the row above it.",
+    "Row r, position c is the number of ways to choose c items from r: the <b>binomial coefficient</b> C(r, c). Row r always adds up to <b>2 to the power r</b>."
+  ],
+  "when": [
+    "Pascal's Triangle (LeetCode 118) and Pascal's Triangle II (LeetCode 119): build one row or all rows.",
+    "Unique Paths (LeetCode 62): the number of routes to a cell is the sum of the cells above and to the left.",
+    "Counting combinations: how many ways to pick a team of c from r people.",
+    "Expanding (a + b) to a power, such as (a + b)³ = a³ + 3a²b + 3ab² + b³."
+  ],
+  "complexity": [["Time (all rows up to n)", "O(n²)"], ["Extra space (keep only one row)", "O(n)"], ["Extra space (the full triangle)", "O(n²)"]],
+  "pitfalls": [
+    "Forgetting the 1 at each end: the loop for the middle cells must start at 1 and stop before the last cell.",
+    "Summing cells that are not above the new cell: the row above is only the row r − 1, not the cells beside it.",
+    "Overwriting a row while still reading it: build a new row, or fill from right to left when keeping one row."
+  ],
+  "inputHelp": "How many rows to build, from 1 to 12, for example 6. Row 5 of the classic triangle is 1 5 10 10 5 1."
+}

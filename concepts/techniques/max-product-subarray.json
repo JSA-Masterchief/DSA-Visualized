@@ -1,0 +1,26 @@
+{
+  "title": "Track Max and Min: Maximum Product Subarray",
+  "summary": "Find the contiguous run with the largest product by tracking both the largest and the smallest product that ends at each value, since a negative value swaps their roles.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "two running values", "products and signs"],
+  "steps": [
+    "Kadane's sum trick does not work for products: two negatives make a positive, so the <b>smallest</b> product can become the largest.",
+    "Keep two running values: the <b>largest</b> and the <b>smallest</b> product of a run that ends at the current value.",
+    "For each new value x, the candidates are <b>x alone</b>, <b>largest × x</b> and <b>smallest × x</b>. The new largest is the biggest of the three, and the new smallest is the smallest.",
+    "Record the best largest value seen so far, with the indices of its run.",
+    "A zero gives 0 for both candidates, so it restarts the runs; the values after it begin fresh."
+  ],
+  "when": [
+    "Maximum Product Subarray (LeetCode 152): the problem itself.",
+    "Maximum Subarray (LeetCode 53): the sum version, where only the largest value is needed (Kadane).",
+    "Maximum Product of Three Numbers (LeetCode 628): sort, then compare the product of the largest values with two negatives.",
+    "Largest product of a run of gains and losses when the sign of each step matters."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(1)"], ["Brute force, for comparison", "O(n²)"]],
+  "pitfalls": [
+    "Tracking only the largest product fails on [-2, 3, -4]: the answer is 24, the whole array, and it appears only because the smallest product so far (-6) flips into a large positive.",
+    "Start both running values at the first element, not at 0 or 1: with all-negative input, 0 or 1 would be wrong.",
+    "Update the largest and the smallest from the old values together: changing one first corrupts the candidates for the other."
+  ],
+  "inputHelp": "Numbers separated by commas, negatives allowed, for example 2, 3, -2, 4, -1. The answer for that example is 48."
+}

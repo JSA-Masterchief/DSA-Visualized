@@ -1,0 +1,23 @@
+{
+  "title": "Binary Search on Tails: Longest Increasing Subsequence",
+  "summary": "Find the length of the longest strictly increasing run in n log n steps, by keeping the smallest possible end of every run length.",
+  "level": "Advanced",
+  "tags": ["<b>O(n log n)</b>", "tails array", "binary search"],
+  "steps": [
+    "Keep a list <b>tails</b>, where tails[k] is the smallest value that can end an increasing run of length k + 1. It starts empty.",
+    "For each new value x, <b>binary search</b> tails for the first entry that is x or bigger. Each look halves the range.",
+    "If there is no such entry, x <b>extends</b> the longest run: append it. Otherwise <b>replace</b> that entry with x, which makes a run of that length end lower.",
+    "When every value is placed, the <b>length of tails</b> is the answer. The tails themselves are not always the actual run, only the best ends for each length."
+  ],
+  "when": [
+    "Longest Increasing Subsequence (LeetCode 300), where this version is the fast one",
+    "Russian Doll Envelopes (LeetCode 354), which sorts the boxes and then runs this on one dimension",
+    "Number of Longest Increasing Subsequence (LeetCode 673), the counting variant"
+  ],
+  "complexity": [["Time", "O(n log n)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "The tails row is not the answer sequence. Its length is the answer, but its values can come from different runs.",
+    "Search for the first tail that is x or bigger (lower bound) for a strictly increasing run. Searching for the first bigger value would let equal values count as increasing."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 10, 9, 2, 5, 3, 7, 101, 18. Use 1 to 12 numbers."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Mirror Pairs: Symmetric Tree",
+  "summary": "Decide whether a tree is a mirror of itself by comparing its left and right sides as pairs, outside pairs first, and stopping at the first mismatch.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "two pointers on a tree", "recursion"],
+  "steps": [
+    "A tree is <b>symmetric</b> when its left side is the mirror image of its right side: the left child of one side faces the right child of the other.",
+    "Start with the two children of the root as a <b>pair</b>. A pair matches when both are empty, or when both have the same value and their own pairs match.",
+    "For each pair, compare the <b>outer</b> nodes (left with right) and then the <b>inner</b> nodes (right with left). Both checks must pass.",
+    "A pair with one empty side, or two different values, is a <b>mismatch</b>. The answer is no at once, and the rest of the tree is not checked.",
+    "If every pair matches, the tree is symmetric."
+  ],
+  "when": [
+    "Symmetric Tree (LeetCode 101), the problem this concept teaches.",
+    "Checking that a shape or a diagram looks the same on both sides of its centre line.",
+    "Same Tree (LeetCode 100), where the pairs walk the same direction instead of mirrored directions."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the recursion)", "O(h), the tree height"], ["Worst case", "O(n) for a lopsided tree"]],
+  "pitfalls": [
+    "Comparing left with left. That checks the tree is the same as itself, not a mirror. The pairs must cross over: left with right.",
+    "Looking only at values. Two trees can hold the same values in the wrong shape, like [1, 2, 2, null, 3, null, 3].",
+    "Forgetting the empty case. Two empty sides match, but one empty side and one filled side do not."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 1, 2, 2, 3, 4, 4, 3"
+}

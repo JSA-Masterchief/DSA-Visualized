@@ -1,0 +1,25 @@
+{
+  "title": "Topological Sort by DFS: Course Schedule II",
+  "summary": "Order the steps of a dependency graph by finishing a depth-first search and reading the finish order backwards.",
+  "level": "Intermediate",
+  "tags": ["<b>O(V + E)</b>", "directed acyclic graph", "finish order", "stack"],
+  "steps": [
+    "Start a depth-first search from any node you have not visited. Colour a node <b>grey</b> when you enter it.",
+    "Follow each arrow to a node that is new. Arrows to nodes that are already <b>black</b> (finished) are skipped.",
+    "When a node has no arrows left to follow, it <b>finishes</b>: colour it black and <b>push</b> it onto a stack.",
+    "Every node a node points to finishes before it does, so it lands on the stack after them.",
+    "When every node has finished, read the stack from the top down. That is the <b>topological order</b>, and every arrow points forward in it.",
+    "If an arrow leads to a grey node, the graph has a <b>cycle</b>: no order exists."
+  ],
+  "when": [
+    "Course Schedule II (LeetCode 210): an order to take courses that have prerequisites.",
+    "Alien Dictionary (LeetCode 269): the letter order hidden in a list of sorted words.",
+    "Build systems: compile a module only after the modules it imports."
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V) for the colours and the stack"]],
+  "pitfalls": [
+    "Reading the stack from the bottom. The order is the stack read from the top, which is the finish order reversed.",
+    "Starting the search from only one node. Nodes that the first search cannot reach must be started from as well."
+  ],
+  "inputHelp": "Arrows as A->B (A must come before B), separated by commas. Example: A->C, B->C, C->D. Add a loop such as D->A to see the cycle message."
+}

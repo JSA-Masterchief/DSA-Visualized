@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parallel Walk with Carry: Add Two Numbers: animated, step by step · DSA Visualized</title><meta name="description" content="Store each number as a list of digits, ones digit first, and add the two lists position by position, carrying the extra ten to the next position."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/linear/add-two-numbers-list/"><meta property="og:title" content="Parallel Walk with Carry: Add Two Numbers: animated, step by step · DSA Visualized"><meta property="og:description" content="Store each number as a list of digits, ones digit first, and add the two lists position by position, carrying the extra ten to the next position."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/linear/add-two-numbers-list/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#linear">Linked lists, stacks and queues</a> / Parallel Walk with Carry: Add Two Numbers</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Linked lists, stacks and queues · 22</div><h1>Parallel Walk with Carry: Add Two Numbers</h1><p>Store each number as a list of digits, ones digit first, and add the two lists position by position, carrying the extra ten to the next position.</p>
+<div class="tags"><span class="tag"><b>O(max(m, n))</b> time</span><span class="tag">digits ones first</span><span class="tag">carry</span><span class="tag">build a new list</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Parallel Walk with Carry: Add Two Numbers" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Two numbers with a bar between, each with its digits ones first: 2, 4, 3 | 5, 6, 4 means 342 + 465 = 807, written as the list 7 → 0 → 8.</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Start both lists at their <b>first node</b>, the ones digit, with <b>carry</b> = 0.</li><li>Add the two digits and the carry: <b>sum = x + y + carry</b>. The new carry is <b>sum / 10</b>, and the new digit is <b>sum % 10</b>.</li><li>Append the new digit to the <b>result list</b>, then move both pointers on. A list that has run out counts as digit 0.</li><li>Keep going while either list has digits or the carry is not 0. A final carry becomes one more node.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Add Two Numbers (LeetCode 2)</li><li>Add Binary (LeetCode 67), the same carry idea in base 2</li><li>Plus One (LeetCode 66), a carry that travels down a list of digits</li><li>Multiply Strings (LeetCode 43), built from the same digit-by-digit addition</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Time</td><td>O(max(m, n))</td></tr><tr><td>Extra space</td><td>O(max(m, n)) for the result</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Forgetting the final carry. Two 9s plus a carry of 1 need one more node at the end, so 99 + 1 gives 100.</li><li>Stopping when one list runs out. The loop must keep going while the other list or the carry still has digits.</li><li>Reading the digits as if they were most significant first. The list is ones first, so the result reads the same way.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../linear/clone-random-list/">← Interleave and Split: Copy List with Random Pointers</a><a href="../../linear/queue-using-stacks/">Two Stacks: Implement Queue using Stacks →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/linear/add-two-numbers-list.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'linear/add-two-numbers-list';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

@@ -1,0 +1,25 @@
+{
+  "title": "Inorder Violations: Recover a BST (LeetCode 99)",
+  "summary": "Two nodes of a search tree have had their values swapped. An inorder walk shows exactly where the order breaks, and swapping those two values back repairs the tree.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "inorder", "O(1) extra space with threads"],
+  "steps": [
+    "Walk the tree <b>inorder</b> (left, node, right). In a correct search tree the values come out <b>increasing</b>.",
+    "Each time a value is <b>smaller than the one before it</b>, something is out of order. The earlier, larger value is a suspect.",
+    "The first place where the order breaks gives the <b>first</b> wrong node. The last place where it breaks gives the <b>second</b> wrong node. A swap of neighbours breaks only once, so both come from the same place.",
+    "Swap the values of the two wrong nodes back. The shape of the tree never changed, so nothing else needs to move."
+  ],
+  "when": [
+    "Recover Binary Search Tree (LeetCode 99)",
+    "Validate Binary Search Tree (LeetCode 98), where the same inorder check reports a failure",
+    "Minimum Absolute Difference in BST (LeetCode 530), which compares neighbours in inorder",
+    "Finding a corrupted entry in a stored search tree after a bad write"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space", "O(h), the recursion; O(1) with a Morris traversal"]],
+  "pitfalls": [
+    "Choosing the second wrong node at the first violation. The second node is only known at the last violation, so keep updating it.",
+    "Swapping the nodes instead of their values. Relinking nodes is harder and not needed here.",
+    "Expecting two violations every time. When the two wrong values are neighbours in order there is only one violation, and it gives both nodes."
+  ],
+  "inputHelp": "The tree level by level, with null for a missing child: 1, 3, null, null, 2"
+}

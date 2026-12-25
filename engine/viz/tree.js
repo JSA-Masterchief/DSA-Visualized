@@ -98,7 +98,7 @@ export function tree(f) {
   }
   if (f.stack) {
     const sx = maxX + 120, base = Math.max(maxY, 4 * 40);
-    out.push({ key: 'stk:title', type: 'text', x: sx + 70, y: base + 56, text: 'call stack (top is running)', size: 12, cls: 'row-title', layer: 'label' });
+    out.push({ key: 'stk:title', type: 'text', x: sx + 70, y: base + 56, text: f.stackTitle ?? 'call stack (top is running)', size: 12, cls: 'row-title', layer: 'label' });
     f.stack.forEach((s, i) => {
       out.push({ key: 'stk:' + s.id, type: 'rect', x: sx, y: base - i * 40, w: 140, h: 32, rx: 8, cls: 'chip ' + (s.cls || ''), layer: 'node', enterFrom: { y: base - i * 40 - 30 } });
       out.push({ key: 'stkt:' + s.id, type: 'text', x: sx + 70, y: base - i * 40 + 16, text: s.label, size: 13, cls: 'chip-t ' + (s.cls || ''), layer: 'label', enterFrom: { y: base - i * 40 - 14 } });

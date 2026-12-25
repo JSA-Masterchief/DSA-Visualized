@@ -1,0 +1,26 @@
+{
+  "title": "K-way Merge: Merge K Sorted Lists",
+  "summary": "Merge several sorted lists into one by keeping the current front value of each list in a min-heap and always taking the smallest.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log k)</b>", "k-way merge", "min-heap of heads"],
+  "steps": [
+    "Put the <b>first value</b> of each list into a min-heap. Each list contributes one value at a time.",
+    "Pop the <b>smallest</b> value from the heap (the root) and add it to the output.",
+    "Push the <b>next value from the same list</b>, if that list has one left. Then repeat.",
+    "Each value goes through the heap once, so the cost depends on how many values there are and how many lists there are, not on the order they arrive in.",
+    "When the heap is empty, every value has been output in sorted order."
+  ],
+  "when": [
+    "Merge K Sorted Lists (LeetCode 23)",
+    "Merging sorted log files or sorted streams from several servers into one timeline",
+    "External sorting: merging sorted runs that are too big to fit in memory",
+    "Smallest Range Covering Elements from K Lists (LeetCode 632)"
+  ],
+  "complexity": [["Time", "O(n log k) for n values in k lists"], ["Extra space", "O(k) for the heap (not counting the output)"]],
+  "pitfalls": [
+    "Pushing every value of every list at the start works but costs O(n log n) and memory. Push one head per list instead.",
+    "Forgetting the empty lists: skip them when you build the first heap, or read past the end.",
+    "Storing only the value in the heap loses which list it came from. Store the list number and position too, so the next value can be pushed."
+  ],
+  "inputHelp": "Each sorted list as numbers separated by commas, and the lists separated by /. Example: 1, 4, 5 / 1, 3, 4 / 2, 6 (an empty list is nothing between two slashes)."
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Flood Fill: Number of Islands",
+  "summary": "Count the connected groups of land in a grid by flooding each island once, so no cell is counted twice.",
+  "level": "Intermediate",
+  "tags": ["<b>O(R × C)</b>", "flood fill", "depth-first search", "grids"],
+  "steps": [
+    "Scan the grid cell by cell, row by row. <b>Water</b> (0) is skipped.",
+    "When you reach <b>land</b> that no island has claimed, add 1 to the count: a new island starts here.",
+    "<b>Flood</b> from that cell: visit every land cell you can reach by moving up, down, left or right, and mark each one as part of this island.",
+    "Cells that are already marked are skipped, so every island is flooded exactly once.",
+    "When the scan ends, the count is the number of islands."
+  ],
+  "when": [
+    "Number of Islands (LeetCode 200) and Max Area of Island (LeetCode 695)",
+    "Surrounded Regions (LeetCode 130): flood from the border, then flip what the flood did not reach",
+    "Number of Closed Islands (LeetCode 1254)",
+    "Counting connected regions in images, maps and game boards"
+  ],
+  "complexity": [["Time", "O(R × C): each cell is claimed once"], ["Space", "O(R × C) in the worst case, for the recursion stack"]],
+  "pitfalls": [
+    "Marking a cell only after the flood has left it: a land cell can then be reached again and again, and the search can loop.",
+    "Moving diagonally: two land cells that touch only at a corner are separate islands here.",
+    "A huge all-land grid can overflow the recursion stack. Use an explicit stack or queue instead."
+  ],
+  "inputHelp": "Rows separated by /, with 1 for land and 0 for water. Example: 110 / 010 / 001. Every row must have the same length."
+}

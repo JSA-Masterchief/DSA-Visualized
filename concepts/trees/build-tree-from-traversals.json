@@ -1,0 +1,25 @@
+{
+  "title": "Divide by Root: Construct Binary Tree from Preorder and Inorder",
+  "summary": "Rebuild a binary tree from its preorder and inorder lists: the first preorder value is the root, and the inorder list splits the rest into left and right.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time with a map", "divide and conquer", "preorder and inorder"],
+  "steps": [
+    "The <b>first value</b> of the preorder list is the root of the current part of the tree.",
+    "Find that root in the <b>inorder</b> list. Everything before it is the <b>left subtree</b>, everything after it is the <b>right subtree</b>.",
+    "The number of values before the root tells you how many preorder values belong to the left subtree. Use that to cut the preorder list.",
+    "Repeat the same steps on the left part and on the right part, each with its own pair of ranges.",
+    "Keep a map from each value to its inorder position, so finding the root takes one step instead of a search."
+  ],
+  "when": [
+    "Construct Binary Tree from Preorder and Inorder Traversal (LeetCode 105)",
+    "Construct Binary Tree from Inorder and Postorder Traversal (LeetCode 106), which cuts from the end of the postorder list instead",
+    "Construct Binary Tree from Preorder and Postorder Traversal (LeetCode 889)"
+  ],
+  "complexity": [["Time", "O(n) with the position map"], ["Extra space", "O(n) for the map, plus the recursion stack, O(h)"]],
+  "pitfalls": [
+    "Searching the inorder list for the root at every call. Without a map, the total time becomes O(n squared).",
+    "Mixing up the cut points. The left subtree has (root position - inorder start) values, and the preorder ranges must use that count.",
+    "Using this method with repeated values. The position map needs each value once, or the root cannot be found in one place."
+  ],
+  "inputHelp": "The preorder list, then | and the inorder list, both with values separated by commas. Example: 3, 9, 20, 15, 7 | 9, 3, 15, 20, 7"
+}

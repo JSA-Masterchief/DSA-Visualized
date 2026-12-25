@@ -1,0 +1,24 @@
+{
+  "title": "Moore Voting: Majority Element",
+  "summary": "Find the value that appears more than half the time in two passes: keep one candidate and a count, then check the candidate.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b>", "one candidate", "two passes", "constant space"],
+  "steps": [
+    "Start with no <b>candidate</b> and a <b>count</b> of 0.",
+    "For each value: if the count is 0, make it the candidate. Then add 1 to the count if it matches the candidate, or take 1 away if it does not.",
+    "A majority value cannot be cancelled out by all the others together, so the candidate left at the end is the <b>only</b> possible majority.",
+    "Count the candidate in a second pass. If it is more than half the values, it is the answer. Otherwise there is none.",
+    "The second pass is needed: when there is no majority, the candidate is just a guess."
+  ],
+  "when": [
+    "Majority Element (LeetCode 169)",
+    "Majority Element II: values that appear more than n/3 times (LeetCode 229)",
+    "Finding a value that wins more than half of a stream of votes in one pass and constant memory"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Skipping the second pass. The candidate is only a guess when no majority exists.",
+    "Changing the candidate while the count is still above 0. The candidate changes only when the count has dropped to 0."
+  ],
+  "inputHelp": "Numbers separated by commas, for example 2, 2, 1, 1, 1, 2, 2."
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Fast and Slow Gap: Remove the Nth Node From the End",
+  "summary": "Find the node to remove in one pass by keeping two pointers n steps apart, so no one has to count the list first.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "<b>O(1)</b> extra space", "two pointers", "one pass"],
+  "steps": [
+    "Put a <b>dummy</b> node in front of the head, and start both pointers on it.",
+    "Move <b>fast</b> forward n steps. Now fast is n nodes ahead of <b>slow</b>.",
+    "Move both pointers one step at a time until <b>fast</b> is on the last node.",
+    "Slow is now just <b>before</b> the node to remove, because the gap was n nodes.",
+    "Point <b>slow.next</b> past that node. Nothing links to it, so it is gone.",
+    "Return <b>dummy.next</b>. The dummy makes removing the head the same as removing any other node."
+  ],
+  "when": [
+    "Remove Nth Node From End of List (LeetCode 19)",
+    "Find the middle of a linked list with a fast and slow pointer (LeetCode 876)",
+    "Linked List Cycle II, finding where the loop starts (LeetCode 142)",
+    "Any task that needs the k-th node from the end of a list you can only walk forward"
+  ],
+  "complexity": [["Time", "O(n), one pass"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Moving fast n steps from the head instead of from the dummy: removing the head then has no node before it to re-point.",
+    "Stopping the walk when fast is null instead of when fast.next is null: slow ends one node too far and removes the wrong node.",
+    "Forgetting that n is counted from the end: n = 1 removes the last node, not the first."
+  ],
+  "inputHelp": "The list, then | and n: 1, 2, 3, 4, 5 | 2 removes the 2nd node from the end."
+}

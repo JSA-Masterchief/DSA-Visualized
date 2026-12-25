@@ -1,0 +1,26 @@
+{
+  "title": "Suffix Trie: Count Distinct Substrings",
+  "summary": "Insert every suffix of a text into one trie. Each new node is a substring seen for the first time, so the number of nodes made is the number of distinct substrings.",
+  "level": "Advanced",
+  "tags": ["<b>O(n²)</b> time", "suffixes", "trie"],
+  "steps": [
+    "Take every <b>suffix</b> of the text: the text itself, the text without its first letter, and so on down to the last letter.",
+    "Insert each suffix into one <b>trie</b>, one letter at a time. Each node is a prefix of some suffix, so it spells a substring of the text.",
+    "Where a letter has no edge yet, <b>create</b> the node and count it. That substring was not seen before.",
+    "Where the edge already exists, just follow it. The substring was seen before, so nothing is counted.",
+    "The number of nodes created, not counting the root, is the number of <b>distinct substrings</b>."
+  ],
+  "when": [
+    "Count Distinct Substrings of a string (a classic interview question with no LeetCode number)",
+    "Implement Trie (Prefix Tree) (LeetCode 208)",
+    "Add and Search Word (LeetCode 211), the same trie with wildcards",
+    "Word Search II (LeetCode 212), which walks a trie of words over a grid"
+  ],
+  "complexity": [["Time, with a trie of 26 letters", "O(n²)"], ["Extra space", "O(n²) in the worst case"]],
+  "pitfalls": [
+    "Counting every insertion instead of every new node. A suffix that is a prefix of an earlier one adds no nodes.",
+    "Forgetting that the root is not a substring. The count is the number of nodes other than the root.",
+    "Putting every substring into a set and counting it. That is correct for short texts, but each substring is stored whole, which costs far more memory than the trie."
+  ],
+  "inputHelp": "Any text of up to 12 letters: banana"
+}

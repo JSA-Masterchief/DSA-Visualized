@@ -1,0 +1,25 @@
+{
+  "title": "Controlled Inorder: BST Iterator (LeetCode 173)",
+  "summary": "Hand out the keys of a search tree one at a time, smallest first, using a stack that holds only the nodes still waiting to be returned.",
+  "level": "Intermediate",
+  "tags": ["<b>O(h)</b> memory", "lazy inorder", "stack"],
+  "steps": [
+    "The constructor walks down the <b>left spine</b> from the root and pushes every node it passes. The smallest key is on top.",
+    "<b>next()</b> pops the top: that key is the next smallest, so return it.",
+    "After popping, walk down the <b>left spine of its right child</b> and push those nodes. Their keys are the next ones in order.",
+    "<b>hasNext()</b> is true while the stack is not empty. The stack never holds more nodes than the height of the tree."
+  ],
+  "when": [
+    "BST Iterator (LeetCode 173)",
+    "Two Sum IV - Input is a BST (LeetCode 653), using two iterators, one from each end",
+    "Kth Smallest Element in a BST (LeetCode 230), which stops the same walk early",
+    "Merging two sorted sequences lazily, one value at a time, when the full lists are too big to build"
+  ],
+  "complexity": [["next() and hasNext(), average", "O(1)"], ["next(), worst single call", "O(h)"], ["Extra space", "O(h)"]],
+  "pitfalls": [
+    "Building the whole inorder list in the constructor. That works, but it uses O(n) memory and defeats the lazy design.",
+    "Pushing the right child itself instead of its left spine. The right child's smaller keys would then come out too late.",
+    "Calling next() on an empty stack. Check hasNext() first, or return a sentinel as this version does."
+  ],
+  "inputHelp": "The keys, then | and the calls, separated by commas: 7, 3, 15, 9, 20 | next, next, hasNext, next"
+}

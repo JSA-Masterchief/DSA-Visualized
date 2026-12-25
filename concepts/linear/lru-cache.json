@@ -1,0 +1,26 @@
+{
+  "title": "Hash Map + Linked List: LRU Cache",
+  "summary": "A fixed-size cache that drops the least recently used key when it is full, using a hash map for lookup and a linked list for the order of use.",
+  "level": "Intermediate",
+  "tags": ["<b>O(1)</b> get and put", "hash map + doubly linked list", "least recently used"],
+  "steps": [
+    "Keep a <b>hash map</b> from each key to its node, so a key is found in one step.",
+    "Keep the nodes in a <b>doubly linked list</b> ordered by use: the <b>front</b> is the most recent, the <b>back</b> the least recent.",
+    "On a <b>get</b> that hits, unlink the node and move it to the front. On a miss, return -1 and change nothing.",
+    "On a <b>put</b>, update the value if the key exists and move it to the front. Otherwise add a new node at the front.",
+    "If the cache now holds more keys than its <b>capacity</b>, evict the node at the <b>back</b> and remove its key from the map."
+  ],
+  "when": [
+    "LRU Cache (LeetCode 146)",
+    "LFU Cache (LeetCode 460), which keeps the least frequently used key instead",
+    "Page replacement in operating systems, and caches of recent database rows or thumbnails",
+    "Browser history and recently opened files, which show the newest first and drop the oldest"
+  ],
+  "complexity": [["get and put", "O(1)"], ["Space", "O(capacity)"]],
+  "pitfalls": [
+    "Using a list alone: finding a key then costs O(n). The map is what makes lookup O(1).",
+    "Moving a node to the front without first unlinking it from its old place, which leaves two arrows into one node.",
+    "Forgetting to remove the evicted key from the map. The map then still holds a key that is no longer in the list."
+  ],
+  "inputHelp": "The capacity, then | and the operations: cap 2 | put 1 1, put 2 2, get 1, put 3 3, get 2. Keys are 0 to 9, values 0 to 99."
+}

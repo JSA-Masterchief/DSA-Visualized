@@ -1,0 +1,25 @@
+{
+  "title": "Monotonic Stack: Remove K Digits",
+  "summary": "Make the smallest number by removing k digits, using a stack that pops a bigger digit whenever a smaller one arrives and removals are left.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "greedy", "monotonic stack", "digits"],
+  "steps": [
+    "Read the digits left to right and keep the kept digits on a <b>stack</b>.",
+    "Before you push a digit, pop every <b>bigger</b> digit on top, while you still have removals left. A bigger digit in front of a smaller one is always worth removing.",
+    "Push the new digit.",
+    "If removals are still left at the end, the stack is rising, so take the digits off the <b>end</b>.",
+    "Strip the <b>leading zeros</b>. If nothing is left, the answer is 0."
+  ],
+  "when": [
+    "Remove K Digits (LeetCode 402): the problem this concept is built on.",
+    "Remove Duplicate Letters (LeetCode 316): the same stack, popping a bigger letter when it appears again later.",
+    "Create Maximum Number (LeetCode 321): the same greedy stack, used to pick digits from two arrays."
+  ],
+  "complexity": [["Time", "O(n): each digit is pushed and popped at most once"], ["Extra space", "O(n) for the stack"]],
+  "pitfalls": [
+    "Popping when k is already 0. Once the removals are used up, the digits must stay.",
+    "Forgetting the leading zeros. 10200 with k = 1 must give 200, not 0200.",
+    "Returning an empty string when everything is removed. The answer is 0."
+  ],
+  "inputHelp": "The digits, then a | and k, for example 1432219 | 3. The answer for that example is 1219."
+}

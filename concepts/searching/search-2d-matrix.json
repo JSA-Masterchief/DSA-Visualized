@@ -1,0 +1,25 @@
+{
+  "title": "Staircase Walk: Search a 2D Matrix II",
+  "summary": "Find a value in a grid whose rows and columns are both sorted by walking from the top-right corner: each look throws away a whole row or a whole column.",
+  "level": "Intermediate",
+  "tags": ["<b>O(m + n)</b>", "sorted rows and columns", "staircase walk"],
+  "steps": [
+    "Start at the <b>top-right</b> corner. It is the biggest value in its row and the smallest in its column, so one comparison tells you a lot.",
+    "If the corner is <b>bigger</b> than the target, its whole column (below it) is bigger too. Move one column <b>left</b>.",
+    "If the corner is <b>smaller</b> than the target, its whole row (to the left) is smaller too. Move one row <b>down</b>.",
+    "If you land on the target, you are done. If you walk off the grid, the target is not there.",
+    "Each step removes a row or a column, so the walk takes at most rows + columns steps."
+  ],
+  "when": [
+    "Search a 2D Matrix II (LeetCode 240)",
+    "Search a 2D Matrix (LeetCode 74), where each row also starts above the last one",
+    "Finding a value in a table of sorted scores, such as a leaderboard sorted by row and column"
+  ],
+  "complexity": [["Best", "O(1)"], ["Average and worst", "O(m + n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Starting at the top-left corner. That corner is the smallest in its row and the biggest in its column, so the walk has no way to choose a direction.",
+    "Moving diagonally. The row and column moves are what rule out a whole line at a time.",
+    "Searching every row with binary search costs O(m log n). The staircase walk is a single pass and is simpler."
+  ],
+  "inputHelp": "Rows separated by /, values separated by spaces, then | and the target: 1 4 7 / 2 5 8 / 3 6 9 | 5. Each row and each column must go up."
+}

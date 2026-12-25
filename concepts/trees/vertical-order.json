@@ -1,0 +1,24 @@
+{
+  "title": "Column Buckets: Vertical Order Traversal",
+  "summary": "Sort the nodes of a binary tree into vertical columns, one column per horizontal distance from the root, each read top to bottom.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "hash map by column", "level order"],
+  "steps": [
+    "Give the root <b>column 0</b>. A left child is one column to the left, a right child one column to the right.",
+    "Walk the tree level by level with a queue. Each node carries its column with it into the queue.",
+    "Append each node's value to the <b>bucket</b> for its column. Nodes arrive top to bottom, so each bucket stays in top-to-bottom order.",
+    "When the walk ends, read the buckets from the leftmost column to the rightmost."
+  ],
+  "when": [
+    "Binary Tree Vertical Order Traversal (LeetCode 314)",
+    "Top view and bottom view of a binary tree, which are the first and last node of each column",
+    "Drawing a tree's nodes in columns, such as a family tree or a file-system outline"
+  ],
+  "complexity": [["Time", "O(n log n) with a sorted map of columns, O(n) plus the column range with an array"], ["Extra space", "O(n) for the buckets and the queue"]],
+  "pitfalls": [
+    "Sorting the nodes of a column by value instead of by depth. The order inside a column is top to bottom, not by value.",
+    "Using depth-first order without sorting by depth. Two nodes in one column can arrive in the wrong order.",
+    "Forgetting the left child is column minus one. Mixing the two directions shifts the whole picture."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 3, 9, 20, null, null, 15, 7"
+}

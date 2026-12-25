@@ -1,0 +1,24 @@
+{
+  "title": "Sweep Two Sorted Lists: Minimum Platforms",
+  "summary": "Find the fewest platforms a station needs by sorting arrival and departure times and walking both lists together.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log n)</b>", "greedy", "two sorted lists", "sweep"],
+  "steps": [
+    "Sort the <b>arrival</b> times and the <b>departure</b> times separately. Each list now runs in time order.",
+    "Walk both lists with a pointer each. If the next <b>arrival</b> comes first, a platform is taken: add 1 to the count.",
+    "If the next <b>departure</b> comes first, a train has left: take 1 away from the count.",
+    "Keep the <b>largest count</b> seen. That is the number of platforms needed at the busiest moment.",
+    "A train arriving at the same time another leaves needs its own platform, so arrivals are handled first on a tie."
+  ],
+  "when": [
+    "Minimum Platforms (a classic interview problem)",
+    "Meeting rooms: how many rooms are needed so that no two meetings share one (LeetCode 253, Meeting Rooms II, uses the same sweep)",
+    "Counting the most vehicles, jobs or connections in use at the same time, from start and end times"
+  ],
+  "complexity": [["Best", "O(n log n)"], ["Average", "O(n log n)"], ["Worst", "O(n log n)"], ["Extra space", "O(1) beyond the sort"]],
+  "pitfalls": [
+    "Pairing the times wrongly. Sort the arrivals and the departures separately: the count only needs the times, not which train is which.",
+    "Handling a departure before an arrival at the same time. That takes a platform away too early and undercounts."
+  ],
+  "inputHelp": "Arrival times, then | and the departure times, as whole numbers (900 for 9:00), for example 900, 940, 950 | 910, 1200, 1120."
+}

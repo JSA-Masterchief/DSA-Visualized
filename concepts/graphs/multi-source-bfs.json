@@ -1,0 +1,25 @@
+{
+  "title": "Multi-source BFS: Rotting Oranges",
+  "summary": "Spread an event outward from many starting points at once by putting every starting point in the queue before the search begins.",
+  "level": "Intermediate",
+  "tags": ["<b>O(R × C)</b>", "multi-source BFS", "queue", "levels in time"],
+  "steps": [
+    "Put <b>every</b> rotten orange in the queue at the start. They all begin at minute 0.",
+    "Take the orange at the front of the queue. Each <b>fresh</b> neighbour (up, down, left, right) rots one minute later, so it goes to the back of the queue.",
+    "Each cell is reached the first time by the <b>earliest</b> wave, so its rot time is final once it is set.",
+    "When the queue is empty, the largest rot time is the answer. If a fresh orange is still there, it can never be reached: the answer is -1."
+  ],
+  "when": [
+    "Rotting Oranges (LeetCode 994)",
+    "Walls and Gates (fill each empty room with its distance to the nearest gate)",
+    "Shortest distance from any of several sources, such as the nearest hospital or fire station on a map",
+    "Spreading in a network: a virus, a rumour or a fire from several starting points"
+  ],
+  "complexity": [["Time", "O(R × C)"], ["Space", "O(R × C) for the queue and the minutes"]],
+  "pitfalls": [
+    "Starting one BFS per rotten orange: it repeats the work. One queue that holds all sources is the point of the pattern.",
+    "Forgetting to count the fresh oranges: an empty queue is not the same as every orange being rotten.",
+    "Marking a cell when it leaves the queue instead of when it enters: the same orange gets queued several times."
+  ],
+  "inputHelp": "Numbers separated by spaces, rows separated by /. 0 is empty, 1 is a fresh orange, 2 is a rotten one. Example: 2 1 1 / 1 1 0 / 0 1 1."
+}

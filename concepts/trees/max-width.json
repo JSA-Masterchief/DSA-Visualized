@@ -1,0 +1,25 @@
+{
+  "title": "Position Indexing: Maximum Width of a Binary Tree",
+  "summary": "Find the widest level of a tree by numbering every node as if the tree were complete, so the empty slots between two nodes still count toward the width.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "level order", "position indices"],
+  "steps": [
+    "Number the nodes as in a complete tree. The <b>root</b> is position 1. A node at position <b>p</b> has its left child at <b>2p</b> and its right child at <b>2p+1</b>.",
+    "Walk the tree <b>one level at a time</b>. Keep each node with its position.",
+    "The width of a level is its <b>last position minus its first position, plus one</b>. The empty slots between them count, because the gap is part of the shape.",
+    "Move to the next level by giving each child its position from its parent. Empty children are never stored.",
+    "The answer is the largest width over all the levels."
+  ],
+  "when": [
+    "Maximum Width of Binary Tree (LeetCode 662), the problem this concept teaches.",
+    "Layout of a tree drawing, where the gaps between nodes take up space on the page.",
+    "Heap-style numbering of a tree, such as the positions in a segment tree, where the child formula is the same."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (one level at a time)", "O(w), where w is the widest level"], ["Position values", "up to 2^h, so use 64-bit integers for deep trees"]],
+  "pitfalls": [
+    "Counting only the nodes in a level. A level with a gap is wider than its node count, and the gap is what the question asks about.",
+    "Starting the positions at 0 for the root and then using 2p for the left child. The formula 2p and 2p+1 only works if the root is 1.",
+    "Using int for the positions. A deep, lopsided tree can push them past what a 32-bit int holds."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 1, 3, 2, 5, 3, null, 9"
+}

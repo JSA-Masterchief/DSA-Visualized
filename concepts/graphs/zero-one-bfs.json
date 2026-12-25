@@ -1,0 +1,25 @@
+{
+  "title": "0-1 BFS: Cheapest Path with Costs 0 and 1",
+  "summary": "Find the shortest path when every edge costs 0 or 1, using a deque: free edges go to the front, paid edges go to the back.",
+  "level": "Advanced",
+  "tags": ["<b>O(V + E)</b>", "0-1 weights", "deque", "shortest path"],
+  "steps": [
+    "Give the start distance <b>0</b> and put it in a <b>deque</b> (a list you can add to or take from both ends).",
+    "Take the node at the <b>front</b>. Its distance is final, so mark it settled. Skip the entry if it is already settled.",
+    "For each edge that improves a neighbour's distance: if the edge costs <b>0</b>, put the neighbour at the <b>front</b>; if it costs <b>1</b>, put it at the <b>back</b>.",
+    "The deque always stays sorted by distance, so the front is always the closest unsettled node.",
+    "When the deque is empty, every distance is the shortest one."
+  ],
+  "when": [
+    "Minimum Obstacle Removal to Reach the Corner (LeetCode 2290)",
+    "Minimum Cost to Make at Least One Valid Path in a Grid (LeetCode 1368)",
+    "Shortest paths where some moves are free, such as stairs, teleports or doors that are already open"
+  ],
+  "complexity": [["Time", "O(V + E)"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "Using a plain queue with 0 and 1 weights: it gives the fewest edges, not the cheapest path.",
+    "Pushing a 0-cost neighbour to the back: it can be settled after nodes that are farther away.",
+    "Weights other than 0 and 1: the deque trick breaks. Use Dijkstra for those."
+  ],
+  "inputHelp": "Edges as A-B 0 or A->B 1 (the cost is 0 or 1), separated by commas. Add | start A to pick the start. Example: A-B 1, A-C 0, B-C 0, C-D 1."
+}

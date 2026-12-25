@@ -1,0 +1,24 @@
+{
+  "title": "Counting DP: Coin Change II",
+  "summary": "Count the different ways to make an amount from unlimited coins, where two orders of the same coins count as one way.",
+  "level": "Intermediate",
+  "tags": ["<b>O(amount × coins)</b>", "counting", "unlimited coins"],
+  "steps": [
+    "Keep one row, <b>dp[a]</b>, the number of ways to make each amount a. Start with <b>dp[0] = 1</b>: there is one way to make 0, using no coins.",
+    "Take the coins <b>one at a time</b>. For each coin, go up through the amounts from the coin's value to the target, and add the ways for the amount that is one coin smaller: <b>dp[a] += dp[a - coin]</b>.",
+    "Because each coin finishes its pass before the next coin starts, every way is a collection of coins in a fixed order, so 2 + 1 and 1 + 2 are not counted twice.",
+    "The answer is dp[amount] after the last coin."
+  ],
+  "when": [
+    "Coin Change II (LeetCode 518): the problem this lesson is built on.",
+    "Ways to make change for a sum with a set of coins or notes, with no regard to order.",
+    "Coin Change (LeetCode 322): the fewest coins for an amount, with the same unlimited-coin table but a minimum in place of a sum.",
+    "Combination Sum IV (LeetCode 377): the same numbers, but counting orders. Here the loops swap, so each order is counted."
+  ],
+  "complexity": [["Time", "O(amount × coins)"], ["Space", "O(amount)"]],
+  "pitfalls": [
+    "Swapping the loops, with the amounts outside and the coins inside, counts orders instead of collections. For 1, 2 and amount 4 that gives 5 ways instead of 3.",
+    "Going down the amounts instead of up lets one coin be reused only once. Going up is what lets a coin be used many times."
+  ],
+  "inputHelp": "The coins, then | and the amount, for example 1, 2, 5 | 5. Coin values must differ, up to 6 coins, and the amount is from 0 to 20."
+}

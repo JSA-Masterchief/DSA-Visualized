@@ -1,0 +1,25 @@
+{
+  "title": "Explicit Stack: Tree Traversals Without Recursion",
+  "summary": "Walk a binary tree in preorder, inorder or postorder with a stack you manage yourself, so the walk never calls itself.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "<b>O(h)</b> stack space", "explicit stack"],
+  "steps": [
+    "A <b>stack</b> holds the nodes still waiting for their turn. The node on top is the next one to look at.",
+    "<b>Preorder</b>: pop a node, visit it, then push its <b>right</b> child and its <b>left</b> child. The left child is on top, so it is served first.",
+    "<b>Inorder</b>: push every node while going down the <b>left</b> edge. When there is no left child, pop, visit, and turn to the right child.",
+    "<b>Postorder</b>: dive the same way, but pop a node only after its right subtree is finished. A variable remembers the node visited last, so you can tell a finished right side from one not yet done.",
+    "Every node is pushed once and popped once, so the walk does a constant amount of work per node."
+  ],
+  "when": [
+    "Binary Tree Inorder Traversal (LeetCode 94), Preorder (LeetCode 144) and Postorder (LeetCode 145), with no recursion allowed.",
+    "Walking a very deep tree in a language with a small call stack, where recursion could overflow.",
+    "Stopping a walk early, such as finding the first node that breaks an order."
+  ],
+  "complexity": [["Every order", "O(n)"], ["Extra space (the explicit stack)", "O(h), the tree height"], ["Worst case stack", "O(n) for a lopsided tree"]],
+  "pitfalls": [
+    "Pushing the left child before the right one in preorder. The stack is last in, first out, so the right child would be visited first.",
+    "Popping a node in postorder as soon as it is seen. Its right subtree is then skipped; the prev variable is what prevents this.",
+    "Forgetting that a null root must not be pushed, which crashes the first pop."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot, then | and the order: 4, 2, 6, 1, 3, null, 7 | preorder"
+}

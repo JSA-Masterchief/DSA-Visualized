@@ -1,0 +1,24 @@
+{
+  "title": "Dijkstra with Counting: Ways to Arrive at Destination",
+  "summary": "Find the shortest distance to every city and, at the same time, how many different shortest routes reach it.",
+  "level": "Advanced",
+  "tags": ["<b>O((V + E) log V)</b>", "Dijkstra", "counting", "ties"],
+  "steps": [
+    "Give the start distance <b>0</b> and <b>1 way</b>. Every other city starts at ∞ with <b>0 ways</b>.",
+    "Take the closest unsettled city from the queue. Its distance and its number of ways are now <b>final</b>.",
+    "For each arrow to a city: if the new distance is <b>shorter</b>, replace the distance and copy the ways from the city before it.",
+    "If the new distance is <b>equal</b> to the best so far, this is another shortest route: <b>add</b> the ways of the city before it.",
+    "When the queue is empty, each label reads <b>distance / ways</b>. The green arrows are the ones on shortest routes."
+  ],
+  "when": [
+    "Number of Ways to Arrive at Destination (LeetCode 1976): count the fastest routes through a road network.",
+    "Counting the cheapest routes on a map, when two or more routes can tie for the best cost.",
+    "Counting the fewest-step paths in a grid or graph, the same ties rule with unit weights."
+  ],
+  "complexity": [["Time", "O((V + E) log V) with a binary heap"], ["Space", "O(V + E)"]],
+  "pitfalls": [
+    "Counting a route that is longer. Only the routes whose length equals the shortest distance count.",
+    "Using roads of weight 0. The settle-once rule that keeps the counts correct depends on every road taking some distance, so the input insists on weights of 1 or more."
+  ],
+  "inputHelp": "Roads as A-B 4, separated by commas (use A->B for one-way roads). Weights must be 1 or more. Add | start A to pick the start. Example: A-B 2, A-C 2, B-D 1, C-D 1 gives D 3 / 2 ways (two routes of length 3)."
+}

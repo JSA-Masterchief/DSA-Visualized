@@ -1,0 +1,25 @@
+{
+  "title": "Post-Order Gains: Binary Tree Maximum Path Sum",
+  "summary": "Find the path with the largest total value by giving each node the best downward sum it can offer its parent, and clipping any negative offer to zero.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "post-order", "clip negatives"],
+  "steps": [
+    "Walk the tree in <b>post-order</b>: a node's children report their <b>gains</b> before the node decides anything.",
+    "A gain is the best sum of a downward path that starts at a node. Any <b>negative</b> gain is clipped to 0, because the path can stop at the node instead of taking that side.",
+    "The best path that <b>bends at this node</b> is its value plus the two clipped gains from its children. Keep the best one seen.",
+    "Return to the parent the node's value plus the <b>taller clipped side</b>, clipped to 0 again.",
+    "The path can start and end anywhere, so the answer is the best bend over the whole walk, not the root's gain."
+  ],
+  "when": [
+    "Binary Tree Maximum Path Sum (LeetCode 124)",
+    "Diameter of Binary Tree (LeetCode 543), with heights instead of values",
+    "House Robber III (LeetCode 337), which returns two values from each child in the same post-order way"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the call stack)", "O(h), the tree height"]],
+  "pitfalls": [
+    "Returning the path that bends at a node to the parent. A parent can only use one side, so the return value and the best bend must be different things.",
+    "Forgetting to clip. A negative child gain added in makes a path worse than stopping at the node.",
+    "Assuming the best path reaches the root. The best path can sit entirely in one subtree, and an all-negative tree is answered by its largest single node."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Negative values are fine. Example: -10, 9, 20, null, null, 15, 7"
+}

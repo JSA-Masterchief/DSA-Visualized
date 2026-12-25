@@ -1,0 +1,24 @@
+{
+  "title": "Grid DP: Minimum Path Sum",
+  "summary": "Find the cheapest route from the top-left to the bottom-right corner of a grid of costs, moving only right or down.",
+  "level": "Beginner",
+  "tags": ["<b>O(rows × cols)</b>", "grid", "minimum cost"],
+  "steps": [
+    "Make a table the same size as the cost grid. <b>dp[r][c]</b> is the cheapest total cost to reach cell (r, c).",
+    "The start costs its own value. The first row and first column have only one way in, so each cell adds its cost to the cell beside it.",
+    "Every other cell can be reached from above or from the left. Take the <b>cheaper</b> of the two, then add the cell's own cost: <b>dp[r][c] = cost + min(up, left)</b>.",
+    "The answer is the bottom-right cell. <b>Trace back</b> from it, stepping to the cheaper neighbour each time, to read off the route."
+  ],
+  "when": [
+    "Minimum Path Sum (LeetCode 64): the problem this lesson is built on.",
+    "Triangle (LeetCode 120): the cheapest path down a triangle of numbers, one step to a neighbour below.",
+    "Minimum Falling Path Sum (LeetCode 931): the cheapest way down a grid, moving down-left, down or down-right.",
+    "Dungeon Game (LeetCode 174): the same grid, worked backwards from the princess to find the least health needed."
+  ],
+  "complexity": [["Time", "O(rows × cols)"], ["Space (table)", "O(rows × cols)"], ["Space (one row)", "O(cols), since each cell only reads the row above and the cell to its left"]],
+  "pitfalls": [
+    "Starting the table at 0 everywhere is wrong when every cost is positive: the first cell has nothing to add to, so it must take its own cost.",
+    "A greedy walk that always steps to the cheaper next cell can miss a cheap cell hidden behind a costly one. The table looks at every route into each cell."
+  ],
+  "inputHelp": "Rows of costs, with the numbers in a row separated by spaces and the rows separated by /, for example 1 3 1 / 1 5 1 / 4 2 1. Up to 4 rows and 5 columns."
+}

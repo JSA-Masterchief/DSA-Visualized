@@ -1,0 +1,24 @@
+{
+  "title": "Alternating Direction: Zigzag Level Order Traversal",
+  "summary": "Visit a tree level by level, but read every other level from right to left, so the rows zigzag.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b> time", "level order", "alternating direction"],
+  "steps": [
+    "Start a <b>queue</b> with the root. Row 0 runs <b>left to right</b>.",
+    "Take the nodes of one row off the front of the queue, in left-to-right order, and add their children to the back.",
+    "For a row that runs <b>right to left</b>, put each node in the slot counted from the right end, so the row comes out reversed without a second pass.",
+    "When a row is full, <b>flip the direction</b> for the next row and continue with the next level in the queue."
+  ],
+  "when": [
+    "Binary Tree Zigzag Level Order Traversal (LeetCode 103)",
+    "Binary Tree Level Order Traversal (LeetCode 102), which is the same walk without the flip",
+    "Printing a tree in a snake pattern on a page or a screen"
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the queue and the rows)", "O(w), where w is the widest level"]],
+  "pitfalls": [
+    "Flipping the direction of the queue instead of the slots. Taking the children from the wrong end breaks the next level.",
+    "Reversing a row before the next level's children are queued, so the queue order is wrong.",
+    "Starting the flip on row 0. Row 0 runs left to right, and the first flip happens after it."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 3, 9, 20, null, null, 15, 7"
+}

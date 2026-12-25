@@ -1,0 +1,24 @@
+{
+  "title": "Bellman-Ford with a Budget: Cheapest Flights Within K Stops",
+  "summary": "Find the cheapest trip that uses at most k stops by relaxing every flight once per round, and stopping after k + 1 rounds.",
+  "level": "Advanced",
+  "tags": ["<b>O(k × E)</b>", "Bellman-Ford", "limited rounds", "stops"],
+  "steps": [
+    "Give the start city cost <b>0</b> and every other city <b>∞</b>. A trip with <b>k</b> stops uses at most <b>k + 1</b> flights.",
+    "Each <b>round</b> tries every flight once. The new cost of a city is the cheaper of its old cost and (the old cost of the city before it + the price).",
+    "Read the costs of the <b>previous</b> round while you update: then a round adds exactly one more flight to every route.",
+    "After round <b>i</b>, each cost is the cheapest trip with at most <b>i</b> flights. Stop after round k + 1.",
+    "The cost of the destination is the answer. If it is still ∞, no trip fits the stop limit, so the answer is -1."
+  ],
+  "when": [
+    "Cheapest Flights Within K Stops (LeetCode 787): this exact problem.",
+    "Shortest path with at most K edges, such as a route with a limit on the number of hops or relays.",
+    "Any shortest-path problem with a budget on the number of steps, where a plain Dijkstra would pick a longer route."
+  ],
+  "complexity": [["Time", "O(k × E)"], ["Space", "O(V)"]],
+  "pitfalls": [
+    "Updating costs in place within a round. A flight can then chain onto another flight from the same round, and the stop limit is quietly broken.",
+    "Running only k rounds. k stops means k + 1 flights, so the budget is k + 1 rounds."
+  ],
+  "inputHelp": "Flights as A->B 100, separated by commas. After a |, give the trip and the stop limit: | from A to D, k 1. Example: A->B 100, B->C 100, A->C 500, C->D 100, B->D 700 | from A to D, k 1 (the answer is 600)."
+}

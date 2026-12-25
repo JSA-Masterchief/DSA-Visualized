@@ -1,0 +1,25 @@
+{
+  "title": "Monotonic Stack: Online Stock Span",
+  "summary": "For each day, count how many days in a row up to today had a price no higher than today's, by merging the spans of the days today covers.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "monotonic stack", "spans", "one pass"],
+  "steps": [
+    "Each day starts with a span of 1, which is today itself.",
+    "Keep a <b>stack</b> of days whose span might still be covered. Their prices fall from bottom to top.",
+    "While the top price is <b>at most</b> today's price, that day's whole span is covered by today. Add its span to today's and pop it.",
+    "When the top is higher than today, stop. Today's span is final.",
+    "Push today with its span. Each day is pushed and popped once, so the whole run is linear."
+  ],
+  "when": [
+    "Online Stock Span (LeetCode 901): the problem this concept is built on.",
+    "Daily Temperatures (LeetCode 739): the same stack, asking how many days until a warmer one.",
+    "Next Greater Element I (LeetCode 496): the same stack, reading off the first bigger value."
+  ],
+  "complexity": [["Time", "O(n): each day is pushed and popped once"], ["Extra space", "O(n) for the stack"]],
+  "pitfalls": [
+    "Using < where the problem says at most. Equal prices must add to the span.",
+    "Starting the span at 0. Today always counts, so it starts at 1.",
+    "Keeping every day on the stack. Days that are covered by a later day can be merged away, which keeps the stack small."
+  ],
+  "inputHelp": "Prices separated by commas, one per day, for example 100, 80, 60, 70, 60, 75, 85. The answer for that example is 1, 1, 1, 2, 1, 4, 6."
+}

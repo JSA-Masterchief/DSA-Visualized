@@ -1,0 +1,26 @@
+{
+  "title": "Hash Set: Longest Consecutive Sequence",
+  "summary": "Find the longest run of consecutive numbers in any order by putting them in a hash set and counting each run only from its lowest number.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "hash set", "count from run starts"],
+  "steps": [
+    "Put every number in a <b>hash set</b>. Then \"is x + 1 in the set?\" takes one step, whatever the order of the input.",
+    "Go through the numbers. If <b>x − 1</b> is in the set, x is in the middle of a run: <b>skip</b> it.",
+    "If <b>x − 1</b> is not in the set, x is the <b>start</b> of a run. Count upward from x while x + 1 is in the set.",
+    "Record the length of that run and keep the longest one seen so far.",
+    "Each number is counted only from its run's start, so the total work is about the size of the input, not its square."
+  ],
+  "when": [
+    "Longest Consecutive Sequence (LeetCode 128)",
+    "Two Sum (LeetCode 1), the same hash-set lookup idea",
+    "Contains Duplicate (LeetCode 217), a set used to spot repeats",
+    "Happy Number (LeetCode 202), a set used to detect a repeating cycle"
+  ],
+  "complexity": [["Time", "O(n), each number is visited a constant number of times"], ["Extra space", "O(n), the hash set"]],
+  "pitfalls": [
+    "Counting from every number instead of only from run starts. A long run is then counted again from each of its members, and the time is O(n²).",
+    "Sorting first is correct but takes O(n log n). The hash set avoids the sort.",
+    "Duplicates: keep the set (or check each number once) so a repeated value does not inflate the run length."
+  ],
+  "inputHelp": "Numbers separated by commas, in any order, for example 100, 4, 200, 1, 3, 2. Use up to 12 numbers."
+}

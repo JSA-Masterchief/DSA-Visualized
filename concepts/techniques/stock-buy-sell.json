@@ -1,0 +1,25 @@
+{
+  "title": "Running Minimum: Best Time to Buy and Sell Stock",
+  "summary": "Find the largest profit from one buy and one later sell in a single pass, by remembering the lowest price so far.",
+  "level": "Beginner",
+  "tags": ["<b>O(n)</b>", "one pass", "running minimum", "one transaction"],
+  "steps": [
+    "Walk the prices from left to right. For each day, ask: what if I sold today?",
+    "Selling today earns today's price minus the <b>lowest price so far</b>. The buy must come earlier, so only earlier days count.",
+    "Keep the <b>best profit</b> seen so far, and the buy day and sell day that gave it.",
+    "After checking today's profit, update the lowest price with today's price, so tomorrow can buy here.",
+    "If the best profit never rises above 0, no trade makes money: prices only fall."
+  ],
+  "when": [
+    "Best Time to Buy and Sell Stock (LeetCode 121)",
+    "Best Time to Buy and Sell Stock with Cooldown (LeetCode 309) builds on the same running minimum",
+    "Finding the biggest rise from an earlier low to a later high in any series of readings, such as a temperature log"
+  ],
+  "complexity": [["Best", "O(n)"], ["Average", "O(n)"], ["Worst", "O(n)"], ["Extra space", "O(1)"]],
+  "pitfalls": [
+    "Taking the lowest price over the whole list. The buy must come before the sell, so use the lowest price seen so far.",
+    "Updating the lowest price before checking today's profit. Then today's price is compared with itself, and the profit is always 0.",
+    "Starting the best profit at a negative number. It must start at 0, because doing nothing is allowed."
+  ],
+  "inputHelp": "Prices separated by commas, one per day, for example 7, 1, 5, 3, 6, 4."
+}

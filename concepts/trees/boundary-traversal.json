@@ -1,0 +1,25 @@
+{
+  "title": "Boundary Walk: Boundary of a Binary Tree",
+  "summary": "List the outer edge of a binary tree counter-clockwise from the root, by collecting the left edge, the leaves, and the right edge in three passes.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> time", "three passes", "tree edges"],
+  "steps": [
+    "The <b>root</b> is always first. If the root is a leaf, the boundary is just the root.",
+    "The <b>left edge</b> goes down from the root's left child, always taking the left child when there is one, and keeps every node that is <b>not a leaf</b>.",
+    "The <b>leaves</b> come next, in a plain walk from left to right. Each leaf is added once, and only leaves are added here.",
+    "The <b>right edge</b> goes down the right side the same way, but its nodes are collected bottom up, so the list is <b>reversed</b> before it is added to the answer.",
+    "Each pass has its own rule, so the three parts never overlap: a leaf belongs to the leaves pass only."
+  ],
+  "when": [
+    "Boundary of Binary Tree (LeetCode 545), the problem this concept teaches.",
+    "Printing the outline of a tree, such as a silhouette view of a diagram.",
+    "Views of a tree from the left and right (LeetCode 199, Binary Tree Right Side View, is the same right-edge walk)."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the answer and the recursion)", "O(h), the tree height"], ["Worst case recursion", "O(n) for a lopsided tree"]],
+  "pitfalls": [
+    "Adding a leaf in the edge walks as well as in the leaves pass. A leaf must appear only once.",
+    "Forgetting to reverse the right edge. Walking it top down gives the wrong order at the end of the answer.",
+    "Starting the left edge at the root instead of its left child. The root is already added first, so it would appear twice."
+  ],
+  "inputHelp": "The tree by levels, with null for an empty slot. Example: 1, 2, 3, 4, 5, null, 6, 7, null, null, 8"
+}

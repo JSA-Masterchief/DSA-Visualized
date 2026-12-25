@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K-way Merge: Merge K Sorted Lists: animated, step by step · DSA Visualized</title><meta name="description" content="Merge several sorted lists into one by keeping the current front value of each list in a min-heap and always taking the smallest."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/heaps/merge-k-sorted-lists/"><meta property="og:title" content="K-way Merge: Merge K Sorted Lists: animated, step by step · DSA Visualized"><meta property="og:description" content="Merge several sorted lists into one by keeping the current front value of each list in a min-heap and always taking the smallest."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/heaps/merge-k-sorted-lists/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#heaps">Heap patterns</a> / K-way Merge: Merge K Sorted Lists</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Heap patterns · 03</div><h1>K-way Merge: Merge K Sorted Lists</h1><p>Merge several sorted lists into one by keeping the current front value of each list in a min-heap and always taking the smallest.</p>
+<div class="tags"><span class="tag"><b>O(n log k)</b></span><span class="tag">k-way merge</span><span class="tag">min-heap of heads</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of K-way Merge: Merge K Sorted Lists" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Each sorted list as numbers separated by commas, and the lists separated by /. Example: 1, 4, 5 / 1, 3, 4 / 2, 6 (an empty list is nothing between two slashes).</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Put the <b>first value</b> of each list into a min-heap. Each list contributes one value at a time.</li><li>Pop the <b>smallest</b> value from the heap (the root) and add it to the output.</li><li>Push the <b>next value from the same list</b>, if that list has one left. Then repeat.</li><li>Each value goes through the heap once, so the cost depends on how many values there are and how many lists there are, not on the order they arrive in.</li><li>When the heap is empty, every value has been output in sorted order.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Merge K Sorted Lists (LeetCode 23)</li><li>Merging sorted log files or sorted streams from several servers into one timeline</li><li>External sorting: merging sorted runs that are too big to fit in memory</li><li>Smallest Range Covering Elements from K Lists (LeetCode 632)</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Time</td><td>O(n log k) for n values in k lists</td></tr><tr><td>Extra space</td><td>O(k) for the heap (not counting the output)</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Pushing every value of every list at the start works but costs O(n log n) and memory. Push one head per list instead.</li><li>Forgetting the empty lists: skip them when you build the first heap, or read past the end.</li><li>Storing only the value in the heap loses which list it came from. Store the list number and position too, so the next value can be pushed.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../heaps/top-k-frequent/">← Heap by Count: Top K Frequent Elements</a><a href="../../heaps/median-of-stream/">Two Heaps: Median of a Stream →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/heaps/merge-k-sorted-lists.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'heaps/merge-k-sorted-lists';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

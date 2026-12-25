@@ -1,0 +1,26 @@
+{
+  "title": "Variable Sliding Window: Minimum Window Substring",
+  "summary": "Grow a window until it holds every letter the pattern needs, then shrink it from the left for as long as it still does, recording the shortest window.",
+  "level": "Advanced",
+  "tags": ["<b>O(n + m)</b>", "need and have counts", "variable window"],
+  "steps": [
+    "Count the letters of the pattern: <b>need</b>. Start with an empty window and an empty <b>have</b> count.",
+    "Move the <b>right</b> edge one step: add that letter to <b>have</b>. If it now has as many as it needs, one more letter is <b>covered</b>.",
+    "When every needed letter is covered, the window is <b>valid</b>. Record it if it is the shortest so far.",
+    "Move the <b>left</b> edge in: remove a letter, and if that breaks a needed count, the window is no longer valid, so grow again.",
+    "Each edge only moves forward, so the whole string is scanned about twice. Keeping a count of covered letters avoids rechecking the whole window."
+  ],
+  "when": [
+    "Minimum Window Substring (LeetCode 76): the problem itself.",
+    "Permutation in String (LeetCode 567): a fixed-size version of the same need and have counts.",
+    "Find All Anagrams in a String (LeetCode 438): report every window where the counts match.",
+    "Longest Repeating Character Replacement (LeetCode 424): grow while the window still fits the rule, shrink when it breaks."
+  ],
+  "complexity": [["Time", "O(n + m), n = length of the text, m = length of the pattern"], ["Extra space", "O(alphabet)"], ["Brute force, for comparison", "O(n²) windows, each checked in O(n)"]],
+  "pitfalls": [
+    "Counting covered letters by comparing whole maps on every step is slow. Keep one matched count and update it only when a letter crosses its needed count.",
+    "A letter can appear more than once in the pattern: the window must hold as many copies as the pattern asks for, not just one.",
+    "Record a valid window while it is still valid. Once the left edge moves past a needed letter, the window no longer covers the pattern."
+  ],
+  "inputHelp": "Two texts with | between them: the text to search, then the letters to cover. Example: ADOBECODEBANC | ABC. The answer for that example is BANC."
+}

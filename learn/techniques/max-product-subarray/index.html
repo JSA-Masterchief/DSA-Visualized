@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Track Max and Min: Maximum Product Subarray: animated, step by step · DSA Visualized</title><meta name="description" content="Find the contiguous run with the largest product by tracking both the largest and the smallest product that ends at each value, since a negative value swaps their roles."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/techniques/max-product-subarray/"><meta property="og:title" content="Track Max and Min: Maximum Product Subarray: animated, step by step · DSA Visualized"><meta property="og:description" content="Find the contiguous run with the largest product by tracking both the largest and the smallest product that ends at each value, since a negative value swaps their roles."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/techniques/max-product-subarray/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#techniques">Array techniques</a> / Track Max and Min: Maximum Product Subarray</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Array techniques · 15</div><h1>Track Max and Min: Maximum Product Subarray</h1><p>Find the contiguous run with the largest product by tracking both the largest and the smallest product that ends at each value, since a negative value swaps their roles.</p>
+<div class="tags"><span class="tag"><b>O(n)</b></span><span class="tag">two running values</span><span class="tag">products and signs</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Track Max and Min: Maximum Product Subarray" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Numbers separated by commas, negatives allowed, for example 2, 3, -2, 4, -1. The answer for that example is 48.</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Kadane's sum trick does not work for products: two negatives make a positive, so the <b>smallest</b> product can become the largest.</li><li>Keep two running values: the <b>largest</b> and the <b>smallest</b> product of a run that ends at the current value.</li><li>For each new value x, the candidates are <b>x alone</b>, <b>largest × x</b> and <b>smallest × x</b>. The new largest is the biggest of the three, and the new smallest is the smallest.</li><li>Record the best largest value seen so far, with the indices of its run.</li><li>A zero gives 0 for both candidates, so it restarts the runs; the values after it begin fresh.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Maximum Product Subarray (LeetCode 152): the problem itself.</li><li>Maximum Subarray (LeetCode 53): the sum version, where only the largest value is needed (Kadane).</li><li>Maximum Product of Three Numbers (LeetCode 628): sort, then compare the product of the largest values with two negatives.</li><li>Largest product of a run of gains and losses when the sign of each step matters.</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Time</td><td>O(n)</td></tr><tr><td>Extra space</td><td>O(1)</td></tr><tr><td>Brute force, for comparison</td><td>O(n²)</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Tracking only the largest product fails on [-2, 3, -4]: the answer is 24, the whole array, and it appears only because the smallest product so far (-6) flips into a large positive.</li><li>Start both running values at the first element, not at 0 or 1: with all-negative input, 0 or 1 would be wrong.</li><li>Update the largest and the smallest from the old values together: changing one first corrupts the candidates for the other.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../techniques/merge-without-space/">← Gap Method: Merge Two Sorted Arrays in Place</a><a href="../../techniques/minimum-window-substring/">Variable Sliding Window: Minimum Window Substring →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/techniques/max-product-subarray.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'techniques/max-product-subarray';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

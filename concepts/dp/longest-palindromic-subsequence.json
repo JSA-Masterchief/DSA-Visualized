@@ -1,0 +1,23 @@
+{
+  "title": "Interval DP: Longest Palindromic Subsequence",
+  "summary": "Find the longest run of letters, in order and skipping allowed, that reads the same forwards and backwards.",
+  "level": "Advanced",
+  "tags": ["<b>O(n²)</b>", "intervals", "fill by length"],
+  "steps": [
+    "Let <b>dp[i][j]</b> be the longest palindrome inside the piece from letter i to letter j. A single letter is a palindrome of length 1, so the diagonal is all 1.",
+    "Fill the table by piece length, shortest first, so every smaller piece is ready when you need it.",
+    "If the two end letters match, they wrap the palindrome inside the piece: <b>dp[i][j] = dp[i+1][j-1] + 2</b>.",
+    "If they differ, drop one end and keep the better piece: <b>max(dp[i+1][j], dp[i][j-1])</b>. The answer is dp[0][n-1]."
+  ],
+  "when": [
+    "Longest Palindromic Subsequence (LeetCode 516)",
+    "Minimum Insertion Steps to Make a String Palindrome (LeetCode 1312)",
+    "Delete Operation for Two Strings (LeetCode 583)"
+  ],
+  "complexity": [["Time", "O(n²)"], ["Space (table)", "O(n²)"]],
+  "pitfalls": [
+    "A subsequence skips letters, so the answer is not the longest palindromic substring (which must be one unbroken run).",
+    "Fill by piece length, not left to right. dp[i+1][j-1] is a shorter piece, so it must be done first."
+  ],
+  "inputHelp": "Any word of up to 8 letters, for example BBABCBA. The table is one cell per pair of letters, so keep it short."
+}

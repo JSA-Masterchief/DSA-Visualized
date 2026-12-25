@@ -1,0 +1,25 @@
+{
+  "title": "Parent Map and BFS: All Nodes at Distance K",
+  "summary": "Find every node exactly k steps from a target node by recording each node's parent, then searching outward from the target one step at a time.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n)</b> time", "parent map", "breadth-first search"],
+  "steps": [
+    "A tree only points <b>down</b>. First record every node's <b>parent</b> in a map, so the search can also go up.",
+    "Start a breadth-first search at the <b>target</b> with distance 0.",
+    "From each node, the neighbours are its <b>left child</b>, its <b>right child</b> and its <b>parent</b>. Any neighbour not yet reached is one step further away.",
+    "The nodes first reached at distance <b>k</b> are the answer. A search that is never told to stop also gives the farthest distance, which is the time to burn the whole tree from the target.",
+    "Each node is queued once, so the search does a constant amount of work per node."
+  ],
+  "when": [
+    "All Nodes Distance K in Binary Tree (LeetCode 863), the problem this concept teaches.",
+    "Amount of Time for Binary Tree to Be Infected (LeetCode 2385), where the infection spreads outward from one node.",
+    "Burning Tree, a classic interview problem: the minutes to burn a tree from one node are the farthest distance in the search."
+  ],
+  "complexity": [["Time", "O(n)"], ["Extra space (the parent map and the queue)", "O(n)"], ["Without a parent map", "a second walk per query is needed"]],
+  "pitfalls": [
+    "Forgetting the parent as a neighbour. The search then cannot climb back up from the target, and the nodes above it are missed.",
+    "Going back to a node already reached. Without a visited check, the search bounces between a node and its parent forever.",
+    "Taking the distance from the root instead of from the target. The distance must be measured from the node the search starts at."
+  ],
+  "inputHelp": "The tree by levels, then | the target value and | k. Example: 3, 5, 1, 6, 2, 0, 8, null, null, 7, 4 | 5 | 2"
+}

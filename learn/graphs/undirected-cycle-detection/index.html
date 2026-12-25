@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cycle Detection in an Undirected Graph: animated, step by step · DSA Visualized</title><meta name="description" content="Find out whether an undirected graph contains a loop by searching outward and checking every edge that leads to a node you have already seen."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/graphs/undirected-cycle-detection/"><meta property="og:title" content="Cycle Detection in an Undirected Graph: animated, step by step · DSA Visualized"><meta property="og:description" content="Find out whether an undirected graph contains a loop by searching outward and checking every edge that leads to a node you have already seen."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/graphs/undirected-cycle-detection/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#graphs">Graphs</a> / Cycle Detection in an Undirected Graph</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Graphs · 21</div><h1>Cycle Detection in an Undirected Graph</h1><p>Find out whether an undirected graph contains a loop by searching outward and checking every edge that leads to a node you have already seen.</p>
+<div class="tags"><span class="tag"><b>O(V + E)</b></span><span class="tag">undirected graph</span><span class="tag">parent tracking</span><span class="tag">BFS or DFS</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Cycle Detection in an Undirected Graph" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Edges as A-B (undirected), separated by commas. Add | start A to pick the first search. Example: A-B, A-C, B-D, C-D is a square (a cycle). Use A-B, A-C, B-D for a tree (no cycle).</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Start a search at an unvisited node. Remember which edge each node was reached by: its <b>parent edge</b>.</li><li>Look at each edge from the node you are processing. If the other end is <b>new</b>, visit it and make this edge its parent edge.</li><li>Skip the edge you arrived by: that is the parent edge, and it is not a loop.</li><li>If the other end is <b>already visited</b> and the edge is not the parent edge, the two routes reach it: that is a <b>cycle</b>.</li><li>If every search finishes without that, the graph is a forest (no cycles).</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Redundant Connection (LeetCode 684): find the edge that makes a tree into a graph with a loop</li><li>Graph Valid Tree (LeetCode 261): a graph is a tree if it is connected and has no cycle</li><li>Checking that a network, dependency set or map has no loops before a tree algorithm is used</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Time</td><td>O(V + E)</td></tr><tr><td>Space</td><td>O(V)</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Reporting a cycle for the parent edge: every tree edge leads back to its parent, so that edge must be skipped.</li><li>Using the parent node instead of the parent edge: two parallel edges between the same pair form a cycle that a node-only check would miss.</li><li>Using this rule on a directed graph: there, an edge to a visited node is not always a cycle. Use the three-colour test instead.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../graphs/alien-dictionary/">← Topological Sort: Alien Dictionary</a><a href="../../graphs/word-ladder/">BFS on Words: Word Ladder →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/graphs/undirected-cycle-detection.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'graphs/undirected-cycle-detection';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

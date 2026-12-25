@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staircase Walk: Search a 2D Matrix II: animated, step by step · DSA Visualized</title><meta name="description" content="Find a value in a grid whose rows and columns are both sorted by walking from the top-right corner: each look throws away a whole row or a whole column."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/searching/search-2d-matrix/"><meta property="og:title" content="Staircase Walk: Search a 2D Matrix II: animated, step by step · DSA Visualized"><meta property="og:description" content="Find a value in a grid whose rows and columns are both sorted by walking from the top-right corner: each look throws away a whole row or a whole column."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/searching/search-2d-matrix/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#searching">Searching</a> / Staircase Walk: Search a 2D Matrix II</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Searching · 09</div><h1>Staircase Walk: Search a 2D Matrix II</h1><p>Find a value in a grid whose rows and columns are both sorted by walking from the top-right corner: each look throws away a whole row or a whole column.</p>
+<div class="tags"><span class="tag"><b>O(m + n)</b></span><span class="tag">sorted rows and columns</span><span class="tag">staircase walk</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Staircase Walk: Search a 2D Matrix II" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Rows separated by /, values separated by spaces, then | and the target: 1 4 7 / 2 5 8 / 3 6 9 | 5. Each row and each column must go up.</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Start at the <b>top-right</b> corner. It is the biggest value in its row and the smallest in its column, so one comparison tells you a lot.</li><li>If the corner is <b>bigger</b> than the target, its whole column (below it) is bigger too. Move one column <b>left</b>.</li><li>If the corner is <b>smaller</b> than the target, its whole row (to the left) is smaller too. Move one row <b>down</b>.</li><li>If you land on the target, you are done. If you walk off the grid, the target is not there.</li><li>Each step removes a row or a column, so the walk takes at most rows + columns steps.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Search a 2D Matrix II (LeetCode 240)</li><li>Search a 2D Matrix (LeetCode 74), where each row also starts above the last one</li><li>Finding a value in a table of sorted scores, such as a leaderboard sorted by row and column</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Best</td><td>O(1)</td></tr><tr><td>Average and worst</td><td>O(m + n)</td></tr><tr><td>Extra space</td><td>O(1)</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Starting at the top-left corner. That corner is the smallest in its row and the biggest in its column, so the walk has no way to choose a direction.</li><li>Moving diagonally. The row and column moves are what rule out a whole line at a time.</li><li>Searching every row with binary search costs O(m log n). The staircase walk is a single pass and is simpler.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../searching/peak-element/">← Binary Search on the Slope: Find Peak Element</a><a href="../../searching/median-two-sorted-arrays/">Binary Search on the Partition: Median of Two Sorted Arrays →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/searching/search-2d-matrix.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'searching/search-2d-matrix';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

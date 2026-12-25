@@ -1,0 +1,26 @@
+{
+  "title": "Prefix Hashmap: Subarray XOR Equals K",
+  "summary": "Store the XOR of every prefix in a hashmap, so each subarray XOR is found by one lookup for the earlier prefix that cancels it out.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b> average", "prefix XOR", "hashmap of counts"],
+  "steps": [
+    "Let <b>p</b> be the XOR of the first i values, with p = 0 for the empty prefix. The XOR of the values from j + 1 to i is <b>p[i] ^ p[j]</b>, because equal parts cancel.",
+    "So a subarray has XOR k exactly when <b>p[j] = p[i] ^ k</b>. For each new prefix, look for the earlier prefix that makes this true.",
+    "Keep a <b>hashmap</b> that counts each prefix value seen so far. Start it with the empty prefix (0) counted once.",
+    "For each value: update the prefix, look up <b>p ^ k</b> in the map and add its count, then store the new prefix.",
+    "The map is filled as you go, so each subarray is counted once, when its right end is reached."
+  ],
+  "when": [
+    "Subarray Sum Equals K (LeetCode 560): the same prefix-and-hashmap idea with addition instead of XOR.",
+    "Continuous Subarray Sum (LeetCode 523): store the first index of each remainder.",
+    "Maximum Size Subarray Sum Equals k (LeetCode 325): store the first index of each prefix sum, to get the longest match.",
+    "Counting subarrays whose XOR is a target, the XOR twin of the sum problem."
+  ],
+  "complexity": [["Time (average)", "O(n)"], ["Time (worst, many collisions)", "O(n²)"], ["Extra space", "O(n)"]],
+  "pitfalls": [
+    "Forgetting the empty prefix (0 counted once): without it, subarrays that start at index 0 are missed.",
+    "Look up before you store the current prefix: storing first would pair a value with itself, giving the empty subarray.",
+    "XOR is its own inverse, so p[i] ^ k is the value to look for. Looking for p[i] − k (the sum version) gives wrong answers here."
+  ],
+  "inputHelp": "Numbers, then | and K, for example 4, 2, 2, 6, 4 | 4. Values are whole numbers from 0 to 15. The answer for that example is 4."
+}

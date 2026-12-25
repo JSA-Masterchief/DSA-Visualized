@@ -1,0 +1,26 @@
+{
+  "title": "Top K with a Heap: Kth Largest Element",
+  "summary": "Find the k-th largest value in a list by keeping only the k largest values seen so far in a small min-heap.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n log k)</b>", "min-heap of size k", "top-k pattern"],
+  "steps": [
+    "Keep a <b>min-heap</b> that holds at most k values. Its root is the <b>smallest</b> value in it.",
+    "For each new value, if the heap has room, <b>add</b> it at the end and float it up.",
+    "If the heap is full and the new value is <b>bigger than the root</b>, replace the root with it and sink it down. The old root is no longer in the top k.",
+    "If the new value is not bigger than the root, <b>skip</b> it. It cannot be among the k largest.",
+    "At the end the root is the <b>k-th largest</b>, because the k values in the heap are all at least as big as it."
+  ],
+  "when": [
+    "Kth Largest Element in an Array (LeetCode 215)",
+    "Kth Largest Element in a Stream (LeetCode 703)",
+    "K Closest Points to the Origin (LeetCode 973)",
+    "Last Stone Weight (LeetCode 1046)"
+  ],
+  "complexity": [["Time", "O(n log k)"], ["Extra space", "O(k)"]],
+  "pitfalls": [
+    "Using a max-heap is the common mistake: it keeps the wrong end. The heap of the k largest must be a min-heap, so its root is the boundary.",
+    "Keeping every value and sorting costs O(n log n). The size-k heap is the reason this is faster when k is small.",
+    "The root is only the answer once the heap is full. With fewer than k values read, there is no k-th largest yet."
+  ],
+  "inputHelp": "Numbers separated by commas, then | k and the rank you want. Example: 3, 2, 1, 5, 6, 4 | k 2 (the 2nd largest is 5)."
+}

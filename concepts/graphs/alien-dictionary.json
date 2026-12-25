@@ -1,0 +1,26 @@
+{
+  "title": "Topological Sort: Alien Dictionary",
+  "summary": "Recover the letter order of an unknown alphabet from a sorted dictionary, by turning neighbouring words into arrows between letters and sorting them.",
+  "level": "Advanced",
+  "tags": ["<b>O(C + N × L)</b>", "topological sort", "graph from data", "letters as nodes"],
+  "steps": [
+    "Compare each pair of <b>neighbouring words</b>. The first position where they differ gives one fact: the letter of the earlier word comes before the letter of the later word.",
+    "Each fact is an <b>arrow</b> between two letters. Add each arrow once.",
+    "A longer word that comes before its own prefix (such as abc before ab) breaks the rules: stop and report no order.",
+    "Topologically sort the letters (Kahn's algorithm). The order you get is one valid alphabet.",
+    "If some letters never reach in-degree 0, they form a cycle of arrows, and no alphabet fits the dictionary."
+  ],
+  "when": [
+    "Alien Dictionary (LeetCode 269), the classic version of this problem",
+    "Sequence Reconstruction (LeetCode 444), where an order is rebuilt from pairs",
+    "Course Schedule II (LeetCode 210) and Parallel Courses (LeetCode 1136): the same sort, with courses instead of letters",
+    "Build order and dependency problems in software: which file or module must come first"
+  ],
+  "complexity": [["Time", "O(C + N × L): read every pair of words, then sort the C letters and their arrows"], ["Space", "O(C) for the letters and arrows, where C is the number of distinct letters"]],
+  "pitfalls": [
+    "Comparing every pair of letters in each word: only the first differing position of neighbouring words gives an arrow.",
+    "Forgetting the prefix rule: when one word is the prefix of the next, the longer word cannot come first.",
+    "Trusting the output without checking for a cycle: if fewer letters are placed than exist, the answer is empty."
+  ],
+  "inputHelp": "The words in dictionary order, separated by spaces, using lowercase letters. Example: wrt wrf er ett rftt. The answer is the letter order, or empty if the words contradict each other."
+}

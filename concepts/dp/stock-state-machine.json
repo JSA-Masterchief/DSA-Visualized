@@ -1,0 +1,24 @@
+{
+  "title": "State Machine DP: Buy and Sell Stock with Cooldown",
+  "summary": "Pick the best days to buy and sell one stock, where after each sale you must wait one day before buying again.",
+  "level": "Advanced",
+  "tags": ["<b>O(n)</b>", "states per day", "cooldown"],
+  "steps": [
+    "Each day you are in one of three states: <b>holding</b> a stock, <b>just sold</b> (tomorrow is a cooldown day), or <b>resting</b> with no stock and free to buy.",
+    "Holding today: keep yesterday's stock, or <b>buy from resting</b> today, which costs today's price.",
+    "Just sold today: you were holding yesterday, and you sell at today's price.",
+    "Resting today: stay resting, or <b>cool down</b> from yesterday's sale. Keep the larger value in each state.",
+    "The answer is the better of <b>just sold</b> and <b>resting</b> on the last day. Trace back to read off the buys and sells."
+  ],
+  "when": [
+    "Best Time to Buy and Sell Stock with Cooldown (LeetCode 309)",
+    "Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)",
+    "Best Time to Buy and Sell Stock III (LeetCode 123), where the state also counts transactions"
+  ],
+  "complexity": [["Time", "O(n)"], ["Space (table)", "O(n)"], ["Space (three values)", "O(1)"]],
+  "pitfalls": [
+    "A buy must come from resting, not from just sold. Buying on the day after a sale breaks the cooldown rule.",
+    "Only the best of the last two states counts at the end: holding a stock on the last day is not a profit until you sell it."
+  ],
+  "inputHelp": "The price each day, separated by commas, for example 1, 2, 3, 0, 2. Use 1 to 9 days, with prices from 0 to 9."
+}

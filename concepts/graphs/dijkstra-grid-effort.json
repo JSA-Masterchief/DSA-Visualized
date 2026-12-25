@@ -1,0 +1,25 @@
+{
+  "title": "Dijkstra on a Grid: Path With Minimum Effort",
+  "summary": "Cross a grid of heights with the smallest biggest jump: Dijkstra where a path costs the largest step on it, not the sum.",
+  "level": "Advanced",
+  "tags": ["<b>O(R × C log(R × C))</b>", "minimax path", "priority queue", "grids"],
+  "steps": [
+    "The <b>effort</b> of a path is the biggest height jump between two neighbouring cells on it. Start at the top-left with effort 0.",
+    "Take the cell with the <b>smallest effort</b> from the queue. Its effort is final, because no other path can give it less.",
+    "For each neighbour, the new effort is the <b>max</b> of the current effort and this step's jump. Not the sum: a path only gets as hard as its hardest step.",
+    "If that is better than what the neighbour already has, record it and add the neighbour to the queue.",
+    "When the bottom-right cell is taken from the queue, its effort is the answer. Follow the parent links back to get the path."
+  ],
+  "when": [
+    "Path With Minimum Effort (LeetCode 1631): this exact problem.",
+    "Swim in Rising Water (LeetCode 778): wait for the water to rise to the level of the lowest cell that keeps a route open.",
+    "Trapping Rain Water II (LeetCode 407): a priority queue opened from the border, the same max-of-path idea.",
+    "Routing for the lowest tallest obstacle, such as the steepest hill to cross on a map."
+  ],
+  "complexity": [["Time", "O(R × C log(R × C))"], ["Space", "O(R × C)"]],
+  "pitfalls": [
+    "Adding the steps together. A path of small steps can have a huge total but a tiny effort, and the effort is what counts.",
+    "Using the minimum step instead of the maximum. The effort of a path is set by its hardest jump."
+  ],
+  "inputHelp": "Rows of heights separated by /, with spaces or commas between the numbers. Example: 1 2 2 / 3 8 2 / 5 3 5. Every row needs the same length, and the grid must be at least 2 x 2."
+}

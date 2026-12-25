@@ -1,0 +1,25 @@
+{
+  "title": "Inorder Counter: Kth Smallest in a BST (LeetCode 230)",
+  "summary": "Walk the tree in order, which visits the keys from smallest to largest, count the keys as you go, and stop at the k-th one.",
+  "level": "Intermediate",
+  "tags": ["<b>O(h + k)</b> per query", "inorder", "early stop"],
+  "steps": [
+    "An <b>inorder</b> walk visits the left side, then the node, then the right side. In a BST that visits the keys in <b>increasing order</b>.",
+    "Keep a <b>counter</b> of the keys visited so far. Each visit adds one.",
+    "When the counter reaches k, the node just visited is the answer. Stop there: nothing after it is needed.",
+    "The call stack holds the nodes whose left side is still being walked. The stack is never deeper than the height of the tree."
+  ],
+  "when": [
+    "Kth Smallest Element in a BST (LeetCode 230)",
+    "Minimum Absolute Difference in BST (LeetCode 530), which compares neighbours in order",
+    "Kth Largest Element in a BST, the same walk on the right side first",
+    "Ranking queries on an ordered index, such as the 10th cheapest item in a catalogue"
+  ],
+  "complexity": [["Query (balanced tree)", "O(log n + k)"], ["Query (worst, a line of keys)", "O(n)"], ["Extra space", "O(h), the call stack"]],
+  "pitfalls": [
+    "Walking the whole tree and then picking the k-th item. The early stop is the point of the counter.",
+    "Counting a node before its left side is done. Inorder means left first, then the node.",
+    "Using k as zero-based. The first key in order is number 1."
+  ],
+  "inputHelp": "The keys, then | k and the rank: 50, 30, 70, 20, 40 | k 2"
+}

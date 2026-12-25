@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Pointers Elimination: Find the Celebrity: animated, step by step · DSA Visualized</title><meta name="description" content="Find the one person everybody knows and who knows nobody, by asking questions that rule out one person at a time from two ends, then checking the last candidate."><link rel="canonical" href="https://jsa-masterchief.github.io/DSA-Visualized/learn/linear/celebrity-problem/"><meta property="og:title" content="Two Pointers Elimination: Find the Celebrity: animated, step by step · DSA Visualized"><meta property="og:description" content="Find the one person everybody knows and who knows nobody, by asking questions that rule out one person at a time from two ends, then checking the last candidate."><meta property="og:url" content="https://jsa-masterchief.github.io/DSA-Visualized/learn/linear/celebrity-problem/"><meta name="theme-color" content="#09090b"><link rel="icon" href="../../../engine/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../engine/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M10.8 7.1 7.2 14.9M13.2 7.1l3.6 7.8"/></svg>DSA Visualized</a><nav><a href="../../../#course">Course</a><a class="prog-pill" href="../../../#course" title="Your progress"><i><b></b></i><span class="prog-n">0 / 218</span></a><a href="https://github.com/JSA-Masterchief/DSA-Visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../../">Course</a> / <a href="../../../#linear">Linked lists, stacks and queues</a> / Two Pointers Elimination: Find the Celebrity</div>
+<div class="c-head"><div><div class="eyebrow"><b>●</b> Linked lists, stacks and queues · 28</div><h1>Two Pointers Elimination: Find the Celebrity</h1><p>Find the one person everybody knows and who knows nobody, by asking questions that rule out one person at a time from two ends, then checking the last candidate.</p>
+<div class="tags"><span class="tag"><b>O(n)</b> questions</span><span class="tag">two pointers</span><span class="tag">elimination</span><span class="tag">candidate and check</span></div></div></div>
+<div class="lab lab-root" tabindex="-1">
+<div class="card stage-card"><div class="stage"><svg role="img" aria-label="Animation of Two Pointers Elimination: Find the Celebrity" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="caption" aria-live="polite"></div>
+<div class="controls"><button class="cbtn first" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+<button class="cbtn prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M17 5v14L7 12z"/></svg></button>
+<button class="cbtn play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class="cbtn next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M7 5v14l10-7z"/></svg></button>
+<button class="cbtn last" type="button" aria-label="Jump to the end"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+<input class="scrub" type="range" min="0" max="0" value="0" aria-label="Step"><span class="count"></span>
+<select class="speed" aria-label="Speed"></select></div>
+<div class="legend"></div></div>
+<div class="side">
+<div class="card code-card"><div class="code-top"><h2>Code</h2><div class="code-tabs" role="group" aria-label="Language"></div></div><pre class="code-body"></pre></div>
+<div class="card vars-card"><h2>Variables</h2><div class="vars"></div></div>
+<div class="card input-card"><h2>Try your own</h2>
+<form class="input-form"><input class="input-text" aria-label="Input" spellcheck="false"><button class="ibtn primary" type="submit">Run</button></form>
+<div class="input-row"><button class="ibtn random" type="button">Random</button><label>size <input class="size" type="range"><span class="size-v"></span></label><select class="presets" aria-label="Examples"></select></div>
+<p class="input-help">Rows of the knows grid separated by /. Row i, column j is 1 when person i knows person j, so 0 1 / 0 0 means person 0 knows person 1. The diagonal is ignored. Example: 0 0 1 0 / 0 0 1 0 / 0 0 0 0 / 0 0 1 0.</p><p class="input-err" hidden></p></div>
+</div></div>
+<div class="learn">
+<section class="card"><h2>How it works</h2><ol><li>Put one candidate at each end of the list: A at the start, B at the end.</li><li>Ask whether A knows B. If <b>yes</b>, A knows someone, so A cannot be the celebrity. Move A on.</li><li>If <b>no</b>, B is not known by A, so B cannot be the celebrity. Move B back.</li><li>Each question rules out one person. When A and B meet, that is the only candidate left.</li><li>Check the candidate: nobody in its row should be known, and everybody in its column should know it.</li></ol><h2 style="margin-top:22px">When to use it</h2><ul><li>Find the Celebrity (LeetCode 277): the problem this concept is built on.</li><li>Find the Town Judge (LeetCode 997): the same check, on a trust list.</li><li>Container With Most Water (LeetCode 11): two pointers from both ends, moving the one that cannot help.</li></ul></section>
+<section class="card"><h2>Cost</h2><table class="cx"><thead><tr><th>Case</th><th>Time / space</th></tr></thead><tbody><tr><td>Best</td><td>O(n) questions</td></tr><tr><td>Average</td><td>O(n) questions</td></tr><tr><td>Worst</td><td>O(n) questions: about 3n with the check</td></tr><tr><td>Extra space</td><td>O(1)</td></tr></tbody></table>
+<h2 style="margin-top:22px">Watch out for</h2><ul><li>Forgetting the check. The elimination always leaves one candidate, but that candidate may not be a celebrity.</li><li>Moving the wrong pointer. If A knows B, move A. If A does not know B, move B.</li><li>Counting the diagonal. A person does not ask about themselves, so skip row i, column i in the check.</li></ul></section>
+</div>
+<div class="card complete"><button class="done-btn" type="button" aria-pressed="false">Mark as complete</button><div class="pn"><a href="../../linear/stock-span/">← Monotonic Stack: Online Stock Span</a><a href="../../linear/maximal-rectangle/">Monotonic Stack: Maximal Rectangle →</a></div></div>
+</main><footer><div class="wrap"><span>DSA Visualized · every animation runs the real algorithm in your browser · code MIT</span><a href="https://github.com/JSA-Masterchief/DSA-Visualized">Source on GitHub</a></div></footer>
+<script type="module">
+import { mount } from '../../../engine/player.js';
+import concept from '../../../concepts/linear/celebrity-problem.js';
+mount(document.querySelector('.lab-root'), concept);
+const b = document.querySelector('.done-btn'), key = 'linear/celebrity-problem';
+let d = {}; try { d = JSON.parse(localStorage.getItem('dsa-done') || '{}'); } catch {}
+const paint = () => { b.setAttribute('aria-pressed', String(!!d[key])); b.textContent = d[key] ? '✓ Completed' : 'Mark as complete'; };
+paint();
+b.onclick = () => { d[key] = !d[key]; try { localStorage.setItem('dsa-done', JSON.stringify(d)); } catch {} paint(); location.reload(); };
+</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('dsa-done')||'{}')}catch{}
+const n=Object.keys(d).filter(k=>d[k]).length,t=218;
+document.querySelectorAll('.prog-n').forEach(e=>e.textContent=n+' / '+t);
+document.querySelectorAll('.prog-pill i b,.big-prog .track b').forEach(e=>e.style.setProperty('--p',(n/t*100)+'%'));
+document.querySelectorAll('.big-prog span').forEach(e=>e.textContent=n+' of '+t+' concepts done');
+document.querySelectorAll('[data-cid]').forEach(e=>e.classList.toggle('is-done',!!d[e.dataset.cid]));})();
+</script></body></html>

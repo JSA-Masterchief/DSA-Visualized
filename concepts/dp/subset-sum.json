@@ -1,0 +1,23 @@
+{
+  "title": "Boolean DP: Subset Sum",
+  "summary": "Decide whether some of the numbers can add up exactly to a target, using each number at most once.",
+  "level": "Intermediate",
+  "tags": ["<b>O(n × target)</b>", "yes or no table", "pick or skip"],
+  "steps": [
+    "Make a table: one row per number (plus an empty row), one column per sum from 0 to the target. Each cell is <b>T</b> if that sum can be made, <b>F</b> if not.",
+    "The empty row has only one T: the sum 0, made from nothing.",
+    "For each cell, the sum is reachable if it is reachable <b>without</b> the number (copy the cell above), or <b>with</b> it (look at the cell above, the sum minus the number steps to the left).",
+    "The answer is the bottom-right cell. <b>Trace back</b> from it: when the cell above is F, that number must have been used."
+  ],
+  "when": [
+    "Partition Equal Subset Sum (LeetCode 416)",
+    "Target Sum (LeetCode 494), where the table counts the ways instead of testing yes or no",
+    "Last Stone Weight II (LeetCode 1049)"
+  ],
+  "complexity": [["Time", "O(n × target)"], ["Space (table)", "O(n × target)"], ["Space (one row)", "O(target), looping the sums downward"]],
+  "pitfalls": [
+    "Each number may be used once. If you loop the sums upward in a one-row version, a number gets reused, which is the unbounded case.",
+    "A sum above the target never helps, so the table stops at the target. Numbers larger than the sum are copied straight down."
+  ],
+  "inputHelp": "The numbers, then | and the target, for example 3, 34, 4, 12, 5, 2 | 9. Up to 6 numbers, and a target from 1 to 12."
+}
