@@ -167,8 +167,10 @@ function merge(a, b) {
     }
 
     const result = yield* sort(N[0].id, 0);
-    yield frame('merge', `Sorted: ${show(walk(result))}. Merge sort needed ${N.length} nodes split into pieces and merged back.`,
+    const fin = frame('merge', `Sorted: ${show(walk(result))}. Merge sort needed ${N.length} nodes split into pieces and merged back.`,
       [walk(result)], { mark: { done: walk(result) } });
+    fin.slots = Object.fromEntries(walk(result).map((id, i) => [id, i]));   // lay the finished list out in its new order
+    yield fin;
   },
   test(arr, frames) {
     const want = [...arr].sort((a, b) => a - b);

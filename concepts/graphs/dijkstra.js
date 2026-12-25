@@ -85,9 +85,10 @@ function dijkstra(adj, src) {
       if (cur) node[cur] = 'cur';
       if (relax) edge[`${relax[0]}-${relax[1]}`] = relax[2] ? 'relax' : 'bad';
       const sorted = [...pq].sort((a, b) => a[0] - b[0] || String(a[1]).localeCompare(String(b[1])));
+      const old = (d, v) => settled.has(v) || d > dist[v], head = sorted.find(([d, v]) => !old(d, v));
       return {
         at, say, node, edge, label: Object.fromEntries(g.nodes.map(n => [n.id, fmt(dist[n.id])])),
-        lists: [{ title: 'priority queue (smallest first)', items: sorted.map(([d, v], k) => ({ id: `${v}@${d}`, label: `${v}:${d}`, cls: k === 0 ? 'cur' : stale === `${v}@${d}` ? 'dim' : '' })) }],
+        lists: [{ title: 'priority queue (smallest first)', items: sorted.map(([d, v]) => ({ id: `${v}@${d}`, label: `${v}:${d}`, cls: old(d, v) ? 'dim' : head && head[0] === d && head[1] === v ? 'cur' : '' })) }],
         vars: { u: cur ?? '-', settled: settled.size, queue: pq.length },
       };
     };

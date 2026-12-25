@@ -91,7 +91,7 @@ function generateParenthesis(n) {
         at, say,
         nodes: nodes.map(x => ({ id: x.id, label: x.label, children: [...x.children] })),
         root: root.id,
-        note: Object.fromEntries(nodes.map(x => [x.id, `open ${x.o} · close ${x.c}`])),
+        note: Object.fromEntries(nodes.map(x => [x.id, `(${x.o} )${x.c}`])),
         mark: { cur: pathIds.slice(), visited: [...finished].filter(id => !done.has(id)), done: [...done] },
         edge: Object.fromEntries(nodes.flatMap(x => x.children.map(c => [`${x.id}-${c}`, pathIds.includes(c) ? 'cur' : 'tree']))),
         elabel: { ...elabel },

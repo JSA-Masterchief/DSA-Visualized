@@ -22,8 +22,8 @@ export function bars(f, ctx) {
     out.push({ key: 'range', type: 'rect', x: x(lo) - 6, y: -H - 34, w: x(hi) - x(lo) + BW + 12, h: H + 58, rx: 12, cls: 'range', layer: 'back' });
   }
   for (const s of f.split || []) out.push({ key: 'split:' + s, type: 'line', x1: x(s) - GAP / 2, y1: -H - 20, x2: x(s) - GAP / 2, y2: 16, cls: 'split', layer: 'back' });
-  const bar = (b, xx, base, key) => {
-    const h = Math.max(6, (Math.abs(b.v) / ctx.max) * H), c = m.get(String(b.id)) || '';
+  const bar = (b, xx, base, hmax = H) => {
+    const h = Math.max(6, (Math.abs(b.v) / ctx.max) * hmax), c = m.get(String(b.id)) || '';
     out.push({ key: 'b:' + b.id, type: 'rect', x: xx, y: base - h, w: BW, h, rx: 7, cls: 'bar ' + c, layer: 'node' });
     out.push({ key: 'v:' + b.id, type: 'text', x: xx + BW / 2, y: base - h - 13, text: b.v, size: 14, cls: 'bar-v ' + c, layer: 'label' });
   };
@@ -39,10 +39,11 @@ export function bars(f, ctx) {
   out.push(...pointers(f.ptr, i => x(i) + BW / 2, 38));
   let below = 90;
   if (f.aux) {
-    const base = H + 150;
+    // a shorter second row right under the main one (indexes and pointers end near y 60), so the stage keeps its scale
+    const HA = H * 0.5, base = 84 + HA;
     for (let i = 0; i < n; i++) out.push({ key: 'slot:' + i, type: 'rect', x: x(i), y: base - 4, w: BW, h: 4, rx: 2, cls: 'slot', layer: 'back' });
     out.push({ key: 'auxlbl', type: 'text', x: -14, y: base - 30, text: f.auxLabel || 'buffer', size: 12, anchor: 'end', cls: 'row-title', layer: 'label' });
-    for (const b of f.aux) if (!isHole(b)) bar(b, x(b.slot), base);
+    for (const b of f.aux) if (!isHole(b)) bar(b, x(b.slot), base, HA);
     below = base + 40;
   }
   out.push(...extras(f, 0, below));

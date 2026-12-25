@@ -76,7 +76,7 @@ function longestPalindrome(s) {
       if (i !== null && r - 1 >= 0) ptr.right = r - 1;
       return {
         at, say, text: t, pat: null, shift: 0, tmark, pmark: {}, ptr,
-        arr: { label: 'radius', vals: p.map((v, k) => (i === null || k <= i ? v : null)), mark: { done: range(n).filter(k => i === null || k < i), cur: i === null ? [] : [i] } },
+        arr: { label: 'radius', vals: p.map((v, k) => (i === null ? (answer == null ? null : v) : k <= i ? v : null)), mark: { done: range(n).filter(k => (i === null ? answer != null : k < i)), cur: i === null ? [] : [i] } },
         vars: { centre: i ?? '-', radius: i === null ? '-' : p[i], 'right edge': r - 1, best: p[bestI], answer: answer ?? '-' },
       };
     };

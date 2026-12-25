@@ -81,6 +81,7 @@ function prim(adj, start) {
     };
     const order = () => cand.sort((x, y) => x.w - y.w || key(x).localeCompare(key(y)));
     const f = (at, say, { cur, edgeCur, rejected } = {}) => {
+      const shown = edgeCur ? [edgeCur, ...cand] : cand;
       const node = {}, edge = {};
       for (const v of inTree) node[v] = 'done';
       if (cur) node[cur] = 'cur';
@@ -89,7 +90,7 @@ function prim(adj, start) {
       if (rejected) edge[key(rejected)] = 'bad';
       return {
         at, say, node, edge,
-        lists: [{ title: 'priority queue: candidate edges (cheapest first)', items: cand.map((e, k) => ({ id: key(e), label: `${e.u}-${e.v} ${e.w}`, cls: k === 0 ? 'cur' : '' })) }],
+        lists: [{ title: 'priority queue: candidate edges (cheapest first)', items: shown.map((e, k) => ({ id: key(e), label: `${e.u}-${e.v} ${e.w}`, cls: edgeCur && k === 0 ? (rejected ? 'bad' : 'cur') : '' })) }],
         vars: { inTree: inTree.size, weight: total },
         chosen: chosen.map(e => [e.u, e.v, e.w]),
       };

@@ -191,6 +191,9 @@ export function mount(root, concept) {
   drawCode();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   load(value, false);
+  // ?step=N (or ?step=last) opens paused on that step: handy for sharing a moment, and for visual review
+  const want = new URLSearchParams(location.search).get('step');
+  if (want) { show(want === 'last' ? frames.length - 1 : (parseInt(want, 10) || 1) - 1, false); return { load, show }; }
   // start playing once the stage is on screen (not while the visitor is reading something else)
   if (!reduce) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setPlaying(true); o.disconnect(); } }, { threshold: 0.4 }).observe(svg);
   return { load, show };

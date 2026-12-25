@@ -112,8 +112,8 @@ class Fenwick {
       cells: bit.map((v, k) => (k === 0 ? null : v)),
       mark: { cur: o.cur || [], cmp: o.cmp || [], done: o.done || [] },
       ptr: o.ptr || {},
-      note: o.note,
-      rows: [{ label: 'a', cells: [null, ...A], mark: { cur: o.aCur || [] } }],
+      note: o.note ? 'top row is bit: ' + o.note : 'top row is bit, the Fenwick array; bottom row is a, the plain values',
+      rows: [{ label: 'a (values)', cells: [null, ...A], mark: { cur: o.aCur || [] } }],
       vars: { ...o.vars },
       ...(o.answer ? { answer: o.answer } : {}),
     });

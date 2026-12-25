@@ -4,6 +4,8 @@
 // enforces the limit, even when a longer route with more stops is cheaper.
 const layout = ids => {
   const n = ids.length, R = 150 + n * 8;
+  // four cities on a regular diamond put the labels of both diagonals at the same point: use a lopsided quad
+  if (n === 4) return ids.map((id, i) => ({ id, x: [0, 180, 120, -180][i], y: [-150, -40, 170, 20][i] }));
   return ids.map((id, i) => ({ id, x: Math.round(R * Math.cos(2 * Math.PI * i / n - Math.PI / 2)), y: Math.round(R * Math.sin(2 * Math.PI * i / n - Math.PI / 2)) }));
 };
 // edges: [from, to, price]; the cities are the names in the flights, in the order they first appear

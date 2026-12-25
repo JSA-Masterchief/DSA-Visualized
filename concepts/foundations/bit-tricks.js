@@ -102,7 +102,7 @@ function lowestBit(x) {
     const pow = isPow ? 'yes' : 'no';
     const powText = isPow ? `${x0} is a power of two.` : x0 === 0 ? '0 is not a power of two: the check needs x ≠ 0.' : `${x0} is not a power of two.`;
     yield frame(['end'], `Done: ${count} set bit${count === 1 ? '' : 's'} in ${x0}. ${powText}`,
-      0, 0, 0, { count, vars: { x: x0, 'power of 2': pow } });
+      x0, 0, 0, { count, mark: { done: bitsOf(x0).map((b, c) => b ? `0,${c}` : null).filter(Boolean) }, vars: { x: x0, 'power of 2': pow } });
   },
   test(x0, frames) {
     const want = [...x0.toString(2)].filter(c => c === '1').length;

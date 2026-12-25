@@ -150,7 +150,7 @@ function topKFrequent(nums, k) {
         mark,
         arr: { label: 'counts', cells: h.map(x => x.c), mark: am },
         table: { cols: order.map(u => ({ id: 'c' + u, label: String(u) })), rows: [{ id: 'n', label: 'count', cells, cls: tcls }] },
-        vars: { k, distinct: order.length, heap: h.length, root: h.length ? h[0].c : '-', ...vars },
+        vars: { nums: nums.join(' '), k, distinct: order.length, heap: h.length, root: h.length ? h[0].c : '-', ...vars },
       };
     };
     yield snap('read', `Step 1: count how often each value appears. Step 2: keep the ${k} most frequent in a min-heap, keyed by count.`);

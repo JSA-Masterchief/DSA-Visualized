@@ -72,13 +72,14 @@ function longestConsecutive(nums) {
     const status = new Map();          // value -> chip class once it is settled: 'dim' or 'done'
     const idxOf = v => nums.indexOf(v);
     let best = 0, bestRun = [], run = [];
+    let showDone = [];
     const frame = (at, say, { cur = null, vars = {} } = {}) => {
       const idx = cur === null ? null : idxOf(cur);
       return {
         at, say,
         cells: nums.slice(),
         ptr: idx === null ? {} : { i: idx },
-        mark: { cur: idx === null ? [] : [idx] },
+        mark: { cur: idx === null ? [] : [idx], done: showDone.map(idxOf) },
         lists: [
           { title: 'hash set (each value once)', items: vals.map(v => ({ id: v, label: String(v), cls: v === cur ? 'cur' : (status.get(v) || '') })) },
           { title: 'run being counted (upward from its start)', items: run.map(v => ({ id: v, label: String(v), cls: 'frontier' })) },
@@ -89,7 +90,7 @@ function longestConsecutive(nums) {
     yield frame(['init'], `Put the ${vals.length} distinct number${vals.length > 1 ? 's' : ''} in a hash set. Now "is x + 1 here?" takes one step.`);
     for (const x of vals) {
       if (vals.includes(x - 1)) {
-        status.set(x, 'dim');
+        if (status.get(x) !== 'done') status.set(x, 'dim');
         yield frame(['check', 'skip'], `${x - 1} is in the set, so ${x} is inside a run that starts lower. Skip it.`, { cur: x });
         continue;
       }
@@ -107,6 +108,7 @@ function longestConsecutive(nums) {
       for (const v of run) status.set(v, 'done');
       run = [];
     }
+    run = [...bestRun]; showDone = bestRun;
     yield frame(['end'], `Longest run: ${best}${bestRun.length ? ` (${bestRun.join(', ')})` : ''}. Each number was counted at most twice.`);
   },
   test(nums, frames) {

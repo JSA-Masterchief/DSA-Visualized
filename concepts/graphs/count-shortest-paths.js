@@ -3,8 +3,8 @@
 // before it). A route of exactly the same length adds its count to the total. With positive weights a settled city's
 // count is final, because every route into it comes from a city that was settled earlier.
 const G = {
-  nodes: [{ id: 'A', x: 0, y: 160 }, { id: 'B', x: 150, y: 60 }, { id: 'C', x: 300, y: 20 }, { id: 'D', x: 260, y: 200 },
-    { id: 'E', x: 120, y: 330 }, { id: 'F', x: 400, y: 140 }, { id: 'G', x: 520, y: 260 }],
+  nodes: [{ id: 'A', x: 0, y: 160 }, { id: 'B', x: 150, y: 60 }, { id: 'C', x: 300, y: 20 }, { id: 'D', x: 260, y: 120 },
+    { id: 'E', x: 120, y: 330 }, { id: 'F', x: 410, y: 80 }, { id: 'G', x: 520, y: 260 }],
   edges: [['A', 'G', 7], ['A', 'B', 2], ['B', 'C', 3], ['B', 'D', 3], ['G', 'D', 3], ['D', 'F', 1], ['G', 'F', 1], ['C', 'F', 1], ['A', 'E', 5], ['E', 'G', 2]],
   directed: false, start: 'A',
 };

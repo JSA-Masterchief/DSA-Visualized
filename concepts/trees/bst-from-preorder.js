@@ -117,7 +117,7 @@ function bstFromPreorder(pre) {
       const note = {};
       for (const [id, x] of N) if (x.bound !== Infinity) note[id] = '< ' + x.bound;
       return {
-        at, say, root,
+        at, say, root, orphans: true,
         nodes: [...N].map(([id, x]) => ({ id, label: x.key, left: x.left, right: x.right })),
         note,
         mark: { cur: o.cur ? [o.cur] : [] },

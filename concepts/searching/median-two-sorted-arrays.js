@@ -115,7 +115,7 @@ function findMedian(A, B) {
     const [A, B] = X.length <= Y.length ? [X, Y] : [Y, X];
     const m = A.length, n = B.length, half = (m + n + 1) >> 1;
     let lo = 0, hi = m, looks = 0;
-    const frame = (at, say, { i = null, j = null, vars = {} } = {}) => {
+    const frame = (at, say, { i = null, j = null, vars = {}, doneA = [], doneB = [] } = {}) => {
       const cmpA = [], cmpB = [];
       if (i !== null) {
         if (i - 1 >= 0) cmpA.push(i - 1);
@@ -128,9 +128,9 @@ function findMedian(A, B) {
       return {
         at, say, cells: A,
         note: `A is the shorter list. The left side must hold ${half} values.`,
-        mark: { frontier: leftA, cmp: cmpA },
+        mark: { frontier: leftA.filter(k => !doneA.includes(k)), cmp: cmpA.filter(k => !doneA.includes(k)), done: doneA },
         ptr: i === null ? { lo, hi } : { lo, mid: i, hi },
-        rows: [{ label: 'B (longer)', cells: B, mark: { frontier: leftB, cmp: cmpB }, ptr: i === null ? {} : { mid: j } }],
+        rows: [{ label: 'B (longer)', cells: B, mark: { frontier: leftB.filter(k => !doneB.includes(k)), cmp: cmpB.filter(k => !doneB.includes(k)), done: doneB }, ptr: i === null ? {} : { mid: j } }],
         vars: { looks, i: i ?? '-', j: j ?? '-', ...vars },
       };
     };
@@ -144,14 +144,18 @@ function findMedian(A, B) {
       yield frame('cut', `Try cut i = ${i} in A. B is cut at j = ${half} − ${i} = ${j}, so both left sides hold ${half} values.`, { i, j, vars: vals });
       if (aL <= bR && bL <= aR) {
         const left = Math.max(aL, bL), right = Math.min(aR, bR);
+        // the values that make up the median: the biggest on the left (and the smallest on the right when the total is even)
+        const doneA = [], doneB = [];
+        if (aL === left && i > 0) doneA.push(i - 1); else if (j > 0) doneB.push(j - 1);
+        if (!((m + n) % 2)) { if (aR === right && i < m) doneA.push(i); else if (j < n) doneB.push(j); }
         if ((m + n) % 2) {
           yield frame(['fits', 'odd'], `${show(aL)} ≤ ${show(bR)} and ${show(bL)} ≤ ${show(aR)}: every left value is at most every right value. Total ${m + n} is odd, so the median is the biggest value on the left: ${left}.`,
-            { i, j, vars: { ...vals, median: left } });
+            { i, j, doneA, doneB, vars: { ...vals, median: left } });
           return;
         }
         const med = (left + right) / 2;
         yield frame(['fits', 'even'], `The cut is right. Total ${m + n} is even, so average the biggest value on the left (${left}) and the smallest on the right (${right}): ${med}.`,
-          { i, j, vars: { ...vals, median: med } });
+          { i, j, doneA, doneB, vars: { ...vals, median: med } });
         return;
       }
       if (aL > bR) {

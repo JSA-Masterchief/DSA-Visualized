@@ -81,7 +81,7 @@ function trap(h) {
       bars: h.map((v, i) => ({ id: i, v })),
       aux: water.flatMap((w, i) => (w === null ? [] : [{ id: 'w' + i, v: w, slot: i }])),
       auxLabel: 'water held',
-      mark: { visited: water.flatMap((w, i) => (w === null ? [] : [i])), cur, cmp },
+      mark: { visited: water.flatMap((w, i) => (w === null || cur.includes(i) || cmp.includes(i) ? [] : [i])), cur, cmp: cmp.filter(i => !cur.includes(i)) },
       ptr: { left, right },
       note: `left wall ${leftMax} · right wall ${rightMax} · water ${total}`,
       vars: { left, right, leftMax, rightMax, total, ...vars },

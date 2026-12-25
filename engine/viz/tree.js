@@ -42,6 +42,17 @@ function layout(f) {
     }
     cursor += 0.6;
   }
+  // f.orphans: also draw nodes built but not yet linked to a root (recursion links a child only when its call returns)
+  if (f.orphans) for (const n of f.nodes) if (!pos.has(n.id) && !f.nodes.some(p => kids(p).includes(n.id))) {
+    cursor += 0.4;
+    const walk = (id, d) => {
+      const m = by.get(id); if (!m) return;
+      if (m.left !== undefined && m.left !== null) walk(m.left, d + 1);
+      pos.set(id, { x: cursor++ * DXL, y: (d + 1) * DY });
+      if (m.right !== undefined && m.right !== null) walk(m.right, d + 1);
+    };
+    walk(n.id, 0);
+  }
   return { pos, by, kids, roots };
 }
 
@@ -83,7 +94,7 @@ export function tree(f) {
   }
   const xs = [...pos.values()].map(p => p.x), ys = [...pos.values()].map(p => p.y);
   const minX = xs.length ? Math.min(...xs) : 0, maxX = xs.length ? Math.max(...xs) : 0, maxY = ys.length ? Math.max(...ys) : 0;
-  let y = maxY + R + 50;
+  let y = maxY + R + 50, right = maxX;
   if (f.arr) {
     const am = marksOf(f.arr.mark), W = 46;
     const x0 = (minX + maxX) / 2 - (f.arr.cells.length * (W + 4)) / 2;
@@ -94,16 +105,19 @@ export function tree(f) {
       out.push({ key: 'av:' + i, type: 'text', x: x0 + i * (W + 4) + W / 2, y: y + W / 2, text: v ?? '', size: 15, cls: 'cell-v ' + c, layer: 'label' });
       out.push({ key: 'ai:' + i, type: 'text', x: x0 + i * (W + 4) + W / 2, y: y + W + 12, text: i, size: 10, cls: 'idx', layer: 'label' });
     });
+    right = Math.max(right, x0 + f.arr.cells.length * (W + 4));
     y += W + 44;
   }
-  if (f.stack) {
-    const sx = maxX + 120, base = Math.max(maxY, 4 * 40);
+  out.push(...extras(f, minX - R, y));
+  if (f.stack && f.stack.length) {
+    // right of everything drawn so far (tree, array row, lists/table), so the column never sits on cells
+    for (const o of out) right = Math.max(right, o.type === 'rect' ? o.x + o.w : o.type === 'text' && o.anchor !== 'end' ? o.x + String(o.text).length * 7 : o.x ?? o.cx ?? -Infinity);
+    const sx = right + 90, base = Math.max(maxY, 4 * 40);
     out.push({ key: 'stk:title', type: 'text', x: sx + 70, y: base + 56, text: f.stackTitle ?? 'call stack (top is running)', size: 12, cls: 'row-title', layer: 'label' });
     f.stack.forEach((s, i) => {
       out.push({ key: 'stk:' + s.id, type: 'rect', x: sx, y: base - i * 40, w: 140, h: 32, rx: 8, cls: 'chip ' + (s.cls || ''), layer: 'node', enterFrom: { y: base - i * 40 - 30 } });
       out.push({ key: 'stkt:' + s.id, type: 'text', x: sx + 70, y: base - i * 40 + 16, text: s.label, size: 13, cls: 'chip-t ' + (s.cls || ''), layer: 'label', enterFrom: { y: base - i * 40 - 14 } });
     });
   }
-  out.push(...extras(f, minX - R, y));
   return { shapes: out, view: fit(out, 40, 560, 300) };
 }

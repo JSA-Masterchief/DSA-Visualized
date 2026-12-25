@@ -137,7 +137,7 @@ function levelOrder(root) {
         const kids = [n.left, n.right].filter(Boolean);
         for (const k of kids) q.push(k);
         yield frame('enqueue', kids.length
-          ? `Its children ${kids.map(k => N.get(k).label).join(' and ')} join the back of the queue.`
+          ? `${kids.length > 1 ? "Its children" : "Its child"} ${kids.map(k => N.get(k).label).join(" and ")} ${kids.length > 1 ? "join" : "joins"} the back of the queue.`
           : `${n.label} has no children, so nothing joins the queue.`, id);
       }
       rows.push(row);

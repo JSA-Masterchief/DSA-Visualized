@@ -130,15 +130,16 @@ function cherryPickup2(g) {
     const K = (r, c1, c2) => `${r * C + c1},${c2}`;
     const P = (r, c1, c2) => [r * C + c1, c2];
     const cells = () => dp.flatMap(block => block.map(row => row.map(v => (v < 0 ? null : v))));
-    const frame = (at, say, { cur = [], cmp = [], done = [], path = [], arrows = [], vars = {} } = {}) => ({
+    const frame = (at, say, { cur = [], cmp = [], done = [], path = [], arrows = [], vars = {} } = {}) => { const rowNow = cur.length ? cur[0][0] : -1; return {
       at, say,
       cells: cells(),
       rowHead, colHead,
       mark: { cur: cur.map(p => K(...p)), cmp: cmp.map(p => K(...p)), done: [...done, ...path].map(p => K(...p)), path: path.map(p => K(...p)) },
       arrows: arrows.map(([s, t]) => [...P(...s), ...P(...t)]),
       note: 'each block is one grid row: rows = robot 1 column, columns = robot 2 column',
+      lists: [{ title: 'the cherry grid, row by row', items: g.map((row, r) => ({ id: 'g' + r, label: `r${r}: ${row.join(' ')}`, cls: r === rowNow ? 'cur' : '' })) }],
       vars: { ...vars },
-    });
+    }; };
     const gain = (r, a, b) => g[r][a] + (a !== b ? g[r][b] : 0);
     yield frame('table', 'Robot 1 starts in the left corner and robot 2 in the right corner of the top row. Each block below is one row of the grid.');
     dp[0][0][C - 1] = gain(0, 0, C - 1);

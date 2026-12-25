@@ -84,13 +84,13 @@ function exactlyK(a, k) {
     const n = arr.length;
     const contrib = Array(n).fill(null);
     let answer = null, a1 = null, a2 = null;
-    const frame = (at, say, { l = 0, r = null, cnt = new Map(), lim, pass, mark = {}, vars = {} } = {}) => ({
+    const frame = (at, say, { l = 0, r = null, cnt = new Map(), lim, pass, mark = {}, vars = {}, note } = {}) => ({
       at, say, cells: arr,
       win: r !== null && r >= l ? [l, r] : undefined,
       ptr: r === null ? { left: l } : { left: l, right: r },
       rows: [{ label: 'counted at this index', cells: contrib.slice() }],
       mark,
-      note: pass ? `${pass}: at most ${lim} distinct` : '',
+      note: note ?? (pass ? `${pass}: at most ${lim} distinct` : ''),
       lists: [{ title: 'counts in the window', items: [...cnt].map(([v, c]) => ({ id: 'c' + v, label: `${v}×${c}`, cls: '' })) }],
       vars: { K: k, ...(a1 !== null ? { 'at most K': a1 } : {}), ...(a2 !== null ? { 'at most K-1': a2 } : {}), ...vars },
     });
@@ -118,14 +118,14 @@ function exactlyK(a, k) {
       return total;
     }
     a1 = yield* pass(k, '1 of 2');
-    yield frame('exact', `Subarrays with at most ${k}: ${a1}. Now count the ones with at most ${k - 1}, and subtract them.`, { vars: { 'at most K': a1 } });
+    yield frame('exact', `Subarrays with at most ${k}: ${a1}. Now count the ones with at most ${k - 1}, and subtract them.`, { vars: { 'at most K': a1 }, note: `at most ${k} distinct: ${a1} subarrays` });
     a2 = yield* pass(k - 1, '2 of 2');
     answer = a1 - a2;
     yield frame('exact', `Exactly ${k}: ${a1} − ${a2} = ${answer}. The subarrays with at most ${k - 1} are the ones that have too few distinct values, and they are removed.`, {
-      vars: { 'at most K': a1, 'at most K-1': a2 },
+      vars: { 'at most K': a1, 'at most K-1': a2 }, note: `exactly ${k} = ${a1} − ${a2} = ${answer}`,
     });
     yield frame('end', `${answer} subarray${answer === 1 ? '' : 's'} with exactly ${k} distinct value${k === 1 ? '' : 's'}.`, {
-      vars: { 'at most K': a1, 'at most K-1': a2, answer },
+      vars: { 'at most K': a1, 'at most K-1': a2, answer }, note: `exactly ${k} distinct: ${answer}`,
     });
   },
   test({ arr, k }, frames) {

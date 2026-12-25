@@ -155,7 +155,10 @@ function reverseKGroup(head, k) {
         { ptr: { curr: cur } });
     }
     const leftover = N.map(n => n.id).filter(id => !done.includes(id));
-    yield frame('end', `Done. The list reads ${order(head)}.`, { mark: { dim: leftover } });
+    const fin = frame('end', `Done. The list reads ${order(head)}.`, { mark: { dim: leftover } });
+    const chain = []; for (let id = head; id !== null; id = by.get(id).next) chain.push(id);
+    fin.slots = Object.fromEntries(chain.map((id, i) => [id, i]));   // lay the result out in its final order
+    yield fin;
   },
   test({ k, arr }, frames) {
     const want = [];

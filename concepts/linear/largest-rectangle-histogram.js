@@ -78,7 +78,7 @@ function largestRectangle(h) {
   *run(h) {
     const n = h.length, bars = h.map((v, i) => ({ id: i, v }));
     const st = [];
-    let best = 0;
+    let best = 0, bestSpan = null;
     const frame = (at, say, { cur = [], cmp = [], pivot = [], range, note, cmpTop = null, vars = {} } = {}) => ({
       at, say,
       bars: bars.map(b => ({ ...b })),
@@ -103,6 +103,7 @@ function largestRectangle(h) {
         const width = i - left;
         const area = height * width;
         const improved = area > best;
+        if (improved) bestSpan = [left, i - 1, top, height, width];
         best = Math.max(best, area);
         yield frame(['pop', 'width', 'area'],
           `Bar ${top} (height ${height}) spans bars ${left} to ${i - 1}: width ${width}, area ${height} × ${width} = ${area}.${improved ? ` New best: ${area}.` : ''}`,
@@ -113,7 +114,8 @@ function largestRectangle(h) {
         yield frame(['push'], `Push ${i}. Bar ${i} waits until a shorter bar shows up to its right.`, { cur: [i] });
       }
     }
-    yield frame(['end'], `Largest rectangle: ${best}. Every bar was pushed once and popped once.`);
+    yield frame(['end'], `Largest rectangle: ${best}${bestSpan ? ` (height ${bestSpan[3]}, bars ${bestSpan[0]} to ${bestSpan[1]})` : ''}. Every bar was pushed once and popped once.`,
+      bestSpan ? { pivot: [bestSpan[2]], range: [bestSpan[0], bestSpan[1]], note: `${bestSpan[3]} × ${bestSpan[4]} = ${best}` } : {});
   },
   test(h, frames) {
     let want = 0;
